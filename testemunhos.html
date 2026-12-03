@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-pagina="geral">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0BKTCRNV9"></script>
     <script>
@@ -18,23 +18,75 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: var(--pm-bg, #f1f5f9);
+            background-color: var(--pm-bg, #f4f7fb);
             min-height: 100vh;
-            color: var(--pm-text, #1e293b);
+            color: var(--pm-text, #162238);
+            display: flex;
+            flex-direction: column;
         }
 
-        #menu-placeholder { width: 250px; flex-shrink: 0; }
-        main { display: flex; flex-direction: column; min-width: 0; margin-left: 250px; }
+        main {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            margin-left: 0;
+        }
+
+        /* Menu móvel */
+        .pm-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .pm-menu-toggle:hover {
+            background: var(--pm-accent, #ff8c00);
+        }
+
+        @media (max-width: 1024px) {
+            .pm-menu-toggle {
+                display: inline-flex;
+            }
+            #menu-lateral ul.pm-nav-fechado {
+                display: none;
+            }
+            #menu-lateral ul.pm-nav-aberto {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                order: 4;
+                padding-top: 10px;
+                margin-top: 4px;
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            #menu-lateral ul.pm-nav-aberto li a {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
 
         /* CABEÇALHO EDITORIAL */
         .hero-section {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.72)),
-                              url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80');
+            position: relative;
+            background-image: linear-gradient(125deg, rgba(13, 34, 77, 0.82), rgba(15, 23, 42, 0.68)),
+                              url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80');
             background-size: cover;
             background-position: center;
-            height: 290px;
+            min-height: 295px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -42,7 +94,8 @@
             color: #ffffff;
             text-align: center;
             border-bottom: 4px solid var(--pm-accent, #ff8c00);
-            padding: 0 24px;
+            padding: 36px 24px 56px;
+            z-index: 1;
         }
         .hero-section .kicker {
             font-size: 0.78rem;
@@ -66,7 +119,7 @@
             line-height: 1.6;
         }
 
-        /* FORMULÁRIO PROFISSIONAL */
+        /* FORMULÁRIO */
         .container-form {
             max-width: 960px;
             width: calc(100% - 40px);
@@ -80,7 +133,7 @@
             padding: 32px;
             border-radius: 16px;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-            border: 1px solid var(--pm-border, #e2e8f0);
+            border: 1px solid var(--pm-border, #d9e2ec);
         }
 
         .form-header {
@@ -98,7 +151,7 @@
         }
         .form-header p {
             font-size: 0.92rem;
-            color: var(--pm-muted, #64748b);
+            color: var(--pm-muted, #52627a);
             margin-top: 6px;
         }
 
@@ -135,7 +188,7 @@
             font-size: 0.92rem;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
             background: var(--pm-surface, #ffffff);
-            color: var(--pm-text, #1e293b);
+            color: var(--pm-text, #162238);
         }
         .input-estilizado:focus {
             border-color: var(--pm-primary, #1e4d8c);
@@ -204,12 +257,19 @@
             transform: translateY(-1px);
         }
 
-        /* BARRA DE FILTRO E RESUMO */
-        .barra-filtros {
+        /* BARRA DE FILTROS, PESQUISA E ORDENAÇÃO */
+        .barra-filtros-wrapper {
             max-width: 1260px;
             width: 100%;
             margin: 0 auto 24px;
             padding: 0 40px;
+        }
+        .barra-filtros {
+            padding: 14px 20px;
+            background: #ffffff;
+            border: 1px solid var(--pm-border, #d9e2ec);
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -220,97 +280,402 @@
             font-size: 0.9rem;
             color: #475569;
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
         .resumo-testemunhos strong {
             color: var(--pm-primary, #1e4d8c);
         }
+        .media-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .controles-filtro {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .campo-pesquisa-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .campo-pesquisa-wrap i {
+            position: absolute;
+            left: 12px;
+            color: #64748b;
+            font-size: 0.84rem;
+            pointer-events: none;
+        }
+        .campo-pesquisa,
         .filtro-passeio {
             padding: 9px 14px;
             border-radius: 10px;
             border: 1.5px solid #cbd5e1;
-            background: #ffffff;
+            background: #f8fafc;
             color: #1e293b;
             font-family: 'Poppins', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
+            font-weight: 500;
             outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .campo-pesquisa {
+            padding-left: 34px;
+            min-width: 200px;
+        }
+        .filtro-passeio {
             cursor: pointer;
         }
-        .filtro-passeio:focus {
+        .campo-pesquisa:focus,
+        .filtro-passeio:focus,
+        .campo-pesquisa:hover,
+        .filtro-passeio:hover {
             border-color: var(--pm-primary, #1e4d8c);
+            background: #ffffff;
+        }
+        .btn-limpar-filtros {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-limpar-filtros.visivel {
+            display: inline-flex;
+        }
+        .btn-limpar-filtros:hover {
+            border-color: var(--pm-accent, #ff8c00);
+            color: var(--pm-accent, #ff8c00);
         }
 
-        /* GRELA LIMPA E PROFISSIONAL DE TESTEMUNHOS */
+        /* FAIXAS VISUAIS DE VIAGEM E TURISMO */
+        .banner-viagem {
+            grid-column: 1 / -1;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            min-height: 146px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 22px 28px;
+            color: #ffffff;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+        }
+        .banner-viagem--serra {
+            background-image: linear-gradient(95deg, rgba(13, 34, 77, 0.86) 0%, rgba(15, 23, 42, 0.56) 100%),
+                              url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80');
+        }
+        .banner-viagem--horizonte {
+            background-image: linear-gradient(95deg, rgba(13, 34, 77, 0.86) 0%, rgba(15, 23, 42, 0.56) 100%),
+                              url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80');
+        }
+        .banner-viagem__texto {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+        }
+        .banner-viagem__kicker {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #fbbf24;
+            margin-bottom: 4px;
+        }
+        .banner-viagem__titulo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .banner-viagem__sub {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.45;
+        }
+        .banner-viagem__badge {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 140, 0, 0.94);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* GRELA DE MENSAGENS RECEBIDAS TIPO SMARTPHONE */
         .seccao-mural {
-            padding: 0 40px 76px;
+            padding: 0 40px 24px;
             width: 100%;
             max-width: 1260px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
+            gap: 24px;
             align-items: start;
         }
 
+        @keyframes surgirMensagem {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .nota {
-            background: var(--pm-surface, #ffffff);
-            padding: 24px;
-            border-radius: 14px;
-            border: 1px solid var(--pm-border, #e2e8f0);
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 10px;
+            animation: surgirMensagem 0.4s ease both;
+            transition: transform 0.2s ease;
         }
 
         .nota:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-            border-color: #cbd5e1;
         }
 
-        .nota-topo {
-            display: flex;
+        .avatar-pessoa {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pm-primary, #1e4d8c), #2b6cb0);
+            color: #ffffff;
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: 0 4px 10px rgba(30, 77, 140, 0.2);
+            border: 2px solid #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .nota:nth-child(even) .avatar-pessoa {
+            background: linear-gradient(135deg, var(--pm-accent, #ff8c00), #f59e0b);
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.22);
+        }
+
+        .balao-mensagem {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            background: #ffffff;
+            padding: 15px 17px;
+            border-radius: 6px 18px 18px 18px;
+            border: 1px solid var(--pm-border, #d9e2ec);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
             gap: 10px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nota:hover .balao-mensagem {
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .balao-mensagem::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: -7px;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            border-left: 1px solid var(--pm-border, #d9e2ec);
+            border-bottom: 1px solid var(--pm-border, #d9e2ec);
+            transform: rotate(45deg);
+        }
+
+        .nota-cabecalho {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .autor-bloco {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 3px;
+        }
+
+        .autor {
+            font-weight: 700;
+            color: var(--pm-primary, #1e4d8c);
+            font-size: 0.88rem;
+            line-height: 1.25;
         }
 
         .viagem-tag {
-            font-size: 0.72rem;
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.68rem;
             font-weight: 700;
-            color: var(--pm-primary, #1e4d8c);
-            background: rgba(30, 77, 140, 0.08);
-            padding: 4px 10px;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 2px 8px;
             border-radius: 999px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
         }
 
         .stars-nota {
             color: var(--pm-accent, #ff8c00);
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             display: flex;
             gap: 2px;
             flex-shrink: 0;
+            padding-top: 2px;
         }
 
         .comentario {
-            font-size: 0.94rem;
-            color: #334155;
-            line-height: 1.65;
+            font-size: 0.92rem;
+            color: #1e293b;
+            line-height: 1.62;
             font-weight: 400;
         }
 
-        .autor {
-            font-weight: 600;
+        .estado-mensagem {
+            align-self: flex-end;
+            font-size: 0.68rem;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .estado-mensagem i {
+            color: #0284c7;
+        }
+
+        /* Estado vazio quando o filtro não encontra resultados */
+        .sem-resultados {
+            grid-column: 1 / -1;
+            display: none;
+            text-align: center;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 36px 24px;
+            color: #475569;
+        }
+        .sem-resultados.visivel {
+            display: block;
+        }
+        .sem-resultados i {
+            font-size: 1.6rem;
             color: var(--pm-primary, #1e4d8c);
-            font-size: 0.88rem;
-            padding-top: 10px;
-            border-top: 1px solid #f1f5f9;
+            margin-bottom: 8px;
+        }
+        .sem-resultados p {
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+
+        /* Cartão de encerramento / próximo passo */
+        .cta-final-wrapper {
+            max-width: 1260px;
+            width: 100%;
+            margin: 8px auto 44px;
+            padding: 0 40px;
+        }
+        .cta-final-box {
+            background: linear-gradient(120deg, #132c54 0%, #1e4d8c 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 26px 30px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: 0 12px 28px rgba(19, 44, 84, 0.14);
+        }
+        .cta-final-box h3 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .cta-final-box p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+        .cta-final-botoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-cta-primario,
+        .btn-cta-secundario {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        .btn-cta-primario {
+            background: var(--pm-accent, #ff8c00);
+            color: #ffffff;
+        }
+        .btn-cta-primario:hover {
+            background: #e67e00;
+            transform: translateY(-1px);
+        }
+        .btn-cta-secundario {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .btn-cta-secundario:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Rodapé */
+        #rodape-placeholder {
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+            z-index: 2;
         }
 
         /* BOTÃO FLUTUANTE DISCRETO */
@@ -329,7 +694,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            z-index: 99;
+            z-index: 910;
             transition: background-color 0.2s ease, transform 0.2s ease;
         }
         .btn-flutuante:hover {
@@ -341,17 +706,22 @@
         @media (max-width: 1100px) {
             .seccao-mural { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media (max-width: 1024px) {
-            main { margin-left: 0; }
-            #menu-placeholder { width: 100%; }
-        }
         @media (max-width: 768px) {
-            .seccao-mural { grid-template-columns: 1fr; padding: 0 20px 72px; }
-            .barra-filtros { padding: 0 20px; }
+            .seccao-mural { grid-template-columns: 1fr; padding: 0 20px 24px; }
+            .barra-filtros-wrapper,
+            .cta-final-wrapper { padding: 0 20px; }
+            .campo-pesquisa { min-width: 100%; }
+            .controles-filtro { width: 100%; }
+            .filtro-passeio { flex: 1; }
             .form-grid { grid-template-columns: 1fr; }
             .textarea-full { grid-column: span 1; }
             .hero-section h1 { font-size: 2rem; }
             .barra-feedback { padding: 22px; }
+            .banner-viagem {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px 20px;
+            }
         }
     </style>
 </head>
@@ -383,7 +753,8 @@
                 <form id="mural-form">
                     <div class="form-grid">
                         <input type="text" name="nome" class="input-estilizado" placeholder="O seu nome" required data-fs-field>
-                        <input type="text" name="passeio" class="input-estilizado" placeholder="Qual foi o passeio?" required data-fs-field>
+                        <input type="text" name="passeio" list="sugestoesPasseios" class="input-estilizado" placeholder="Qual foi o passeio?" required data-fs-field>
+                        <datalist id="sugestoesPasseios"></datalist>
                         <textarea name="mensagem" class="input-estilizado textarea-full" placeholder="Escreva a sua opinião sobre a viagem, organização e ambiente..." required data-fs-field></textarea>
                     </div>
 
@@ -410,299 +781,549 @@
             </div>
         </div>
 
-        <!-- RESUMO E FILTRO POR PASSEIO -->
-        <div class="barra-filtros">
-            <div class="resumo-testemunhos" id="resumoTestemunhos">
-                A mostrar <strong id="contadorTestemunhos">32</strong> testemunhos verificados
+        <!-- RESUMO, PESQUISA, FILTRO E ORDENAÇÃO -->
+        <div class="barra-filtros-wrapper">
+            <div class="barra-filtros">
+                <div class="resumo-testemunhos" id="resumoTestemunhos">
+                    <span>A mostrar <strong id="contadorTestemunhos">32</strong> testemunhos verificados</span>
+                    <span class="media-badge"><i class="fas fa-star"></i> 5.0 / 5.0</span>
+                </div>
+
+                <div class="controles-filtro">
+                    <div class="campo-pesquisa-wrap">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="pesquisaTestemunho" class="campo-pesquisa" placeholder="Pesquisar nome ou tema..." aria-label="Pesquisar testemunhos">
+                    </div>
+
+                    <select id="filtroPasseio" class="filtro-passeio" aria-label="Filtrar testemunhos por passeio">
+                        <option value="todos">Todos os passeios</option>
+                    </select>
+
+                    <select id="ordenacaoTestemunhos" class="filtro-passeio" aria-label="Ordenar testemunhos">
+                        <option value="padrao">Ordem por viagem</option>
+                        <option value="detalhados">Relatos mais completos</option>
+                    </select>
+
+                    <button type="button" id="limparFiltros" class="btn-limpar-filtros">
+                        <i class="fas fa-rotate-left"></i> Limpar
+                    </button>
+                </div>
             </div>
-            <select id="filtroPasseio" class="filtro-passeio" aria-label="Filtrar testemunhos por passeio">
-                <option value="todos">Todos os passeios</option>
-            </select>
         </div>
 
         <!-- GRELA DE TESTEMUNHOS -->
         <section class="seccao-mural" id="listaTestemunhos">
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Paula</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Um passeio muito divertido, com um ambiente espetacular e excelentes momentos de convívio. Foi um dia diferente, muito bem passado e que deixou vontade de voltar a participar!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Um passeio muito divertido, com um ambiente espetacular e excelentes momentos de convívio. Foi um dia diferente, muito bem passado e que deixou vontade de voltar a participar!"</p>
-                <span class="autor">Paula</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Manuel</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi um dia fantástico, cheio de alegria, música e muita animação! Gostámos muito da experiência e da forma como tudo foi organizado. Um passeio que valeu mesmo a pena!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi um dia fantástico, cheio de alegria, música e muita animação! Gostámos muito da experiência e da forma como tudo foi organizado. Um passeio que valeu mesmo a pena!"</p>
-                <span class="autor">Manuel</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Odete Rego</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi muito bom."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi muito bom."</p>
-                <span class="autor">Odete Rego</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Luzia Oliveira</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Divertido sem dúvida."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Divertido sem dúvida."</p>
-                <span class="autor">Luzia Oliveira</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Fátima Cunha</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi lindo sem dúvida"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi lindo sem dúvida"</p>
-                <span class="autor">Fátima Cunha</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Santoinho</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Dina Mões</span>
+                            <span class="viagem-tag">Santoinho</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Adorei e com boas companhias .🥰"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Adorei e com boas companhias .🥰"</p>
-                <span class="autor">Dina Mões</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Alexandre e Margarida Pinto</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Eu e minha mãe fomos pela primeira vez num passeio do Miguel, foi uma muito boa experiência, o restaurante onde almoçámos foi muito bem escolhido tanto pela localização, mesmo junto ao Santuário de Nossa Senhora do Alívio, como pela comida e pelo preço.<br>Antes de chegarmos a ponte de lima o Miguel explicou bem o que iria acontecer e deu recomendações, para que tudo corresse da melhor forma.<br>Houve muita animação tanto durante a viagem como claro durante as feiras novas, que é o que qualquer um pretende.<br>Pretendemos voltar a viajar nos passeios do Miguel, numa próxima oportunidade."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Eu e minha mãe fomos pela primeira vez num passeio do Miguel, foi uma muito boa experiência, o restaurante onde almoçámos foi muito bem escolhido tanto pela localização, mesmo junto ao Santuário de Nossa Senhora do Alívio, como pela comida e pelo preço.<br>Antes de chegarmos a ponte de lima o Miguel explicou bem o que iria acontecer e deu recomendações, para que tudo corresse da melhor forma.<br>Houve muita animação tanto durante a viagem como claro durante as feiras novas, que é o que qualquer um pretende.<br>Pretendemos voltar a viajar nos passeios do Miguel, numa próxima oportunidade."</p>
-                <span class="autor">Alexandre e Margarida Pinto</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Ana Rodrigues</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi um dia muito bem organizado. Gostámos muito da visita ao Santuário de Nossa Senhora do Alívio e depois das Feiras Novas. O Sr. Miguel foi sempre muito atencioso e cumpriu os horários."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi um dia muito bem organizado. Gostámos muito da visita ao Santuário de Nossa Senhora do Alívio e depois das Feiras Novas. O Sr. Miguel foi sempre muito atencioso e cumpriu os horários."</p>
-                <span class="autor">Ana Rodrigues</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Manuel e Teresa Costa</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Adorámos o passeio. O almoço no Restaurante do Alívio estava muito bom e foi uma ótima forma de começar o dia. Depois, Ponte de Lima e as Feiras Novas fizeram o resto. Tudo muito bem organizado."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Adorámos o passeio. O almoço no Restaurante do Alívio estava muito bom e foi uma ótima forma de começar o dia. Depois, Ponte de Lima e as Feiras Novas fizeram o resto. Tudo muito bem organizado."</p>
-                <span class="autor">Manuel e Teresa Costa</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Luís Fernandes</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Gostámos especialmente do Cortejo Etnográfico. Foi muito bonito conhecer melhor as tradições da região. O autocarro era confortável e o Sr. Miguel esteve sempre disponível. Uma experiência a repetir."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Gostámos especialmente do Cortejo Etnográfico. Foi muito bonito conhecer melhor as tradições da região. O autocarro era confortável e o Sr. Miguel esteve sempre disponível. Uma experiência a repetir."</p>
-                <span class="autor">Luís Fernandes</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">José Martins</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Uma excelente viagem, desde a saída até ao regresso. Tudo muito organizado e sem complicações. As Feiras Novas têm um ambiente fantástico e foi muito bom poder aproveitar o dia com calma."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Uma excelente viagem, desde a saída até ao regresso. Tudo muito organizado e sem complicações. As Feiras Novas têm um ambiente fantástico e foi muito bom poder aproveitar o dia com calma."</p>
-                <span class="autor">José Martins</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Paulo e Sandra Oliveira</span>
+                            <span class="viagem-tag">Feiras Novas - Ponte de Lima</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi a nossa primeira viagem com o Passeios do Miguel e ficámos muito satisfeitos. Boa organização, simpatia e cumprimento dos horários. Gostámos muito do programa e voltaremos a participar."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi a nossa primeira viagem com o Passeios do Miguel e ficámos muito satisfeitos. Boa organização, simpatia e cumprimento dos horários. Gostámos muito do programa e voltaremos a participar."</p>
-                <span class="autor">Paulo e Sandra Oliveira</span>
+            </article>
+
+            <div class="banner-viagem banner-viagem--serra" aria-hidden="true">
+                <div class="banner-viagem__texto">
+                    <span class="banner-viagem__kicker">Turismo &amp; Paisagens</span>
+                    <div class="banner-viagem__titulo">Cada quilómetro conta uma história</div>
+                    <p class="banner-viagem__sub">Roteiros pensados para descobrir festas populares, miradouros e gastronomia regional sem pressas.</p>
+                </div>
+                <span class="banner-viagem__badge">RNAAT 688/2026</span>
+            </div>
+
+            <article class="nota">
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Maria Fernandes</span>
+                            <span class="viagem-tag">Festas do Povo - Campo Maior</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi um dia muito bem organizado. O Sr. Miguel esteve sempre atento a tudo e cumpriu os horários, o que tornou a viagem muito tranquila. As Festas do Povo são lindíssimas e foi uma experiência que valeu mesmo a pena."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
+                </div>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festas do Povo - Campo Maior</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">António e Helena Martins</span>
+                            <span class="viagem-tag">Festas do Povo - Campo Maior</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Gostámos muito de toda a organização. O autocarro era confortável e o ambiente durante a viagem foi excelente. O passeio pelo Tejo foi magnífico e tornou o dia ainda mais completo. Parabéns ao Sr. Miguel."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi um dia muito bem organizado. O Sr. Miguel esteve sempre atento a tudo e cumpriu os horários, o que tornou a viagem muito tranquila. As Festas do Povo são lindíssimas e foi uma experiência que valeu mesmo a pena."</p>
-                <span class="autor">Maria Fernandes</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festas do Povo - Campo Maior</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Joaquim Pereira</span>
+                            <span class="viagem-tag">Festas do Povo - Campo Maior</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Um passeio muito bem pensado do início ao fim. Tudo muito organizado, sem grandes esperas e sempre com o Sr. Miguel disponível para ajudar. As Portas de Ródão e Campo Maior foram uma excelente combinação."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Gostámos muito de toda a organização. O autocarro era confortável e o ambiente durante a viagem foi excelente. O passeio pelo Tejo foi magnífico e tornou o dia ainda mais completo. Parabéns ao Sr. Miguel."</p>
-                <span class="autor">António e Helena Martins</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festas do Povo - Campo Maior</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Carlos e Rosa Almeida</span>
+                            <span class="viagem-tag">Festas do Povo - Campo Maior</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi a primeira vez que viajámos com o Passeios do Miguel e ficámos muito satisfeitos. Boa organização, horários cumpridos e muita simpatia. O autocarro e toda a viagem correram muito bem."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Um passeio muito bem pensado do início ao fim. Tudo muito organizado, sem grandes esperas e sempre com o Sr. Miguel disponível para ajudar. As Portas de Ródão e Campo Maior foram uma excelente combinação."</p>
-                <span class="autor">Joaquim Pereira</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festas do Povo - Campo Maior</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">António Silva</span>
+                            <span class="viagem-tag">Festas do Povo - Campo Maior</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Um dia muito agradável e bem organizado. O Sr. Miguel foi sempre muito prestável e conseguiu manter tudo a funcionar dentro dos horários previstos. Voltaremos certamente a viajar."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi a primeira vez que viajámos com o Passeios do Miguel e ficámos muito satisfeitos. Boa organização, horários cumpridos e muita simpatia. O autocarro e toda a viagem correram muito bem."</p>
-                <span class="autor">Carlos e Rosa Almeida</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festas do Povo - Campo Maior</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Fernando e Paula Carvalho</span>
+                            <span class="viagem-tag">Rota das Cerejas - Fundão</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Top Recomendo!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Um dia muito agradável e bem organizado. O Sr. Miguel foi sempre muito prestável e conseguiu manter tudo a funcionar dentro dos horários previstos. Voltaremos certamente a viajar."</p>
-                <span class="autor">António Silva</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Rota das Cerejas - Fundão</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Pedro Lopes</span>
+                            <span class="viagem-tag">Rota das Cerejas no Fundão</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Gostei muito, foi 5 estrelas."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Top Recomendo!"</p>
-                <span class="autor">Fernando e Paula Carvalho</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Rota das Cerejas no Fundão</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Glauce Santos</span>
+                            <span class="viagem-tag">Rota das Cerejas Fundão</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi sensacional, muito bom mesmo, a companhia também, parabéns e vamos para próxima."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Gostei muito, foi 5 estrelas."</p>
-                <span class="autor">Pedro Lopes</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Rota das Cerejas Fundão</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Lurdes Santos</span>
+                            <span class="viagem-tag">Passeio das Cerejas</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Uma experiência única, com pessoas maravilhosas, simpáticas e super divertidas. Adorei!! 👏👏"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi sensacional, muito bom mesmo, a companhia também, parabéns e vamos para próxima."</p>
-                <span class="autor">Glauce Santos</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Passeio das Cerejas</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Maria Lopes</span>
+                            <span class="viagem-tag">Viagem a Barcelos - Batalha das Flores</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Dia incrível, muito boa organização e ótima companhia durante todo o passeio."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Uma experiência única, com pessoas maravilhosas, simpáticas e super divertidas. Adorei!! 👏👏"</p>
-                <span class="autor">Lurdes Santos</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Viagem a Barcelos - Batalha das Flores</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Carlos Martins</span>
+                            <span class="viagem-tag">Batalha das Flores - Barcelos</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Tudo impecável, desde o transporte à organização. Excelente dia!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Dia incrível, muito boa organização e ótima companhia durante todo o passeio."</p>
-                <span class="autor">Maria Lopes</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Batalha das Flores - Barcelos</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Ana Ferreira</span>
+                            <span class="viagem-tag">Passeio a Barcelos - Batalha das Flores</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Passeio muito bem organizado, ambiente fantástico e experiência a repetir sem dúvida!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Tudo impecável, desde o transporte à organização. Excelente dia!"</p>
-                <span class="autor">Carlos Martins</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Passeio a Barcelos - Batalha das Flores</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Lurdes Santos</span>
+                            <span class="viagem-tag">Batalha das Flores - Barcelos</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Foi um dia memorável que jamais esquecerei! E sem dúvidas que o Sr. Miguel, é um excelente organizador, que proporciona momentos, muitos divertidos e agradáveis."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Passeio muito bem organizado, ambiente fantástico e experiência a repetir sem dúvida!"</p>
-                <span class="autor">Ana Ferreira</span>
+            </article>
+
+            <div class="banner-viagem banner-viagem--horizonte" aria-hidden="true">
+                <div class="banner-viagem__texto">
+                    <span class="banner-viagem__kicker">Próximas Paragens</span>
+                    <div class="banner-viagem__titulo">Convívio, cultura e novos horizontes</div>
+                    <p class="banner-viagem__sub">Viagens de um dia em autocarro com saída de São Pedro do Sul e região.</p>
+                </div>
+                <span class="banner-viagem__badge">Viagens de 1 Dia</span>
+            </div>
+
+            <article class="nota">
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Maria Silva</span>
+                            <span class="viagem-tag">Festa das Camélias — Celorico de Basto</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"O desfile temático estava lindíssimo e a cidade muito bem decorada. Um dia muito bem passado e o Miguel organiza tudo muito bem!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
+                </div>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Batalha das Flores - Barcelos</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Carlos Pires</span>
+                            <span class="viagem-tag">Festa das Camélias - Celorico de Basto</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"A batalha das flores foi o momento mais divertido. Adorei conhecer os jardins da cidade, excelente organizador!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Foi um dia memorável que jamais esquecerei! E sem dúvidas que o Sr. Miguel, é um excelente organizador, que proporciona momentos, muitos divertidos e agradáveis."</p>
-                <span class="autor">Lurdes Santos</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festa das Camélias — Celorico de Basto</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Ana Rita</span>
+                            <span class="viagem-tag">Senhora da Graça - Celorico de Basto</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"A subida ao Monte Farinha é obrigatória. Que vista incrível! O Miguel organiza tudo de forma fantástica."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"O desfile temático estava lindíssimo e a cidade muito bem decorada. Um dia muito bem passado e o Miguel organiza tudo muito bem!"</p>
-                <span class="autor">Maria Silva</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Festa das Camélias - Celorico de Basto</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Marta Soares</span>
+                            <span class="viagem-tag">Valença e Vigo</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Tudo bem organizado e pensado para termos uma ótima experiência. Foi uma excelente escolha. Obrigada."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"A batalha das flores foi o momento mais divertido. Adorei conhecer os jardins da cidade, excelente organizador!"</p>
-                <span class="autor">Carlos Pires</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Senhora da Graça - Celorico de Basto</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Carolina</span>
+                            <span class="viagem-tag">Valença do Minho e Vigo</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Passeio excelente, muito bem organizado e com um ambiente natalício fantástico em ambas as cidades. Adorei a experiência!"</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"A subida ao Monte Farinha é obrigatória. Que vista incrível! O Miguel organiza tudo de forma fantástica."</p>
-                <span class="autor">Ana Rita</span>
             </article>
 
             <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Valença e Vigo</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="avatar-pessoa" aria-hidden="true"><i class="fas fa-user"></i></span>
+                <div class="balao-mensagem">
+                    <div class="nota-cabecalho">
+                        <div class="autor-bloco">
+                            <span class="autor">Rui</span>
+                            <span class="viagem-tag">Valença e Vigo</span>
+                        </div>
+                        <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <p class="comentario">"Tudo impecável, desde a organização ao espírito do grupo. Foi um dia muito bonito e bem aproveitado."</p>
+                    <span class="estado-mensagem"><i class="fas fa-check-double"></i> Recebida</span>
                 </div>
-                <p class="comentario">"Tudo bem organizado e pensado para termos uma ótima experiência. Foi uma excelente escolha. Obrigada."</p>
-                <span class="autor">Marta Soares</span>
             </article>
 
-            <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Valença do Minho e Vigo</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                </div>
-                <p class="comentario">"Passeio excelente, muito bem organizado e com um ambiente natalício fantástico em ambas as cidades. Adorei a experiência!"</p>
-                <span class="autor">Carolina</span>
-            </article>
-
-            <article class="nota">
-                <div class="nota-topo">
-                    <span class="viagem-tag">Valença e Vigo</span>
-                    <div class="stars-nota"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                </div>
-                <p class="comentario">"Tudo impecável, desde a organização ao espírito do grupo. Foi um dia muito bonito e bem aproveitado."</p>
-                <span class="autor">Rui</span>
-            </article>
+            <div class="sem-resultados" id="semResultados">
+                <i class="fas fa-compass" aria-hidden="true"></i>
+                <p>Não encontrámos testemunhos para esse filtro ou pesquisa.</p>
+                <button type="button" class="btn-v" id="btnResetVazio">
+                    <i class="fas fa-rotate-left"></i> Ver todos os testemunhos
+                </button>
+            </div>
 
         </section>
+
+        <!-- CHAMADA PARA A AÇÃO FINAL -->
+        <div class="cta-final-wrapper">
+            <div class="cta-final-box">
+                <div>
+                    <h3>Pronto para a próxima viagem?</h3>
+                    <p>Consulte os próximos roteiros ou fale connosco para reservar o seu lugar.</p>
+                </div>
+                <div class="cta-final-botoes">
+                    <a href="passeios.html" class="btn-cta-primario">
+                        <i class="fas fa-route"></i> Ver Passeios
+                    </a>
+                    <a href="contactos.html" class="btn-cta-secundario">
+                        <i class="fas fa-phone-alt"></i> Falar Connosco
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <!-- BOTÃO FLUTUANTE DE ATALHO -->
         <a href="#escrever-testemunho" class="btn-flutuante">
@@ -715,6 +1336,148 @@
     <script src="base/config-site.js" defer></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
     <script>
+        function configurarInteracaoMenu() {
+            const nav = document.getElementById('menu-lateral');
+            if (!nav) return;
+
+            const lista = nav.querySelector('ul');
+            const redes = nav.querySelector('.redes-sociais-menu');
+            if (lista && !document.getElementById('pmMenuToggle')) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'pmMenuToggle';
+                btn.className = 'pm-menu-toggle';
+                btn.setAttribute('aria-label', 'Abrir ou fechar menu');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.innerHTML = '<i class="fas fa-bars"></i>';
+
+                lista.classList.add('pm-nav-fechado');
+
+                btn.addEventListener('click', () => {
+                    const aberto = lista.classList.toggle('pm-nav-aberto');
+                    lista.classList.toggle('pm-nav-fechado', !aberto);
+                    btn.setAttribute('aria-expanded', String(aberto));
+                    btn.innerHTML = aberto ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+
+                if (redes) {
+                    redes.prepend(btn);
+                } else {
+                    nav.appendChild(btn);
+                }
+            }
+        }
+
+        function atualizarAnoRodape() {
+            const anoEl = document.getElementById('anoAtualRodape');
+            if (anoEl) anoEl.textContent = String(new Date().getFullYear());
+        }
+
+        function montarMenuERodapeFallback() {
+            const menuHolder = document.getElementById('menu-placeholder');
+            if (menuHolder && !document.getElementById('menu-lateral')) {
+                menuHolder.innerHTML = `
+                    <nav id="menu-lateral" aria-label="Navegação principal">
+                        <a href="index.html" class="logo-container" title="Passeios do Miguel">
+                            <img src="logo.png" alt="Passeios do Miguel" class="logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fas fa-compass\\' style=\\'color:#1e4d8c;font-size:22px;\\'></i>';">
+                        </a>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-home main-icon"></i> Início</a></li>
+                            <li><a href="passeios.html"><i class="fas fa-route main-icon"></i> Passeios</a></li>
+                            <li><a href="testemunhos.html" class="active"><i class="fas fa-comments main-icon"></i> Testemunhos</a></li>
+                            <li><a href="contactos.html"><i class="fas fa-envelope main-icon"></i> Contactos</a></li>
+                        </ul>
+                        <div class="redes-sociais-menu">
+                            <span class="pm-rnaat-rodape-menu">RNAAT 688/2026</span>
+                            <div class="icones-redes">
+                                <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </nav>
+                `;
+            }
+
+            const rodapeHolder = document.getElementById('rodape-placeholder');
+            if (rodapeHolder && !rodapeHolder.querySelector('.footer-wrapper')) {
+                rodapeHolder.innerHTML = `
+                    <footer class="footer-wrapper">
+                        <div class="footer-container">
+                            <div class="footer-grid">
+                                <div class="f-brand">
+                                    <div class="f-brand-head">
+                                        <span class="f-brand-compass" aria-hidden="true"><i class="fas fa-compass"></i></span>
+                                        <h2>Passeios do Miguel</h2>
+                                    </div>
+                                    <p>Passeios organizados com conforto, segurança, boa disposição e atenção aos detalhes em cada viagem.</p>
+                                    <span class="f-pill-badge"><i class="fas fa-shield-alt"></i> RNAAT 688/2026</span>
+                                    <div class="f-social-row">
+                                        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="f-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                        <a href="https://www.instagram.com" target="_blank" rel="noopener" class="f-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="f-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="f-col-title">Explorar</div>
+                                    <div class="f-links-col">
+                                        <a href="index.html">Início</a>
+                                        <a href="passeios.html">Passeios</a>
+                                        <a href="testemunhos.html" class="active">Testemunhos</a>
+                                        <a href="contactos.html">Contactos</a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="f-col-title">Ajuda</div>
+                                    <div class="f-links-col">
+                                        <a href="#escrever-testemunho">Deixar Testemunho</a>
+                                        <a href="contactos.html">Esclarecer Dúvidas</a>
+                                        <a href="termos.html">Termos e Condições</a>
+                                        <a href="privacidade.html">Política de Privacidade</a>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="f-col-title">Contactos</div>
+                                    <div class="f-actions">
+                                        <a href="contactos.html" class="f-btn">
+                                            <i class="fas fa-phone-alt"></i>
+                                            <div>
+                                                <span>Atendimento</span>
+                                                <strong>Falar connosco</strong>
+                                                <small>Informações sobre viagens e reservas</small>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="f-bottom">
+                                <span>© <span id="anoAtualRodape">2026</span> Passeios do Miguel. Todos os direitos reservados.</span>
+                                <div class="f-legal">
+                                    <a href="termos.html">Termos</a>
+                                    <a href="privacidade.html">Privacidade</a>
+                                    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" class="livro-reclamacoes" aria-label="Livro de Reclamações">
+                                        <span>Livro de Reclamações</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                `;
+            }
+
+            atualizarAnoRodape();
+            configurarInteracaoMenu();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            montarMenuERodapeFallback();
+            setTimeout(montarMenuERodapeFallback, 300);
+        });
+
         // Formspree
         window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
         formspree('initForm', {
@@ -745,12 +1508,20 @@
         function highlightStars(val) { stars.forEach(s => s.classList.toggle('active', s.getAttribute('data-value') <= val)); }
         function updateStars() { stars.forEach(s => s.classList.toggle('active', s.getAttribute('data-value') <= selectedStars)); }
 
-        // Agrupamento inteligente por passeio (lê e normaliza o texto escrito na etiqueta)
-        const cards = Array.from(document.querySelectorAll('#listaTestemunhos .nota'));
+        // Agrupamento, pesquisa, contagem e ordenação
+        const muralEl = document.getElementById('listaTestemunhos');
+        const cards = Array.from(muralEl.querySelectorAll('.nota'));
+        const bannersViagem = Array.from(muralEl.querySelectorAll('.banner-viagem'));
         const selectFiltro = document.getElementById('filtroPasseio');
+        const selectOrdenacao = document.getElementById('ordenacaoTestemunhos');
+        const inputPesquisa = document.getElementById('pesquisaTestemunho');
+        const btnLimpar = document.getElementById('limparFiltros');
+        const btnResetVazio = document.getElementById('btnResetVazio');
+        const semResultadosEl = document.getElementById('semResultados');
         const contadorEl = document.getElementById('contadorTestemunhos');
+        const datalistPasseios = document.getElementById('sugestoesPasseios');
 
-        function normalizarTextoPasseio(texto) {
+        function normalizarTexto(texto) {
             return (texto || '')
                 .toLowerCase()
                 .normalize('NFD')
@@ -762,7 +1533,7 @@
         }
 
         function resolverPasseioCanonico(textoOriginal) {
-            const norm = normalizarTextoPasseio(textoOriginal);
+            const norm = normalizarTexto(textoOriginal);
             if (!norm) return 'Outros Passeios';
 
             if (norm.includes('cereja') || norm.includes('fundao')) {
@@ -790,38 +1561,93 @@
             return textoOriginal.trim();
         }
 
-        const passeiosAgrupados = [];
-        cards.forEach(card => {
+        const contagemPorPasseio = new Map();
+        const ordemOriginalNos = Array.from(muralEl.children).filter(el => el !== semResultadosEl);
+
+        cards.forEach((card, idx) => {
+            card.dataset.indiceOriginal = String(idx);
+            const autor = (card.querySelector('.autor')?.textContent || '').trim();
             const tagTexto = (card.querySelector('.viagem-tag')?.textContent || '').trim();
+            const comentario = (card.querySelector('.comentario')?.textContent || '').trim();
             const canonico = resolverPasseioCanonico(tagTexto);
+
             card.dataset.passeioCanonico = canonico;
-            if (!passeiosAgrupados.includes(canonico)) {
-                passeiosAgrupados.push(canonico);
+            card.dataset.pesquisaTexto = normalizarTexto(`${autor} ${tagTexto} ${canonico} ${comentario}`);
+            card.dataset.tamanhoTexto = String(comentario.length);
+            card.style.animationDelay = `${Math.min(idx * 25, 450)}ms`;
+
+            contagemPorPasseio.set(canonico, (contagemPorPasseio.get(canonico) || 0) + 1);
+        });
+
+        contagemPorPasseio.forEach((total, nomePasseio) => {
+            const opt = document.createElement('option');
+            opt.value = nomePasseio;
+            opt.textContent = `${nomePasseio} (${total})`;
+            selectFiltro.appendChild(opt);
+
+            if (datalistPasseios) {
+                const dlOpt = document.createElement('option');
+                dlOpt.value = nomePasseio;
+                datalistPasseios.appendChild(dlOpt);
             }
         });
 
-        passeiosAgrupados.forEach(nomePasseio => {
-            const opt = document.createElement('option');
-            opt.value = nomePasseio;
-            opt.textContent = nomePasseio;
-            selectFiltro.appendChild(opt);
-        });
+        function aplicarOrdenacao() {
+            const modo = selectOrdenacao.value;
 
-        function atualizarContador() {
-            const visiveis = cards.filter(c => c.style.display !== 'none').length;
-            if (contadorEl) contadorEl.textContent = String(visiveis);
+            if (modo === 'detalhados') {
+                const ordenados = [...cards].sort(
+                    (a, b) => Number(b.dataset.tamanhoTexto) - Number(a.dataset.tamanhoTexto)
+                );
+                bannersViagem.forEach(b => b.remove());
+                ordenados.forEach(c => muralEl.insertBefore(c, semResultadosEl));
+            } else {
+                ordemOriginalNos.forEach(no => muralEl.insertBefore(no, semResultadosEl));
+            }
         }
 
-        selectFiltro.addEventListener('change', () => {
-            const escolhido = selectFiltro.value;
-            cards.forEach(card => {
-                const canonico = card.dataset.passeioCanonico || '';
-                card.style.display = (escolhido === 'todos' || canonico === escolhido) ? '' : 'none';
-            });
-            atualizarContador();
-        });
+        function atualizarVista() {
+            aplicarOrdenacao();
 
-        atualizarContador();
+            const escolhido = selectFiltro.value;
+            const termoPesquisa = normalizarTexto(inputPesquisa.value);
+            const modoDetalhado = selectOrdenacao.value === 'detalhados';
+
+            let visiveis = 0;
+            cards.forEach(card => {
+                const batePasseio = escolhido === 'todos' || card.dataset.passeioCanonico === escolhido;
+                const batePesquisa = !termoPesquisa || (card.dataset.pesquisaTexto || '').includes(termoPesquisa);
+                const mostrar = batePasseio && batePesquisa;
+                card.style.display = mostrar ? '' : 'none';
+                if (mostrar) visiveis += 1;
+            });
+
+            const mostrarBanners = escolhido === 'todos' && !termoPesquisa && !modoDetalhado;
+            bannersViagem.forEach(banner => {
+                banner.style.display = mostrarBanners ? '' : 'none';
+            });
+
+            if (contadorEl) contadorEl.textContent = String(visiveis);
+            semResultadosEl.classList.toggle('visivel', visiveis === 0);
+
+            const haFiltroAtivo = escolhido !== 'todos' || Boolean(termoPesquisa) || modoDetalhado;
+            btnLimpar.classList.toggle('visivel', haFiltroAtivo);
+        }
+
+        function reporFiltros() {
+            selectFiltro.value = 'todos';
+            inputPesquisa.value = '';
+            selectOrdenacao.value = 'padrao';
+            atualizarVista();
+        }
+
+        selectFiltro.addEventListener('change', atualizarVista);
+        selectOrdenacao.addEventListener('change', atualizarVista);
+        inputPesquisa.addEventListener('input', atualizarVista);
+        btnLimpar.addEventListener('click', reporFiltros);
+        btnResetVazio.addEventListener('click', reporFiltros);
+
+        atualizarVista();
     </script>
 </body>
 </html>

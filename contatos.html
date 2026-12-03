@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-temporada="2027">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0BKTCRNV9"></script>
     <script>
@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contactos | Passeios do Miguel</title>
-    <meta name="description" content="Fale com os Passeios do Miguel (RNAAT 688/2026): telefone, WhatsApp, e-mail direto, pontos de embarque e formulário de contacto.">
+    <meta name="description" content="Fale com os Passeios do Miguel (RNAAT 688/2026): telefone, WhatsApp, e-mail direto, agenda de passeios e formulário de contacto.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.passeiosdomiguel.com/contatos.html">
 
@@ -22,23 +22,27 @@
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="base/base-geral.css">
 
     <style>
         :root {
-            --primary: var(--pm-primary, #163a6d);
-            --primary-dark: #0f2749;
+            --primary: #17366d;
+            --primary-dark: #0d2247;
             --primary-soft: #eef4fb;
-            --accent: var(--pm-accent, #d97706);
+            --accent: #d97706;
             --accent-hover: #b45309;
-            --bg: var(--pm-bg, #f4f7fa);
-            --text: var(--pm-text, #1a2536);
-            --muted: var(--pm-muted, #4b5a6d);
-            --surface: var(--pm-surface, #ffffff);
-            --border: var(--pm-border, #d8e1ec);
+            --accent-warm: #ff8c00;
+            --gold-bright: #fbbf24;
+            --bg: #f3f6fb;
+            --band-soft: #e8eff8;
+            --text: #152238;
+            --muted: #51627a;
+            --surface: #ffffff;
+            --border: #dce4ee;
             --whatsapp: #25d366;
             --whatsapp-dark: #15803d;
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -47,10 +51,13 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             background-color: var(--bg);
-            display: flex;
             color: var(--text);
             min-height: 100vh;
             overflow-x: clip;
@@ -61,223 +68,269 @@
             outline-offset: 2px;
         }
 
-        #menu-placeholder {
-            width: 250px;
-            flex-shrink: 0;
-        }
-
-        main {
-            flex-grow: 1;
+        main#mainContent {
             display: flex;
             flex-direction: column;
-            min-width: 0;
+            width: 100%;
         }
 
-        /* BANNER */
-        .banner-contatos {
-            background:
-                linear-gradient(125deg, rgba(15, 39, 73, 0.85) 0%, rgba(22, 58, 109, 0.72) 55%, rgba(15, 23, 42, 0.85) 100%),
-                url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80');
-            background-size: cover;
-            background-position: center 45%;
+        .page-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* 1. CABEÇALHO 100% LARGURA COM 3 FOTOS ROTATIVAS (NATUREZA E CULTURA) */
+        .hero-carousel {
+            position: relative;
+            width: 100%;
             min-height: 390px;
-            padding: 48px 28px 68px;
+            height: 46vh;
+            max-height: 480px;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent);
+            background: var(--primary-dark);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.9s ease, transform 6s ease;
+            pointer-events: none;
+        }
+
+        .hero-slide.is-active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .hero-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                130deg,
+                rgba(9, 24, 46, 0.82) 0%,
+                rgba(23, 54, 109, 0.65) 55%,
+                rgba(9, 24, 46, 0.82) 100%
+            );
+        }
+
+        .hero-carousel-content {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 40px 24px 56px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: #ffffff;
             text-align: center;
-            border-bottom: 4px solid var(--accent);
-            position: relative;
+            color: #ffffff;
         }
 
         .banner-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 15px;
-            border-radius: 6px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #fde68a;
             margin-bottom: 14px;
         }
 
-        .banner-contatos h1 {
-            font-size: clamp(2.1rem, 4.3vw, 3.1rem);
+        .hero-carousel-content h1 {
+            font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
             text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
             margin-bottom: 10px;
-            font-weight: 700;
-            letter-spacing: -0.015em;
-            line-height: 1.14;
         }
 
-        .banner-contatos p {
-            font-size: clamp(0.98rem, 1.75vw, 1.12rem);
+        .hero-carousel-content p {
+            font-size: clamp(0.98rem, 1.7vw, 1.1rem);
             max-width: 680px;
-            font-weight: 400;
-            line-height: 1.6;
+            line-height: 1.65;
             color: rgba(248, 250, 252, 0.95);
         }
 
-        /* CONTACTOS RÁPIDOS */
-        .quick-contact {
+        .hero-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
             display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-top: -30px;
-            padding: 0 24px;
-            position: relative;
-            z-index: 5;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
         }
 
-        .contact-pill {
+        .hero-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: width 0.25s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .hero-dot.is-active {
+            width: 28px;
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
+        }
+
+        /* 2. ATENDIMENTO (1 LINHA POR ITEM) + SMARTPHONE COM AGENDA DINÂMICA */
+        .contact-stage-section {
+            padding: 46px 0 42px;
+        }
+
+        .contact-stage-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(280px, 340px);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .contact-left-panel {
             background: var(--surface);
-            padding: 13px 22px;
-            border-radius: 12px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 14px 34px rgba(15, 39, 73, 0.06);
+        }
+
+        .section-eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            box-shadow: 0 10px 24px rgba(15, 39, 73, 0.1);
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            border: 1px solid var(--border);
-            font-size: 0.94rem;
+            gap: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-hover);
+            margin-bottom: 6px;
         }
 
-        .contact-pill:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
-            box-shadow: 0 14px 28px rgba(15, 39, 73, 0.14);
+        .section-eyebrow::before {
+            content: "";
+            width: 18px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--gold-bright));
         }
 
-        .contact-pill-meta {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1.25;
-        }
-
-        .contact-pill-meta small {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: var(--muted);
-        }
-
-        .btn-call i {
+        .contact-left-panel h2 {
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
         }
 
-        .btn-whats i {
-            color: var(--whatsapp-dark);
-            font-size: 1.3rem;
+        .contact-left-panel .lead {
+            color: var(--muted);
+            font-size: 0.93rem;
+            line-height: 1.65;
+            margin-bottom: 22px;
         }
 
-        /* GRELHA CONTACTOS */
-        .grid-contatos {
-            max-width: 1200px;
-            width: 100%;
-            margin: 48px auto 24px;
-            padding: 0 32px;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .card-contato {
-            background: var(--surface);
-            padding: 26px 20px;
-            border-radius: 14px;
-            text-align: center;
-            border: 1px solid var(--border);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            box-shadow: 0 6px 20px rgba(15, 39, 73, 0.04);
+        /* LISTA VERTICAL: 1 INFORMAÇÃO POR LINHA */
+        .info-rows-list {
             display: flex;
             flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row-item {
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 14px 18px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .card-contato:hover {
-            border-color: #c2d1e3;
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(15, 39, 73, 0.08);
+        .info-row-item:hover {
+            border-color: #bfd1e8;
+            background: #ffffff;
         }
 
-        .card-icon-wrap {
-            width: 54px;
-            height: 54px;
-            border-radius: 12px;
+        .info-row-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .info-row-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
             background: var(--primary-soft);
             color: var(--primary);
-            border: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
-            margin-bottom: 14px;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 1px;
         }
 
-        .card-contato:hover .card-icon-wrap {
-            background: var(--primary);
-            color: #ffffff;
+        .info-row-icon i {
+            color: var(--accent);
         }
 
-        .card-contato strong {
-            font-size: 1.04rem;
-            margin-bottom: 5px;
-            color: var(--primary-dark);
+        .info-row-text strong {
             display: block;
-            font-weight: 600;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
         }
 
-        .card-contato p {
-            font-size: 0.92rem;
-            line-height: 1.45;
-            color: var(--text);
-            font-weight: 500;
+        .info-row-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.48;
             word-break: break-word;
         }
 
-        .card-sub {
-            font-size: 0.78rem;
-            color: var(--muted);
-            margin-top: 8px;
-            line-height: 1.4;
-        }
-
-        .card-actions-row {
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
         .btn-copy-mini {
-            background: var(--bg);
+            background: var(--surface);
             color: var(--primary-dark);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 999px;
             padding: 6px 12px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
             font-family: inherit;
         }
 
@@ -292,175 +345,297 @@
             color: #166534;
         }
 
-        /* BARRA DE ATALHOS RÁPIDOS DE ASSUNTO */
-        .topic-shortcuts-bar {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto 24px;
-            padding: 0 32px;
+        /* MOCKUP SMARTPHONE COM PROPORÇÃO REAL + HORA/DATA + AGENDA + 3 ÍCONES */
+        .phone-column {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .topic-shortcuts-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .topic-chips {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .topic-chip-btn {
-            background: var(--surface);
-            color: var(--primary-dark);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-            font-family: inherit;
-        }
-
-        .topic-chip-btn:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-            transform: translateY(-1px);
-        }
-
-        /* SECÇÃO DO FORMULÁRIO */
-        .form-section {
-            max-width: 1200px;
-            margin: 0 auto 68px;
-            padding: 0 32px;
-            width: 100%;
-        }
-
-        .assistant-card {
-            background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 100%);
-            border-radius: 16px;
-            padding: 32px 36px;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            box-shadow: 0 14px 32px rgba(15, 39, 73, 0.16);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-bottom: 4px solid var(--accent);
-        }
-
-        .assistant-avatar-wrapper {
-            position: relative;
-            flex-shrink: 0;
-            z-index: 1;
-        }
-
-        .assistant-avatar {
-            width: 84px;
-            height: 84px;
-            background: var(--surface);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            color: var(--primary);
-            font-size: 2.3rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
-            border: 3px solid var(--accent);
+            align-items: center;
         }
 
-        .assistant-badge {
-            position: absolute;
-            bottom: -3px;
-            right: -3px;
-            background: #16a34a;
-            width: 18px;
+        .smartphone-frame {
+            width: 308px;
+            min-height: 604px;
+            background: linear-gradient(160deg, #273449 0%, #0f172a 100%);
+            border-radius: 44px;
+            padding: 11px;
+            box-shadow:
+                0 26px 52px rgba(13, 34, 71, 0.28),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .smartphone-screen {
+            flex: 1;
+            border-radius: 34px;
+            overflow: hidden;
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(9, 20, 42, 0.56) 0%, rgba(13, 34, 71, 0.86) 52%, rgba(7, 16, 34, 0.97) 100%),
+                url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=900&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 12px 14px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .phone-notch {
+            width: 96px;
             height: 18px;
+            background: #091120;
+            border-radius: 999px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .phone-notch-speaker {
+            width: 36px;
+            height: 3.5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .phone-notch-cam {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            border: 3px solid var(--primary-dark);
+            background: #1d4ed8;
         }
 
-        .assistant-content {
-            flex-grow: 1;
-            z-index: 1;
+        .phone-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.88);
         }
 
-        .assistant-status-pill {
+        .phone-status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.74rem;
+            gap: 5px;
+            background: rgba(21, 128, 61, 0.38);
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            color: #bbf7d0;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.64rem;
+            font-weight: 700;
+        }
+
+        .phone-status-pill .live-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        .phone-clock-box {
+            text-align: center;
+            padding: 6px 0 2px;
+        }
+
+        .phone-time {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .phone-date {
+            margin-top: 6px;
+            font-size: 0.78rem;
             font-weight: 600;
+            color: #fde68a;
+            text-transform: capitalize;
+        }
+
+        /* AGENDA / CALENDÁRIO DENTRO DO SMARTPHONE */
+        .phone-agenda-widget {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 10px 11px;
+        }
+
+        .phone-agenda-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.67rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: #fde68a;
             margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .assistant-bubble {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-            padding: 18px 22px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+        .phone-agenda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
-        .assistant-bubble h3 {
-            font-size: 1.28rem;
-            margin-bottom: 6px;
+        .phone-agenda-item {
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            padding: 7px 9px;
+            color: #ffffff;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 600;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: inherit;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
-        .assistant-bubble p {
-            font-size: 0.94rem;
-            color: rgba(248, 250, 252, 0.94);
-            line-height: 1.55;
-            font-weight: 400;
+        .phone-agenda-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(251, 191, 36, 0.55);
         }
 
-        .btn-open-form {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.94rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+        .phone-agenda-title {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .phone-agenda-when {
+            display: block;
+            font-size: 0.63rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .phone-agenda-item i {
+            font-size: 0.68rem;
+            color: #fde68a;
             flex-shrink: 0;
-            z-index: 1;
+        }
+
+        /* 3 BOTÕES DE ÍCONES NO TELEMÓVEL */
+        .phone-icon-dock {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .phone-icon-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 6px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
             font-family: inherit;
         }
 
-        .btn-open-form:hover {
+        .phone-icon-action i {
+            font-size: 1.2rem;
+        }
+
+        .phone-icon-action:hover {
             transform: translateY(-2px);
-            background: var(--accent-hover);
+            filter: brightness(1.06);
+        }
+
+        .phone-action--wa {
+            background: linear-gradient(145deg, #22c55e 0%, #15803d 100%);
+        }
+
+        .phone-action--call {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+        }
+
+        .phone-action--msg {
+            background: linear-gradient(145deg, var(--accent-warm) 0%, var(--accent) 100%);
+        }
+
+        .phone-home-bar {
+            width: 96px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.45);
+            margin: 6px auto 0;
+        }
+
+        /* 3. FAIXA DE LOGÍSTICA E EMBARQUES */
+        .section-band--soft {
+            background-color: var(--band-soft);
+            border-top: 1px solid rgba(23, 54, 109, 0.08);
+            border-bottom: 1px solid rgba(23, 54, 109, 0.08);
+            padding: 44px 0 50px;
+        }
+
+        .boarding-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .boarding-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 6px 18px rgba(15, 39, 73, 0.05);
+            transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+        }
+
+        .boarding-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(15, 39, 73, 0.09);
+        }
+
+        .boarding-card h3 {
+            color: var(--primary);
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .boarding-card h3 i {
+            color: var(--accent);
+        }
+
+        .boarding-card p {
+            color: var(--muted);
+            font-size: 0.87rem;
+            line-height: 1.6;
         }
 
         /* OVERLAY E PAINEL DESLIZANTE DO FORMULÁRIO */
@@ -492,7 +667,7 @@
             background: var(--surface);
             z-index: 9999;
             box-shadow: -12px 0 34px rgba(10, 22, 40, 0.24);
-            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: right 0.35s var(--ease-spring);
             display: flex;
             flex-direction: column;
             overflow-y: auto;
@@ -520,7 +695,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-close-drawer {
@@ -580,7 +755,7 @@
             width: 100%;
             padding: 12px 14px 12px 42px;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.92rem;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -599,7 +774,7 @@
         .form-container textarea:focus {
             border-color: var(--primary);
             background: var(--surface);
-            box-shadow: 0 0 0 3px rgba(22, 58, 109, 0.1);
+            box-shadow: 0 0 0 3px rgba(23, 54, 109, 0.1);
         }
 
         .char-counter {
@@ -620,16 +795,16 @@
         }
 
         .form-container button[type="submit"] {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: #ffffff;
             padding: 14px 18px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             width: 100%;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            transition: background-color 0.2s ease, transform 0.15s ease, filter 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -638,7 +813,8 @@
         }
 
         .form-container button[type="submit"]:hover:not(:disabled) {
-            background: var(--accent);
+            filter: brightness(1.06);
+            transform: translateY(-1px);
         }
 
         .form-container button[type="submit"]:disabled {
@@ -705,65 +881,21 @@
             background: #166534;
         }
 
-        @media (max-width: 1150px) {
-            .grid-contatos {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 1024px) {
-            body {
-                flex-direction: column;
-            }
-
-            #menu-placeholder {
-                width: 100%;
-                height: auto;
-            }
-
-            .assistant-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 28px 22px;
-            }
-
-            .assistant-bubble h3 {
-                justify-content: center;
+        @media (max-width: 960px) {
+            .contact-stage-grid,
+            .boarding-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 640px) {
-            .grid-contatos {
-                grid-template-columns: 1fr;
-                padding: 0 18px;
-                margin-top: 36px;
+            .contact-left-panel {
+                padding: 22px 18px;
             }
-
-            .topic-shortcuts-bar {
-                padding: 0 18px;
-            }
-
-            .banner-contatos {
-                min-height: 320px;
-                padding: 36px 20px 56px;
-            }
-
-            .form-section {
-                padding: 0 18px;
-            }
-
-            .quick-contact {
+            .info-row-item {
                 flex-direction: column;
-                align-items: center;
-                margin-top: -26px;
+                align-items: flex-start;
             }
-
-            .contact-pill {
-                width: 100%;
-                max-width: 340px;
-                justify-content: center;
-            }
-
             .form-drawer {
                 max-width: 100%;
             }
@@ -773,129 +905,172 @@
 
 <body data-pagina="geral">
 
+    <!-- Menu superior gerido pela base -->
     <div id="menu-placeholder"></div>
 
     <main id="mainContent">
 
-        <section class="banner-contatos" aria-label="Contactos - Passeios do Miguel">
-            <span class="banner-badge"><i class="fas fa-compass" aria-hidden="true"></i> Passeios do Miguel · RNAAT 688/2026</span>
-            <h1>Fale Connosco</h1>
-            <p>Estamos à distância de um clique para esclarecer dúvidas, confirmar embarques ou planear a sua próxima viagem em grupo.</p>
-        </section>
+        <!-- 1. CABEÇALHO 100% LARGURA COM 3 FOTOS ROTATIVAS (NATUREZA E CULTURA) -->
+        <section class="hero-carousel" aria-label="Cabeçalho de contactos com imagens rotativas">
+            <div class="hero-slide is-active" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80');"></div>
 
-        <div class="quick-contact">
-            <a href="tel:+351965715465" class="contact-pill btn-call">
-                <i class="fas fa-phone-alt" aria-hidden="true"></i>
-                <div class="contact-pill-meta">
-                    <span>Ligar: 965 715 465</span>
-                    <small>Chamada rede móvel nacional</small>
-                </div>
-            </a>
-
-            <a href="https://wa.me/351965715465" target="_blank" rel="noopener noreferrer" class="contact-pill btn-whats">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                <div class="contact-pill-meta">
-                    <span>Mensagem WhatsApp</span>
-                    <small>Atendimento rápido e direto</small>
-                </div>
-            </a>
-        </div>
-
-        <section class="grid-contatos" aria-label="Informações de contacto">
-
-            <div class="card-contato">
-                <div class="card-icon-wrap">
-                    <i class="fas fa-user-tie" aria-hidden="true"></i>
-                </div>
-                <strong>Responsável</strong>
-                <p>Miguel Figueiredo</p>
-                <span class="card-sub">Organização e acompanhamento direto</span>
+            <div class="hero-carousel-content">
+                <span class="banner-badge"><i class="fas fa-compass" aria-hidden="true"></i> Passeios do Miguel · RNAAT 688/2026</span>
+                <h1>Fale Connosco</h1>
+                <p>Estamos à distância de uma chamada ou mensagem para esclarecer dúvidas, confirmar embarques ou planear a sua próxima viagem em grupo.</p>
             </div>
 
-            <div class="card-contato">
-                <div class="card-icon-wrap">
-                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
-                </div>
-                <strong>Base &amp; Embarques</strong>
-                <p>São Pedro do Sul, Viseu</p>
-                <span class="card-sub">Partidas habituais na região de Viseu e Lafões</span>
-            </div>
-
-            <div class="card-contato">
-                <div class="card-icon-wrap">
-                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                </div>
-                <strong>Disponibilidade</strong>
-                <p>Segunda a Domingo</p>
-                <span class="card-sub">Apoio a reservas, grupos e itinerários</span>
-                <div class="card-actions-row">
-                    <button type="button" class="btn-copy-mini" data-copy="965715465" aria-label="Copiar número de telefone 965 715 465">
-                        <i class="fas fa-copy" aria-hidden="true"></i> <span>Copiar 965 715 465</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="card-contato">
-                <div class="card-icon-wrap">
-                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
-                </div>
-                <strong>E-mail Direto</strong>
-                <p><a href="mailto:passeiosdomiguel@gmail.com" style="color: inherit; text-decoration: none;">passeiosdomiguel@gmail.com</a></p>
-                <span class="card-sub">Resposta habitual em menos de 24h</span>
-                <div class="card-actions-row">
-                    <button type="button" class="btn-copy-mini" data-copy="passeiosdomiguel@gmail.com" aria-label="Copiar endereço de e-mail passeiosdomiguel@gmail.com">
-                        <i class="fas fa-copy" aria-hidden="true"></i> <span>Copiar e-mail</span>
-                    </button>
-                </div>
-            </div>
-
-        </section>
-
-        <div class="topic-shortcuts-bar" aria-label="Atalhos de contacto por assunto">
-            <span class="topic-shortcuts-label">
-                <i class="fas fa-bolt" style="color: var(--accent);" aria-hidden="true"></i> Fale connosco sobre:
-            </span>
-            <div class="topic-chips">
-                <button type="button" class="topic-chip-btn" data-topic="Reserva ou informação sobre passeio">
-                    <i class="fas fa-ticket-alt" aria-hidden="true"></i> Reservas e Passeios
-                </button>
-                <button type="button" class="topic-chip-btn" data-topic="Pontos de embarque e horários">
-                    <i class="fas fa-map-pin" aria-hidden="true"></i> Embarques e Horários
-                </button>
-                <button type="button" class="topic-chip-btn" data-topic="Grupo ou excursão privada">
-                    <i class="fas fa-users" aria-hidden="true"></i> Grupos e Excursões
-                </button>
-                <button type="button" class="topic-chip-btn" data-topic="Feedback ou outro assunto">
-                    <i class="fas fa-users" aria-hidden="true"></i> Feedback ou outro assunto
-                </button>
-            </div>
-        </div>
-
-        <section class="form-section" aria-label="Enviar mensagem">
-            <div class="assistant-card">
-                <div class="assistant-avatar-wrapper">
-                    <div class="assistant-avatar">
-                        <i class="fas fa-bus" aria-hidden="true"></i>
-                    </div>
-                    <span class="assistant-badge" title="Disponível"></span>
-                </div>
-                <div class="assistant-content">
-                    <div class="assistant-status-pill">
-                        <i class="fas fa-circle" style="font-size: 0.55rem; color: #4ade80;" aria-hidden="true"></i>
-                        Atendimento personalizado
-                    </div>
-                    <div class="assistant-bubble">
-                        <h3><i class="fas fa-comment-dots" style="color: var(--accent);" aria-hidden="true"></i> Olá! Como podemos ajudar hoje?</h3>
-                        <p>Tem dúvidas sobre próximos passeios, lugares disponíveis, locais de embarque ou excursões para grupos? Abra o formulário e deixe a sua mensagem.</p>
-                    </div>
-                </div>
-                <button type="button" class="btn-open-form" id="btn-open-drawer">
-                    <i class="fas fa-pen" aria-hidden="true"></i>
-                    Escrever Mensagem
-                </button>
+            <div class="hero-dots" role="tablist" aria-label="Selecionar fotografia do cabeçalho">
+                <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Fotografia 1"></button>
+                <button type="button" class="hero-dot" data-slide="1" aria-label="Fotografia 2"></button>
+                <button type="button" class="hero-dot" data-slide="2" aria-label="Fotografia 3"></button>
             </div>
         </section>
 
+        <!-- 2. ATENDIMENTO (1 LINHA POR ITEM) + SMARTPHONE COM AGENDA DINÂMICA -->
+        <section class="contact-stage-section" aria-label="Canais de contacto e telemóvel direto">
+            <div class="page-container">
+                <div class="contact-stage-grid">
+                    <div class="contact-left-panel">
+                        <span class="section-eyebrow">Atendimento Direto</span>
+                        <h2>Fale connosco de forma simples</h2>
+                        <p class="lead">
+                            Coordenação direta por <strong>Miguel Figueiredo</strong>. Se precisa de confirmar um lugar, saber detalhes de um roteiro ou combinar um embarque em rota, escolha o canal mais prático para si.
+                        </p>
+
+                        <div class="info-rows-list">
+                            <div class="info-row-item">
+                                <div class="info-row-main">
+                                    <div class="info-row-icon"><i class="fas fa-user-tie" aria-hidden="true"></i></div>
+                                    <div class="info-row-text">
+                                        <strong>Responsável</strong>
+                                        <span>Miguel Figueiredo · Organização e acompanhamento em viagem.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-row-item">
+                                <div class="info-row-main">
+                                    <div class="info-row-icon"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></div>
+                                    <div class="info-row-text">
+                                        <strong>Partida e Embarques em Rota</strong>
+                                        <span>Saída de São Pedro do Sul, com embarques em rota (Vouzela, Oliveira de Frades, Viseu e Castro Daire).</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-row-item">
+                                <div class="info-row-main">
+                                    <div class="info-row-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
+                                    <div class="info-row-text">
+                                        <strong>Telefone / WhatsApp · 965 715 465</strong>
+                                        <span>Disponível de segunda a domingo para reservas e dúvidas.</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-copy-mini" data-copy="965715465">
+                                    <i class="fas fa-copy" aria-hidden="true"></i> <span>Copiar</span>
+                                </button>
+                            </div>
+
+                            <div class="info-row-item">
+                                <div class="info-row-main">
+                                    <div class="info-row-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></div>
+                                    <div class="info-row-text">
+                                        <strong>E-mail Direto · passeiosdomiguel@gmail.com</strong>
+                                        <span>Resposta habitual em menos de 24 horas.</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-copy-mini" data-copy="passeiosdomiguel@gmail.com">
+                                    <i class="fas fa-copy" aria-hidden="true"></i> <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SMARTPHONE: HORA/DATA + AGENDA DINÂMICA + 3 ÍCONES -->
+                    <div class="phone-column">
+                        <div class="smartphone-frame" aria-label="Telemóvel de contacto direto Passeios do Miguel">
+                            <div class="smartphone-screen">
+                                <div>
+                                    <div class="phone-notch" aria-hidden="true">
+                                        <span class="phone-notch-speaker"></span>
+                                        <span class="phone-notch-cam"></span>
+                                    </div>
+
+                                    <div class="phone-top-meta">
+                                        <span><i class="fas fa-signal" aria-hidden="true"></i> PT · 5G</span>
+                                        <span class="phone-status-pill">
+                                            <span class="live-dot"></span> Disponível
+                                        </span>
+                                    </div>
+
+                                    <div class="phone-clock-box">
+                                        <div class="phone-time" id="phoneClockTime">01:43</div>
+                                        <div class="phone-date" id="phoneClockDate">quarta-feira, 2 de dezembro</div>
+                                    </div>
+                                </div>
+
+                                <!-- AGENDA DINÂMICA DENTRO DO SMARTPHONE -->
+                                <div class="phone-agenda-widget" aria-label="Agenda de próximos passeios">
+                                    <div class="phone-agenda-head">
+                                        <span><i class="far fa-calendar-check" aria-hidden="true"></i> Agenda 2027</span>
+                                        <span id="phoneAgendaCount">Próximos</span>
+                                    </div>
+                                    <div class="phone-agenda-list" id="phoneAgendaList"></div>
+                                </div>
+
+                                <!-- 3 BOTÕES DE ÍCONES NO TELEMÓVEL -->
+                                <div class="phone-icon-dock" aria-label="Ações rápidas por ícone">
+                                    <a href="https://wa.me/351965715465?text=Ol%C3%A1%20Miguel%2C%20gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20os%20passeios." target="_blank" rel="noopener noreferrer" class="phone-icon-action phone-action--wa" aria-label="Enviar mensagem no WhatsApp">
+                                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                        <span>WhatsApp</span>
+                                    </a>
+
+                                    <a href="tel:+351965715465" class="phone-icon-action phone-action--call" aria-label="Ligar para 965 715 465">
+                                        <i class="fas fa-phone" aria-hidden="true"></i>
+                                        <span>Ligar</span>
+                                    </a>
+
+                                    <button type="button" class="phone-icon-action phone-action--msg" id="btn-open-drawer" aria-label="Abrir formulário de mensagem">
+                                        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                                        <span>Mensagem</span>
+                                    </button>
+                                </div>
+
+                                <div class="phone-home-bar" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FAIXA DE LOGÍSTICA E EMBARQUES -->
+        <section class="section-band--soft" aria-label="Informações de embarque e acompanhamento">
+            <div class="page-container">
+                <span class="section-eyebrow">Logística Clara</span>
+                <h2 style="color:var(--primary); font-size:clamp(1.4rem,2.3vw,1.85rem); font-weight:800;">O que convém saber antes de falar connosco</h2>
+
+                <div class="boarding-grid">
+                    <div class="boarding-card">
+                        <h3><i class="fas fa-bus" aria-hidden="true"></i> Saída e Embarques em Rota</h3>
+                        <p>A partida realiza-se em <strong>São Pedro do Sul</strong>, com embarques em rota mediante confirmação prévia em <strong>Vouzela</strong>, <strong>Oliveira de Frades</strong>, <strong>Viseu</strong> e <strong>Castro Daire</strong>.</p>
+                    </div>
+                    <div class="boarding-card">
+                        <h3><i class="fas fa-ticket-alt" aria-hidden="true"></i> Inscrições e Confirmação</h3>
+                        <p>As inscrições para a temporada abrem a partir de <strong>19 de dezembro</strong>, ficando o lugar garantido após confirmação e pagamento no prazo indicado.</p>
+                    </div>
+                    <div class="boarding-card">
+                        <h3><i class="fas fa-users" aria-hidden="true"></i> Grupos e Dúvidas Especiais</h3>
+                        <p>Se viaja sozinho, em família ou pretende consultar condições para um grupo, fale connosco antes da viagem para ajudarmos em tudo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO DESLIZANTE -->
         <div class="drawer-overlay" id="drawer-overlay"></div>
 
         <aside class="form-drawer" id="form-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
@@ -978,14 +1153,162 @@
             </div>
         </aside>
 
+        <!-- Rodapé gerido pela base/config-site.js -->
         <div id="rodape-placeholder"></div>
-        <div id="footer-placeholder"></div>
 
     </main>
 
     <script src="base/config-site.js" defer></script>
 
     <script>
+        // 1. Carrossel de 3 fotos rotativas no cabeçalho
+        (function () {
+            const slides = Array.from(document.querySelectorAll(".hero-slide"));
+            const dots = Array.from(document.querySelectorAll(".hero-dot"));
+            if (!slides.length) return;
+
+            let idx = 0;
+            let timer = null;
+
+            function goToSlide(nextIdx) {
+                idx = (nextIdx + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+                dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+            }
+
+            function startAuto() {
+                clearInterval(timer);
+                timer = setInterval(() => goToSlide(idx + 1), 5200);
+            }
+
+            dots.forEach((dot) => {
+                dot.addEventListener("click", () => {
+                    goToSlide(Number(dot.getAttribute("data-slide") || 0));
+                    startAuto();
+                });
+            });
+
+            startAuto();
+        })();
+
+        // 2. Relógio local e data atualizados no ecrã do smartphone
+        (function () {
+            const timeEl = document.getElementById("phoneClockTime");
+            const dateEl = document.getElementById("phoneClockDate");
+            if (!timeEl || !dateEl) return;
+
+            function updateClock() {
+                const now = new Date();
+                try {
+                    timeEl.textContent = now.toLocaleTimeString("pt-PT", {
+                        timeZone: "Europe/Lisbon",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+                    dateEl.textContent = now.toLocaleDateString("pt-PT", {
+                        timeZone: "Europe/Lisbon",
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long"
+                    });
+                } catch {
+                    const hh = String(now.getHours()).padStart(2, "0");
+                    const mm = String(now.getMinutes()).padStart(2, "0");
+                    timeEl.textContent = `${hh}:${mm}`;
+                }
+            }
+
+            updateClock();
+            setInterval(updateClock, 15000);
+        })();
+
+        // 3. Agenda dinâmica dentro do smartphone:
+        // Mostra MAX_VISIVEIS passeios (ex.: 3 ou 6). Quando passa a data de um passeio,
+        // ele desaparece e entra o seguinte da lista.
+        (function () {
+            const MAX_VISIVEIS = 3; // Pode alterar para 6 se quiser mostrar 6 de cada vez
+            const listEl = document.getElementById("phoneAgendaList");
+            const countEl = document.getElementById("phoneAgendaCount");
+            if (!listEl) return;
+
+            const PASSEIOS_AGENDA = [
+                {
+                    titulo: "Entrudo Chocalheiro · Podence",
+                    dataTexto: "7 fev. 2027",
+                    dataISO: "2027-02-07"
+                },
+                {
+                    titulo: "Sexta-Feira Santa · Braga",
+                    dataTexto: "26 mar. 2027",
+                    dataISO: "2027-03-26"
+                },
+                {
+                    titulo: "Bombarral · Jardim Oriental",
+                    dataTexto: "17 abr. 2027",
+                    dataISO: "2027-04-17"
+                },
+                {
+                    titulo: "Festa das Cruzes · Barcelos",
+                    dataTexto: "1 mai. 2027",
+                    dataISO: "2027-05-01"
+                },
+                {
+                    titulo: "Festa das Rosas · Vila Franca do Lima",
+                    dataTexto: "8 mai. 2027",
+                    dataISO: "2027-05-08"
+                },
+                {
+                    titulo: "Festa dos Tabuleiros · Tomar",
+                    dataTexto: "11 jul. 2027",
+                    dataISO: "2027-07-11"
+                }
+                // Quando passarem datas e quiser adicionar novos passeios na fila, basta acrescentar aqui:
+                // { titulo: "Novo Passeio", dataTexto: "15 ago. 2027", dataISO: "2027-08-15" }
+            ];
+
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            const ativos = PASSEIOS_AGENDA.filter((p) => {
+                const d = new Date(p.dataISO + "T00:00:00");
+                return d >= hoje;
+            });
+
+            const visiveis = ativos.slice(0, MAX_VISIVEIS);
+
+            if (countEl) {
+                countEl.textContent = visiveis.length ? `${visiveis.length} ativos` : "Em breve";
+            }
+
+            if (!visiveis.length) {
+                listEl.innerHTML = `<div style="font-size:0.7rem;color:#cbd5e1;padding:4px 2px;">Novos passeios em atualização.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = "";
+            visiveis.forEach((p) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "phone-agenda-item";
+                btn.innerHTML = `
+                    <div>
+                        <span class="phone-agenda-title">${p.titulo}</span>
+                        <span class="phone-agenda-when">${p.dataTexto}</span>
+                    </div>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                `;
+                btn.addEventListener("click", () => {
+                    const campoAssunto = document.getElementById("campo-assunto");
+                    if (campoAssunto) campoAssunto.value = "Reserva ou informação sobre passeio";
+                    window.abrirFormularioContacto(
+                        `Olá Miguel, gostaria de informações sobre o passeio "${p.titulo}" (${p.dataTexto}).`
+                    );
+                });
+                listEl.appendChild(btn);
+            });
+        })();
+
+        // 4. Copiar contactos rápidos
         document.querySelectorAll('.btn-copy-mini').forEach((btn) => {
             btn.addEventListener('click', async () => {
                 const valor = btn.getAttribute('data-copy') || '';
@@ -1031,9 +1354,8 @@
                 }
             });
         });
-    </script>
 
-    <script>
+        // 5. Gaveta de mensagem e envio Formspree
         const btnOpenDrawer = document.getElementById('btn-open-drawer');
         const btnCloseDrawer = document.getElementById('btn-close-drawer');
         const drawerOverlay = document.getElementById('drawer-overlay');
@@ -1059,9 +1381,9 @@
             contadorCaracteres.textContent = `${atual} / ${maximo} caracteres`;
         }
 
-        function openDrawer(assuntoSelecionado = null) {
-            if (assuntoSelecionado && campoAssunto) {
-                campoAssunto.value = assuntoSelecionado;
+        function openDrawer(mensagemSugerida = null) {
+            if (mensagemSugerida && campoMensagem) {
+                campoMensagem.value = mensagemSugerida;
             }
             atualizarLinkWhatsApp();
             atualizarContador();
@@ -1078,6 +1400,8 @@
             }, 220);
         }
 
+        window.abrirFormularioContacto = openDrawer;
+
         function closeDrawer() {
             formDrawer.classList.remove('active');
             formDrawer.setAttribute('aria-hidden', 'true');
@@ -1093,22 +1417,9 @@
         btnCloseDrawer.addEventListener('click', closeDrawer);
         drawerOverlay.addEventListener('click', closeDrawer);
 
-        document.querySelectorAll('.topic-chip-btn').forEach((chip) => {
-            chip.addEventListener('click', () => {
-                const topico = chip.getAttribute('data-topic');
-                openDrawer(topico);
-            });
-        });
-
-        if (campoAssunto) {
-            campoAssunto.addEventListener('change', atualizarLinkWhatsApp);
-        }
-        if (campoNome) {
-            campoNome.addEventListener('input', atualizarLinkWhatsApp);
-        }
-        if (campoMensagem) {
-            campoMensagem.addEventListener('input', atualizarContador);
-        }
+        if (campoAssunto) campoAssunto.addEventListener('change', atualizarLinkWhatsApp);
+        if (campoNome) campoNome.addEventListener('input', atualizarLinkWhatsApp);
+        if (campoMensagem) campoMensagem.addEventListener('input', atualizarContador);
 
         document.addEventListener('keydown', function(e) {
             if (!formDrawer || !formDrawer.classList.contains('active')) return;
@@ -1136,9 +1447,7 @@
                 }
             }
         });
-    </script>
 
-    <script>
         const form = document.getElementById("contact-form");
         const btnSubmit = document.getElementById("btn-submit-form");
         const btnSubmitLabel = document.getElementById("btn-submit-label");
@@ -1161,9 +1470,7 @@
             e.preventDefault();
 
             const honeypot = form.querySelector('input[name="website"]');
-            if (honeypot && honeypot.value.trim() !== "") {
-                return;
-            }
+            if (honeypot && honeypot.value.trim() !== "") return;
 
             const nomeInput = form.querySelector('input[name="nome"]');
             const emailInput = form.querySelector('input[name="email"]');
@@ -1198,9 +1505,7 @@
                 const response = await fetch("https://formspree.io/f/mdawddar", {
                     method: "POST",
                     body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (response.ok) {
@@ -1214,7 +1519,7 @@
                         mensagemSucesso.style.display = "none";
                     }, 4000);
                 } else {
-                    mostrarErro("Ocorreu um erro ao enviar a mensagem. Tente novamente ou fale diretamente via WhatsApp.");
+                    mostrarErro("Ocorreu um erro ao enviar a mensagem. Tente novamente ou fale via WhatsApp.");
                 }
             } catch (error) {
                 mostrarErro("Não foi possível concluir o envio agora. Verifique a ligação ou fale via WhatsApp.");

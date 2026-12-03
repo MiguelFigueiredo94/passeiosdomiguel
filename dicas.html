@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-temporada="2027">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0BKTCRNV9"></script>
     <script>
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Dicas de Viagem | Passeios do Miguel">
     <meta property="og:description" content="Orientações práticas para viajar com conforto, segurança e pontualidade em cada excursão organizada.">
     <meta property="og:url" content="https://www.passeiosdomiguel.com/dicas.html">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,6 @@
 
         body {
             font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            display: flex;
             background-color: var(--bg);
             min-height: 100vh;
             color: var(--text);
@@ -89,19 +88,14 @@
             outline-offset: 2px;
         }
 
-        #menu-placeholder {
-            width: 250px;
-            flex-shrink: 0;
-        }
-
-        main {
-            flex-grow: 1;
+        main#mainContent {
             display: flex;
             flex-direction: column;
             min-width: 0;
+            width: 100%;
         }
 
-        /* BANNER COM CARROSSEL DE 3 IMAGENS */
+        /* BANNER COM CARROSSEL DE 3 IMAGENS DE VIAGEM E TURISMO */
         .banner-dicas {
             position: relative;
             min-height: 360px;
@@ -145,9 +139,9 @@
             z-index: 1;
             background: linear-gradient(
                 125deg,
-                rgba(15, 39, 73, 0.86) 0%,
-                rgba(22, 58, 109, 0.74) 55%,
-                rgba(15, 23, 42, 0.86) 100%
+                rgba(15, 39, 73, 0.84) 0%,
+                rgba(22, 58, 109, 0.72) 55%,
+                rgba(15, 23, 42, 0.84) 100%
             );
         }
 
@@ -280,6 +274,118 @@
             flex-grow: 1;
         }
 
+        /* CHECKLIST INTERATIVA DE PREPARAÇÃO */
+        .checklist-mala-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 20px rgba(15, 39, 73, 0.04);
+        }
+
+        .checklist-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .checklist-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checklist-header h2 i {
+            color: var(--accent);
+        }
+
+        .checklist-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .btn-limpar-check {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-limpar-check:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .progresso-barra {
+            width: 100%;
+            height: 8px;
+            background: var(--primary-soft);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .progresso-preenchido {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.25s ease;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .check-item-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+
+        .check-item-label:hover {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .check-item-label input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .check-item-label.checked span {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
         /* BARRA DE FILTROS E PESQUISA */
         .filtros-dicas {
             background: var(--surface);
@@ -299,7 +405,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .chips-dicas {
@@ -332,6 +438,28 @@
         .btn-chip-dica.active {
             background: var(--primary);
             border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-dica-surpresa {
+            height: 38px;
+            padding: 0 13px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            background: #fffbeb;
+            color: var(--accent-hover);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-dica-surpresa:hover {
+            background: var(--accent);
             color: #ffffff;
         }
 
@@ -426,6 +554,12 @@
             border-left-color: var(--accent);
             border-color: #c2d1e3;
             box-shadow: 0 12px 24px rgba(15, 39, 73, 0.08);
+        }
+
+        .card-dica.destacada {
+            border-left-color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16), 0 12px 24px rgba(15, 39, 73, 0.1);
         }
 
         .card-dica.hidden {
@@ -598,25 +732,13 @@
             .card-dica,
             .btn-chip-dica,
             .btn-cta-dicas,
-            .btn-cta-secundario {
+            .btn-cta-secundario,
+            .progresso-preenchido {
                 transition: none !important;
             }
         }
 
         @media (max-width: 1024px) {
-            body {
-                display: block;
-            }
-
-            #menu-placeholder {
-                width: 100%;
-                height: auto;
-            }
-
-            main {
-                width: 100%;
-            }
-
             .container-dicas {
                 grid-template-columns: 1fr;
             }
@@ -670,14 +792,16 @@
 </head>
 <body data-pagina="geral">
 
+    <!-- Menu superior / navegação gerido por base/config-site.js -->
     <div id="menu-placeholder"></div>
 
     <main id="mainContent">
         <section class="banner-dicas" aria-roledescription="carousel" aria-label="Dicas de Viagem — Passeios do Miguel">
+            <!-- 3 IMAGENS DE TURISMO E VIAGENS -->
             <div class="hero-slides-layer" id="heroSlidesLayer">
-                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Preparação e planeamento de viagem"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Estrada aberta e passeios em grupo"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Convívio, cultura e descoberta em cada destino"></div>
+                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Costa e paisagem de viagem"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Passeio de barco e turismo de natureza"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Património histórico e destinos culturais"></div>
             </div>
 
             <div class="hero-overlay"></div>
@@ -716,6 +840,41 @@
         </section>
 
         <section class="seccao-dicas" aria-label="Lista de dicas práticas">
+
+            <!-- CHECKLIST INTERATIVA DE PREPARAÇÃO -->
+            <div class="checklist-mala-card" aria-label="Checklist rápida antes de sair">
+                <div class="checklist-header">
+                    <h2><i class="fas fa-tasks" aria-hidden="true"></i> Checklist Rápida Antes de Sair</h2>
+                    <div class="checklist-controls">
+                        <span id="checklistProgressoTexto">0 / 6 concluídos</span>
+                        <button type="button" class="btn-limpar-check" id="limparChecklistBtn">Repor</button>
+                    </div>
+                </div>
+                <div class="progresso-barra">
+                    <div class="progresso-preenchido" id="checklistBarra"></div>
+                </div>
+                <div class="checklist-grid" id="checklistMalaGrid">
+                    <label class="check-item-label" data-check-id="doc">
+                        <input type="checkbox"> <span>Identificação válida</span>
+                    </label>
+                    <label class="check-item-label" data-check-id="calcado">
+                        <input type="checkbox"> <span>Calçado confortável</span>
+                    </label>
+                    <label class="check-item-label" data-check-id="agua">
+                        <input type="checkbox"> <span>Água e reforço ligeiro</span>
+                    </label>
+                    <label class="check-item-label" data-check-id="bateria">
+                        <input type="checkbox"> <span>Telemóvel / powerbank</span>
+                    </label>
+                    <label class="check-item-label" data-check-id="meds">
+                        <input type="checkbox"> <span>Medicação diária</span>
+                    </label>
+                    <label class="check-item-label" data-check-id="numerario">
+                        <input type="checkbox"> <span>Algum numerário</span>
+                    </label>
+                </div>
+            </div>
+
             <div class="filtros-dicas">
                 <div class="filtros-dicas-left">
                     <div class="chips-dicas" role="group" aria-label="Filtrar dicas por categoria">
@@ -724,6 +883,9 @@
                         <button type="button" class="btn-chip-dica" data-cat="bordo">A Bordo</button>
                         <button type="button" class="btn-chip-dica" data-cat="destino">Destino &amp; Grupo</button>
                     </div>
+                    <button type="button" class="btn-dica-surpresa" id="dicaAleatoriaBtn">
+                        <i class="fas fa-random" aria-hidden="true"></i> Destacar dica
+                    </button>
                     <span class="resumo-dicas" id="resumoDicas">12 dicas</span>
                 </div>
 
@@ -864,9 +1026,9 @@
             </section>
         </section>
 
+        <!-- Rodapé gerido por base/config-site.js -->
         <div class="footer-wrapper">
             <div id="rodape-placeholder"></div>
-            <div id="footer-placeholder"></div>
         </div>
     </main>
 
@@ -875,10 +1037,19 @@
         (function () {
             "use strict";
 
+            window.addEventListener("DOMContentLoaded", () => {
+                const rodape = document.getElementById("rodape-placeholder");
+                if (rodape && !document.getElementById("footer-placeholder")) {
+                    const alias = document.createElement("div");
+                    alias.id = "footer-placeholder";
+                    rodape.appendChild(alias);
+                }
+            });
+
             const prefersReducedMotion =
                 window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            // Carrossel de 3 imagens no cabeçalho
+            // 1. Carrossel de 3 imagens no cabeçalho
             const slides = Array.from(document.querySelectorAll(".hero-slide"));
             const dots = Array.from(document.querySelectorAll(".hero-dot"));
             let currentSlide = 0;
@@ -929,7 +1100,72 @@
 
             startAutoSlide();
 
-            // Filtro e pesquisa de dicas
+            // 2. Checklist interativa com persistência em localStorage
+            const STORAGE_KEY = "pm_dicas_checklist_2027";
+            const checkLabels = Array.from(document.querySelectorAll(".check-item-label"));
+            const progressoTexto = document.getElementById("checklistProgressoTexto");
+            const checklistBarra = document.getElementById("checklistBarra");
+            const limparChecklistBtn = document.getElementById("limparChecklistBtn");
+
+            function atualizarProgressoChecklist() {
+                const total = checkLabels.length;
+                let marcados = 0;
+                const idsMarcados = [];
+
+                checkLabels.forEach((lbl) => {
+                    const cb = lbl.querySelector('input[type="checkbox"]');
+                    const checked = Boolean(cb && cb.checked);
+                    lbl.classList.toggle("checked", checked);
+                    if (checked) {
+                        marcados++;
+                        idsMarcados.push(lbl.getAttribute("data-check-id"));
+                    }
+                });
+
+                if (progressoTexto) {
+                    progressoTexto.textContent = `${marcados} / ${total} concluídos`;
+                }
+                if (checklistBarra) {
+                    const pct = total ? Math.round((marcados / total) * 100) : 0;
+                    checklistBarra.style.width = `${pct}%`;
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(idsMarcados));
+                } catch {}
+            }
+
+            try {
+                const salvos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                if (Array.isArray(salvos)) {
+                    checkLabels.forEach((lbl) => {
+                        const id = lbl.getAttribute("data-check-id");
+                        const cb = lbl.querySelector('input[type="checkbox"]');
+                        if (cb && salvos.includes(id)) {
+                            cb.checked = true;
+                        }
+                    });
+                }
+            } catch {}
+
+            checkLabels.forEach((lbl) => {
+                const cb = lbl.querySelector('input[type="checkbox"]');
+                if (cb) cb.addEventListener("change", atualizarProgressoChecklist);
+            });
+
+            if (limparChecklistBtn) {
+                limparChecklistBtn.addEventListener("click", () => {
+                    checkLabels.forEach((lbl) => {
+                        const cb = lbl.querySelector('input[type="checkbox"]');
+                        if (cb) cb.checked = false;
+                    });
+                    atualizarProgressoChecklist();
+                });
+            }
+
+            atualizarProgressoChecklist();
+
+            // 3. Filtro, pesquisa e destaque aleatório de dicas
             const cards = Array.from(document.querySelectorAll(".card-dica"));
             const chips = Array.from(document.querySelectorAll(".btn-chip-dica"));
             const resumoDicas = document.getElementById("resumoDicas");
@@ -937,6 +1173,7 @@
             const limparDicaBtn = document.getElementById("limparDicaBtn");
             const estadoVazio = document.getElementById("estado-vazio-dicas");
             const resetDicasBtn = document.getElementById("resetDicasBtn");
+            const dicaAleatoriaBtn = document.getElementById("dicaAleatoriaBtn");
 
             let catAtiva = "todas";
             let termo = "";
@@ -952,6 +1189,10 @@
             function syncLimpar() {
                 if (!limparDicaBtn) return;
                 limparDicaBtn.classList.toggle("visivel", Boolean(termo.trim()));
+            }
+
+            function limparDestaques() {
+                cards.forEach((c) => c.classList.remove("destacada"));
             }
 
             function aplicarFiltroDicas() {
@@ -981,9 +1222,21 @@
                 }
             }
 
+            if (dicaAleatoriaBtn) {
+                dicaAleatoriaBtn.addEventListener("click", () => {
+                    const disponiveis = cards.filter((c) => !c.classList.contains("hidden"));
+                    if (!disponiveis.length) return;
+                    limparDestaques();
+                    const escolhida = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+                    escolhida.classList.add("destacada");
+                    escolhida.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+                });
+            }
+
             chips.forEach((chip) => {
                 chip.addEventListener("click", () => {
                     catAtiva = chip.dataset.cat || "todas";
+                    limparDestaques();
                     aplicarFiltroDicas();
                 });
             });
@@ -991,6 +1244,7 @@
             if (pesquisaInput) {
                 pesquisaInput.addEventListener("input", (e) => {
                     termo = e.target.value || "";
+                    limparDestaques();
                     syncLimpar();
                     aplicarFiltroDicas();
                 });
@@ -1003,6 +1257,7 @@
                         pesquisaInput.value = "";
                         pesquisaInput.focus();
                     }
+                    limparDestaques();
                     syncLimpar();
                     aplicarFiltroDicas();
                 });
@@ -1013,6 +1268,7 @@
                     catAtiva = "todas";
                     termo = "";
                     if (pesquisaInput) pesquisaInput.value = "";
+                    limparDestaques();
                     syncLimpar();
                     aplicarFiltroDicas();
                 });
