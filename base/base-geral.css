@@ -44,6 +44,8 @@ html[data-pagina="geral"] body {
 body > main {
   margin-left: 0 !important;
   width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
@@ -221,11 +223,15 @@ html[data-tema="natal"] .pm-aviso-bar {
   position: sticky;
   top: 0;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   z-index: 950;
 }
 
 #menu-lateral {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: auto;
   position: relative;
   background: linear-gradient(90deg, #0d234d 0%, var(--pm-primary) 55%, #163a6d 100%);
@@ -419,28 +425,50 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
     position: relative;
   }
   #menu-lateral {
-    padding: 12px 14px;
+    padding: 8px 12px;
     justify-content: space-between;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
   }
   #menu-lateral .logo-container {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
-  #menu-lateral ul {
+  #menu-lateral ul.pm-nav-fechado {
+    display: none;
+  }
+  #menu-lateral ul.pm-nav-aberto {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
-    order: 3;
+    order: 4;
     justify-content: flex-start;
-    gap: 5px;
-    padding-top: 6px;
+    gap: 6px;
+    padding-top: 8px;
+    margin-top: 4px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
-  #menu-lateral ul li a {
-    padding: 6px 10px;
+  #menu-lateral ul.pm-nav-aberto li a {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    padding: 7px 11px;
     font-size: 12.5px;
   }
   .pm-rnaat-rodape-menu {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  #menu-lateral {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  #menu-lateral .logo-container {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -456,6 +484,10 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   padding: 28px 24px 28px;
   background-color: transparent;
   font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .footer-container {
@@ -463,12 +495,15 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   color: var(--pm-footer-text);
   padding: 40px 42px 24px;
   border-radius: 22px;
+  width: 100%;
   max-width: 1220px;
+  min-width: 0;
   margin: 0 auto;
   position: relative;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 18px 40px rgba(13, 34, 77, 0.22);
+  box-sizing: border-box;
 }
 
 .footer-container::before {
@@ -490,9 +525,14 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 0.95fr) minmax(0, 1.15fr);
   gap: 28px;
   align-items: start;
+}
+
+.footer-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .f-brand-head {
@@ -500,6 +540,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   align-items: center;
   gap: 10px;
   margin-bottom: 10px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .f-brand-compass {
@@ -512,6 +554,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   justify-content: center;
   color: #ffffff;
   font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .f-brand h2 {
@@ -519,6 +562,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   margin: 0;
   font-weight: 700;
   color: #ffffff;
+  overflow-wrap: anywhere;
 }
 
 .f-brand p {
@@ -526,6 +570,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   color: rgba(238, 244, 251, 0.86);
   margin: 8px 0 16px;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .f-pill-badge {
@@ -541,6 +586,9 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   border: 1px solid rgba(255, 255, 255, 0.22);
   padding: 8px 14px;
   border-radius: 999px;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .f-col-title {
@@ -550,12 +598,14 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   text-transform: uppercase;
   color: rgba(226, 232, 240, 0.72);
   margin-bottom: 14px;
+  overflow-wrap: anywhere;
 }
 
 .f-links-col {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-width: 0;
 }
 
 .f-links-col a {
@@ -565,7 +615,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   font-weight: 500;
   opacity: 0.9;
   transition: all 0.2s ease;
-  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .f-links-col a:hover,
@@ -578,6 +629,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
 .f-social-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
 }
@@ -594,6 +646,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   justify-content: center;
   text-decoration: none;
   font-size: 0.85rem;
+  flex-shrink: 0;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -606,6 +659,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  width: 100%;
 }
 
 .f-btn {
@@ -616,6 +671,10 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   color: #ffffff !important;
   text-decoration: none;
   transition: 0.22s ease;
@@ -633,6 +692,12 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   flex-shrink: 0;
 }
 
+.f-btn > div {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+}
+
 .f-btn div span {
   font-size: 10px;
   font-weight: 700;
@@ -640,6 +705,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   opacity: 0.72;
   text-transform: uppercase;
   display: block;
+  overflow-wrap: anywhere;
 }
 
 .f-btn div strong {
@@ -648,6 +714,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   display: block;
   line-height: 1.25;
   margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .f-btn div small {
@@ -655,6 +723,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   opacity: 0.76;
   display: block;
   margin-top: 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .f-bottom {
@@ -665,6 +735,8 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   justify-content: space-between;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.78);
 }
@@ -673,7 +745,25 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.selo-esg {
+  width: 64px;
+  height: 64px;
+  max-width: 64px;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+  background: transparent;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  box-shadow: none;
+  box-sizing: border-box;
 }
 
 .f-bottom a {
@@ -681,6 +771,7 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   text-decoration: none;
   opacity: 0.85;
   transition: opacity 0.2s ease, color 0.2s ease;
+  overflow-wrap: anywhere;
 }
 
 .f-bottom a:hover {
@@ -688,12 +779,19 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   color: #fbbf24;
 }
 
+.livro-reclamacoes {
+  max-width: 100%;
+  display: inline-block;
+}
+
 .livro-reclamacoes img {
-  width: 84px;
-  height: auto;
+  width: auto;
+  height: 64px;
+  max-width: 190px;
+  object-fit: contain;
   display: inline-block;
   vertical-align: middle;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 @media (max-width: 1024px) {
@@ -710,8 +808,16 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
     padding: 28px 20px 20px;
   }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+  .f-btn {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .f-btn div strong {
+    font-size: 13.5px;
+    letter-spacing: 0;
   }
   .f-bottom {
     flex-direction: column;
@@ -719,5 +825,59 @@ html[data-tema="natal"] .pm-rnaat-rodape-menu {
   }
   .f-legal {
     justify-content: center;
+  }
+}
+
+/* Botão flutuante voltar ao topo */
+.pm-voltar-topo {
+  position: fixed;
+  right: 18px;
+  bottom: 78px;
+  z-index: 945;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, var(--pm-primary, #1e4d8c), var(--pm-primary-hover, #153561));
+  color: #ffffff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(13, 34, 77, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.pm-voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pm-voltar-topo:hover {
+  background: linear-gradient(135deg, var(--pm-accent, #ff8c00), #d97706);
+  transform: translateY(-2px);
+}
+
+.pm-voltar-topo:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+html[data-tema="natal"] .pm-voltar-topo {
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+@media (max-width: 1024px) {
+  .pm-voltar-topo {
+    right: 12px;
+    bottom: 76px;
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
   }
 }

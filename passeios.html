@@ -1027,6 +1027,17 @@
             color: var(--accent);
         }
 
+        .card-vagas {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
         .card-footer {
             padding: 14px 18px 18px;
             background: var(--bg);
@@ -1435,6 +1446,7 @@
 
                 <select id="filtroAno" class="ano-select" aria-label="Filtrar por ano">
                     <option value="todos">Todos os anos</option>
+                    <option value="2027">2027</option>
                     <option value="2026">2026</option>
                     <option value="2025">2025</option>
                 </select>
@@ -1464,291 +1476,8 @@
 
         <section class="seccao-branca" aria-label="Lista de passeios">
             <div class="container-cards">
-
-               
-                <!-- 2027 (ATIVAR QUANDO PRETENDER PUBLICAR) -->
-               <!--
-                <div class="bloco-ano" data-ano="2027">
-                    <div class="cabecalho-ano">
-                        <h2 class="titulo-ano" id="title-2027">2027</h2>
-                        <span class="contador-ano" id="count-2027"></span>
-                    </div>
-                    <div class="grid-passeios">
-                        <article class="card-passeio" data-status="proximos">
-                            <div class="img-box">
-                                <span class="status-badge badge-aberto">Inscrições Abertas</span>
-                                <img src="https://i.imgur.com/4G4sKVn.jpg" alt="Festa dos Tabuleiros em Tomar" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Jul</div><div class="cal-dia">11</div></div>
-                                <h3>Festa dos Tabuleiros</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Tomar</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="2027festadostabuleiros.html" class="btn-v-detalhes">Ver Detalhes</a>
-                                <div class="row-btns">
-                                    <a href="inscricao.html" class="btn-ins">Inscrição</a>
-                                    <a href="https://wa.me/351965715465" target="_blank" rel="noopener noreferrer" class="btn-wts" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="proximos">
-                            <div class="img-box">
-                                <span class="status-badge badge-aberto">Inscrições Abertas</span>
-                                <img src="https://i.imgur.com/kazu0ip.png" alt="Sexta-Feira Santa em Braga" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Mar</div><div class="cal-dia">26</div></div>
-                                <h3>Sexta-Feira Santa</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Braga</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="2027semanasantabraga.html" class="btn-v-detalhes">Ver Detalhes</a>
-                                <div class="row-btns">
-                                    <a href="inscricao.html" class="btn-ins">Inscrição</a>
-                                    <a href="https://wa.me/351965715465" target="_blank" rel="noopener noreferrer" class="btn-wts" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="proximos">
-                            <div class="img-box">
-                                <span class="status-badge badge-aberto">Inscrições Abertas</span>
-                                <img src="https://i.imgur.com/uxOScxT.png" alt="Entrudo Chocalheiro de Podence" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Fev</div><div class="cal-dia">07</div></div>
-                                <h3>Entrudo Chocalheiro</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Podence · Macedo de Cavaleiros</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="2027podence.html" class="btn-v-detalhes">Ver Detalhes</a>
-                                <div class="row-btns">
-                                    <a href="inscricao.html" class="btn-ins">Inscrição</a>
-                                    <a href="https://wa.me/351965715465" target="_blank" rel="noopener noreferrer" class="btn-wts" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            -->
-
-                <!-- 2026 -->
-                <div class="bloco-ano" data-ano="2026">
-                    <div class="cabecalho-ano">
-                        <h2 class="titulo-ano" id="title-2026">2026</h2>
-                        <span class="contador-ano" id="count-2026"></span>
-                    </div>
-                    <div class="grid-passeios">
-                        <article class="card-passeio" data-status="proximos">
-                            <div class="img-box">
-                                <span class="status-badge badge-esgotado">Esgotado</span>
-                                <img src="https://i.imgur.com/4aue9Fy.png" alt="Especial Natal em Salamanca — Grupo 2" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Dez</div><div class="cal-dia">12</div></div>
-                                <h3>Especial Natal — Grupo 2</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Salamanca</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="salamanca.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/4aue9Fy.png" alt="Especial Natal em Salamanca — Grupo 1" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Nov</div><div class="cal-dia">28</div></div>
-                                <h3>Especial Natal — Grupo 1</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Salamanca</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="salamanca.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/LloFccE.png" alt="Santoinho em Viana do Castelo" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Nov</div><div class="cal-dia">07</div></div>
-                                <h3>Santoinho</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Viana do Castelo</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="santoinho2026.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/VCOHAEw.png" alt="Santuário de Fátima e Aldeia Pia do Urso" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Out</div><div class="cal-dia">10</div></div>
-                                <h3>Santuário de Fátima &amp; Aldeia Pia do Urso</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Batalha &amp; Fátima</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="fatima2026.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/N5OIeOM.png" alt="Feiras Novas em Ponte de Lima" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Set</div><div class="cal-dia">12</div></div>
-                                <h3>Feiras Novas</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ponte de Lima</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="pontedelima.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/L58QRQc.png" alt="Festas do Povo em Campo Maior" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Ago</div><div class="cal-dia">08</div></div>
-                                <h3>Festas do Povo</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Campo Maior</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="campomaior.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/kX8ScBU.png" alt="Rota da Cereja no Fundão" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Jun</div><div class="cal-dia">14</div></div>
-                                <h3>Rota da Cereja</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Fundão</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="cereja.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/uC6VTVp.png" alt="Festa das Cruzes em Barcelos" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Mai</div><div class="cal-dia">01</div></div>
-                                <h3>Festa das Cruzes</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Barcelos</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="cruzes.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-realizado">Realizado</span>
-                                <img src="https://i.imgur.com/PmjIQux.png" alt="Festa das Camélias em Celorico de Basto" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Mar</div><div class="cal-dia">15</div></div>
-                                <h3>Festa das Camélias</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Celorico de Basto</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="camelias.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box">
-                                <span class="status-badge badge-cancelado">Cancelado</span>
-                                <img src="https://i.imgur.com/TBLxBlw.png" alt="Magia Animal em Vila Nova de Gaia" loading="lazy">
-                            </div>
-                            <div class="card-info">
-                                <div class="cal-pope"><div class="cal-mes">Fev</div><div class="cal-dia">08</div></div>
-                                <h3>Magia Animal</h3>
-                                <p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Vila Nova de Gaia</p>
-                            </div>
-                            <div class="card-footer">
-                                <a href="gaia.html" class="btn-v-detalhes">Ver Detalhes</a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- 2025 -->
-                <div class="bloco-ano" data-ano="2025">
-                    <div class="cabecalho-ano">
-                        <h2 class="titulo-ano" id="title-2025">2025</h2>
-                        <span class="contador-ano" id="count-2025"></span>
-                    </div>
-                    <div class="grid-passeios">
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/aUixZ0Y.png" alt="Especial de Natal em Valença do Minho e Vigo" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Dez</div><div class="cal-dia">07</div></div><h3>Especial de Natal</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Valença do Minho &amp; Vigo</p></div>
-                            <div class="card-footer"><a href="vigo.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/oDpPY1r.png" alt="Festa da Castanha em Marvão" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Nov</div><div class="cal-dia">09</div></div><h3>Festa da Castanha</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Marvão</p></div>
-                            <div class="card-footer"><a href="marvao.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/1OhlRDd.png" alt="Nossa Senhora d'Ajuda em Espinho" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Set</div><div class="cal-dia">21</div></div><h3>Nossa Senhora d'Ajuda</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Espinho</p></div>
-                            <div class="card-footer"><a href="espinho.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/NmjlEsz.png" alt="Nossa Senhora d'Agonia em Viana do Castelo" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Ago</div><div class="cal-dia">16</div></div><h3>Nossa Senhora d'Agonia</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Viana do Castelo</p></div>
-                            <div class="card-footer"><a href="viana.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/NqapppF.png" alt="Gerês e Braga" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Jul</div><div class="cal-dia">20</div></div><h3>Gerês &amp; Braga</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Gerês</p></div>
-                            <div class="card-footer"><a href="geres.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/dZF0utN.png" alt="Santuário de Fátima" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Jun</div><div class="cal-dia">15</div></div><h3>Santuário de Fátima</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Fátima</p></div>
-                            <div class="card-footer"><a href="fatima.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/dJqHQFF.png" alt="Festival do Chocolate em Óbidos" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Abr</div><div class="cal-dia">06</div></div><h3>Festival do Chocolate</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Óbidos</p></div>
-                            <div class="card-footer"><a href="obidos.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-
-                        <article class="card-passeio" data-status="concluidos">
-                            <div class="img-box"><span class="status-badge badge-realizado">Realizado</span><img src="https://i.imgur.com/VJkJt5h.png" alt="Amendoeiras em Flor em Vila Nova de Foz Côa" loading="lazy"></div>
-                            <div class="card-info"><div class="cal-pope"><div class="cal-mes">Mar</div><div class="cal-dia">02</div></div><h3>Amendoeiras em Flor</h3><p class="card-local"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Foz Côa</p></div>
-                            <div class="card-footer"><a href="amendoeiras.html" class="btn-v-detalhes">Ver Detalhes</a></div>
-                        </article>
-                    </div>
-                </div>
+                <!-- Os blocos por ano e cartões são preenchidos a partir de dados-passeios.js -->
+                <div id="lista-passeios"></div>
 
                 <div id="estado-vazio" class="estado-vazio">
                     <p>Não existem passeios que correspondam ao filtro ou pesquisa atual.</p>
@@ -1769,7 +1498,6 @@
         </section>
 
         <div id="rodape-placeholder"></div>
-        <div id="footer-placeholder"></div>
     </main>
 
     <button type="button" class="reopen-assistant-fab" id="reopenAssistantBtn" aria-label="Abrir assistente virtual">
@@ -1778,6 +1506,7 @@
     </button>
 
     <script src="base/config-site.js" defer></script>
+    <script src="base/dados-passeios.js"></script>
     <script>
         (function () {
             "use strict";
@@ -1798,14 +1527,6 @@
                     window.sessionStorage.setItem(key, value);
                 } catch {
                     // Ignora em contextos restritos
-                }
-            }
-
-            function safeGetLocal(key) {
-                try {
-                    return window.localStorage.getItem(key);
-                } catch {
-                    return null;
                 }
             }
 
@@ -1863,17 +1584,214 @@
                     stopAutoSlide();
                 } else {
                     startAutoSlide();
+                    if (window.PasseiosStore && typeof window.PasseiosStore.sincronizar === "function") {
+                        window.PasseiosStore.sincronizar({ force: true });
+                    }
                 }
             });
 
             startAutoSlide();
 
-            // Filtros, ano e pesquisa de passeios
-            const cards = Array.from(document.querySelectorAll(".card-passeio"));
-            const btnsFiltro = Array.from(document.querySelectorAll(".btn-filtro"));
-            const blocosAno = Array.from(document.querySelectorAll(".bloco-ano"));
-            const estadoVazio = document.getElementById("estado-vazio");
+            // Renderização dinâmica a partir de dados-passeios.js
+            const listaPasseiosEl = document.getElementById("lista-passeios");
             const filtroAnoSelect = document.getElementById("filtroAno");
+
+            function obterPasseios() {
+                if (window.PasseiosStore && typeof window.PasseiosStore.todos === "function") {
+                    return window.PasseiosStore.todos();
+                }
+                return Array.isArray(window.PASSEIOS_DATA) ? window.PASSEIOS_DATA.slice() : [];
+            }
+
+            function obterBadgeInfo(estado) {
+                if (window.PasseiosStore && typeof window.PasseiosStore.badge === "function") {
+                    return window.PasseiosStore.badge(estado);
+                }
+                const fallback = {
+                    aberto: { texto: "Inscrições Abertas", classe: "badge-aberto" },
+                    ultimas: { texto: "Últimas Vagas", classe: "badge-ultimas" },
+                    esgotado: { texto: "Esgotado", classe: "badge-esgotado" },
+                    realizado: { texto: "Realizado", classe: "badge-realizado" },
+                    cancelado: { texto: "Cancelado", classe: "badge-cancelado" }
+                };
+                return fallback[estado] || fallback.realizado;
+            }
+
+            function criarCartaoPasseio(passeio) {
+                const badge = obterBadgeInfo(passeio.estado);
+                const statusFiltro = passeio.categoria === "concluidos" ? "concluidos" : "proximos";
+                const podeInscrever = passeio.estado === "aberto" || passeio.estado === "ultimas";
+
+                const article = document.createElement("article");
+                article.className = "card-passeio";
+                article.dataset.status = statusFiltro;
+                article.dataset.passeioId = passeio.id || "";
+
+                const imgBox = document.createElement("div");
+                imgBox.className = "img-box";
+
+                const spanBadge = document.createElement("span");
+                spanBadge.className = `status-badge ${badge.classe}`;
+                spanBadge.textContent = badge.texto;
+
+                const img = document.createElement("img");
+                img.src = passeio.imagem || "";
+                img.alt = passeio.alt || passeio.titulo || "Passeio";
+                img.loading = "lazy";
+
+                imgBox.appendChild(spanBadge);
+                imgBox.appendChild(img);
+
+                const info = document.createElement("div");
+                info.className = "card-info";
+
+                const cal = document.createElement("div");
+                cal.className = "cal-pope";
+
+                const calMes = document.createElement("div");
+                calMes.className = "cal-mes";
+                calMes.textContent = passeio.mes || "";
+
+                const calDia = document.createElement("div");
+                calDia.className = "cal-dia";
+                calDia.textContent = passeio.dia || "";
+
+                cal.appendChild(calMes);
+                cal.appendChild(calDia);
+
+                const h3 = document.createElement("h3");
+                h3.textContent = passeio.titulo || "";
+
+                const localP = document.createElement("p");
+                localP.className = "card-local";
+                const pinIcon = document.createElement("i");
+                pinIcon.className = "fas fa-map-marker-alt";
+                pinIcon.setAttribute("aria-hidden", "true");
+                localP.appendChild(pinIcon);
+                localP.appendChild(document.createTextNode(" " + (passeio.local || "")));
+
+                info.appendChild(cal);
+                info.appendChild(h3);
+                info.appendChild(localP);
+
+                if (statusFiltro === "proximos" && typeof passeio.lugaresLivres === "number") {
+                    const vagasEl = document.createElement("span");
+                    vagasEl.className = "card-vagas";
+                    vagasEl.textContent = passeio.estado === "esgotado"
+                        ? "Esgotado"
+                        : `${passeio.lugaresLivres} lugares livres`;
+                    info.appendChild(vagasEl);
+                }
+
+                const footer = document.createElement("div");
+                footer.className = "card-footer";
+
+                const btnDetalhes = document.createElement("a");
+                btnDetalhes.href = passeio.detalhesUrl || "#";
+                btnDetalhes.className = "btn-v-detalhes";
+                btnDetalhes.textContent = "Ver Detalhes";
+                footer.appendChild(btnDetalhes);
+
+                if (podeInscrever) {
+                    const rowBtns = document.createElement("div");
+                    rowBtns.className = "row-btns";
+
+                    const btnIns = document.createElement("a");
+                    btnIns.href = passeio.inscricaoUrl || "inscricao.html";
+                    btnIns.className = "btn-ins";
+                    btnIns.textContent = "Inscrição";
+
+                    const btnWts = document.createElement("a");
+                    btnWts.href = "https://wa.me/351965715465";
+                    btnWts.target = "_blank";
+                    btnWts.rel = "noopener noreferrer";
+                    btnWts.className = "btn-wts";
+                    btnWts.setAttribute("aria-label", "WhatsApp");
+                    const wtsIcon = document.createElement("i");
+                    wtsIcon.className = "fab fa-whatsapp";
+                    wtsIcon.setAttribute("aria-hidden", "true");
+                    btnWts.appendChild(wtsIcon);
+
+                    rowBtns.appendChild(btnIns);
+                    rowBtns.appendChild(btnWts);
+                    footer.appendChild(rowBtns);
+                }
+
+                article.appendChild(imgBox);
+                article.appendChild(info);
+                article.appendChild(footer);
+
+                return article;
+            }
+
+            function renderizarPasseios() {
+                if (!listaPasseiosEl) return;
+                const itens = obterPasseios();
+                listaPasseiosEl.innerHTML = "";
+
+                if (!itens.length) return;
+
+                const grupos = new Map();
+                itens.forEach((item) => {
+                    const anoStr = String(item.ano || "");
+                    if (!grupos.has(anoStr)) grupos.set(anoStr, []);
+                    grupos.get(anoStr).push(item);
+                });
+
+                const anosOrdenados = Array.from(grupos.keys()).sort((a, b) => Number(b) - Number(a));
+
+                if (filtroAnoSelect) {
+                    const valorAtual = filtroAnoSelect.value;
+                    filtroAnoSelect.innerHTML = '<option value="todos">Todos os anos</option>';
+                    anosOrdenados.forEach((ano) => {
+                        const opt = document.createElement("option");
+                        opt.value = ano;
+                        opt.textContent = ano;
+                        filtroAnoSelect.appendChild(opt);
+                    });
+                    if (Array.from(filtroAnoSelect.options).some((o) => o.value === valorAtual)) {
+                        filtroAnoSelect.value = valorAtual;
+                    }
+                }
+
+                anosOrdenados.forEach((ano) => {
+                    const bloco = document.createElement("div");
+                    bloco.className = "bloco-ano";
+                    bloco.dataset.ano = ano;
+
+                    const cabecalho = document.createElement("div");
+                    cabecalho.className = "cabecalho-ano";
+
+                    const h2 = document.createElement("h2");
+                    h2.className = "titulo-ano";
+                    h2.id = `title-${ano}`;
+                    h2.textContent = ano;
+
+                    const spanCount = document.createElement("span");
+                    spanCount.className = "contador-ano";
+                    spanCount.id = `count-${ano}`;
+
+                    cabecalho.appendChild(h2);
+                    cabecalho.appendChild(spanCount);
+
+                    const grid = document.createElement("div");
+                    grid.className = "grid-passeios";
+
+                    grupos.get(ano).forEach((passeio) => {
+                        grid.appendChild(criarCartaoPasseio(passeio));
+                    });
+
+                    bloco.appendChild(cabecalho);
+                    bloco.appendChild(grid);
+                    listaPasseiosEl.appendChild(bloco);
+                });
+            }
+
+            // Filtros, ano e pesquisa de passeios
+            let cards = [];
+            let blocosAno = [];
+            const btnsFiltro = Array.from(document.querySelectorAll(".btn-filtro"));
+            const estadoVazio = document.getElementById("estado-vazio");
             const pesquisaInput = document.getElementById("pesquisaPasseio");
             const limparPesquisaBtn = document.getElementById("limparPesquisaBtn");
             const limparFiltroBtn = document.getElementById("limparFiltroBtn");
@@ -1948,6 +1866,14 @@
                 }
             }
 
+            function atualizarReferenciasDOM() {
+                cards = Array.from(document.querySelectorAll(".card-passeio"));
+                blocosAno = Array.from(document.querySelectorAll(".bloco-ano"));
+                atualizarContadoresFiltros();
+                syncLimparPesquisa();
+                aplicarFiltros();
+            }
+
             function selecionarFiltro(categoria) {
                 filtroAtivo = ["todos", "proximos", "concluidos"].includes(categoria) ? categoria : "proximos";
                 safeSetLocal("filtroPasseios", filtroAtivo);
@@ -1964,6 +1890,14 @@
                 safeSetLocal("filtroPasseios", filtroAtivo);
                 aplicarFiltros();
             }
+
+            renderizarPasseios();
+            atualizarReferenciasDOM();
+
+            window.addEventListener("passeios:atualizados", () => {
+                renderizarPasseios();
+                atualizarReferenciasDOM();
+            });
 
             btnsFiltro.forEach((btn) => {
                 btn.addEventListener("click", () => selecionarFiltro(btn.dataset.filtro));
@@ -2006,12 +1940,6 @@
                     selecionarFiltro("todos");
                 });
             }
-
-            atualizarContadoresFiltros();
-            const guardado = safeGetLocal("filtroPasseios");
-            filtroAtivo = ["todos", "proximos", "concluidos"].includes(guardado) ? guardado : "proximos";
-            syncLimparPesquisa();
-            aplicarFiltros();
 
             // Assistente Virtual
             const splashScreen = document.getElementById("splash-screen");
@@ -2318,8 +2246,9 @@
                                 full: true
                             }
                         ]);
-                    } else if (lower.includes("viana") || lower.includes("fatima") || lower.includes("ponte de lima") || lower.includes("barcelos") || lower.includes("fundao") || lower.includes("geres") || lower.includes("obidos") || lower.includes("marvao")) {
-                        const termoEncontrado = ["viana", "fatima", "ponte de lima", "barcelos", "fundao", "geres", "obidos", "marvao"].find((t) => lower.includes(t));
+                    } else if (lower.includes("viana") || lower.includes("fatima") || lower.includes("ponte de lima") || lower.includes("barcelos") || lower.includes("fundao") || lower.includes("geres") || lower.includes("obidos") || lower.includes("marvao") || lower.includes("podence") || lower.includes("tomar") || lower.includes("bombarral") || lower.includes("braga")) {
+                        const termos = ["viana", "fatima", "ponte de lima", "barcelos", "fundao", "geres", "obidos", "marvao", "podence", "tomar", "bombarral", "braga"];
+                        const termoEncontrado = termos.find((t) => lower.includes(t));
                         appendBotText(`Posso filtrar a lista para mostrar os registos relacionados com "${text}".`);
                         addOptions([
                             {

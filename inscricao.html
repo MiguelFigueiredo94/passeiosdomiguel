@@ -211,7 +211,7 @@
             border: 1px solid var(--border);
         }
 
-        /* COLUNA DIREITA: RESUMO DO VALOR EM TEMPO REAL + DADOS DE PAGAMENTO */
+        /* COLUNA DIREITA: RESUMO DO VALOR EM TEMPO REAL */
         .sidebar-resumo {
             position: sticky;
             top: 24px;
@@ -685,88 +685,6 @@
             border: 1px solid #bbf7d0;
         }
 
-        /* DADOS DE PAGAMENTO */
-        .card-pagamento {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 6px 18px rgba(15, 39, 73, 0.04);
-        }
-
-        .pagamento-titulo {
-            color: var(--primary-dark);
-            font-size: 1.02rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pagamento-titulo i {
-            color: var(--accent);
-        }
-
-        .pagamento-instrucoes {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-bottom: 14px;
-            line-height: 1.45;
-        }
-
-        .metodo-pagamento {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 13px 14px;
-            margin-bottom: 12px;
-        }
-
-        .metodo-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary-dark);
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            margin-bottom: 8px;
-        }
-
-        .metodo-header i {
-            color: var(--accent);
-        }
-
-        .metodo-detalhe {
-            font-size: 0.88rem;
-            margin-bottom: 3px;
-        }
-
-        .metodo-detalhe strong {
-            color: var(--text);
-            font-weight: 700;
-            word-break: break-all;
-        }
-
-        .metodo-detalhe small {
-            color: var(--muted);
-            font-size: 0.82rem;
-        }
-
-        .aviso-comprovativo {
-            background: var(--primary-soft);
-            border-left: 3px solid var(--primary);
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            color: var(--primary-dark);
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            line-height: 1.45;
-        }
-
         .mensagem-status {
             margin-top: 20px;
             padding: 22px;
@@ -936,11 +854,23 @@
                                 <div class="input-icon-group">
                                     <select id="passeioEscolhido" name="Passeio" onchange="verificarOpcoesPasseio()" required>
                                         <option value="">Selecione um destino...</option>
-                                        <option value="Salamanca - Grupo 1 (28 Nov 2026)" data-data="2026-11-28" data-preco="40" data-almoco-opcional="20">
-                                            Salamanca (Grupo 1) - 28 de Novembro de 2026 - 40€ / pessoa
+                                        <option value="Entrudo Chocalheiro - Podence (07 Fev 2027)" data-data="2027-02-07" data-preco="35">
+                                            Entrudo Chocalheiro (Podence) - 07 de Fevereiro de 2027 - 35€ / pessoa
                                         </option>
-                                        <option value="Salamanca - Grupo 2 (12 Dez 2026)" data-data="2026-12-12" data-preco="40" data-almoco-opcional="20">
-                                            Salamanca (Grupo 2) - 12 de Dezembro de 2026 - 40€ / pessoa
+                                        <option value="Sexta-Feira Santa - Braga (26 Mar 2027)" data-data="2027-03-26" data-preco="35">
+                                            Sexta-Feira Santa (Braga) - 26 de Março de 2027 - 35€ / pessoa
+                                        </option>
+                                        <option value="Budha Eden - Bombarral (17 Abr 2027)" data-data="2027-04-17" data-preco="50">
+                                            Natureza &amp; Cultura Ocidental (Bombarral) - 17 de Abril de 2027 - 50€ / pessoa
+                                        </option>
+                                        <option value="Festa das Cruzes - Barcelos (01 Mai 2027)" data-data="2027-05-01" data-preco="36">
+                                            Festa das Cruzes (Barcelos) - 01 de Maio de 2027 - 36€ / pessoa
+                                        </option>
+                                        <option value="Festa das Rosas - Vila Franca do Lima (08 Mai 2027)" data-data="2027-05-08" data-preco="36">
+                                            Festa das Rosas (Vila Franca do Lima) - 08 de Maio de 2027 - 36€ / pessoa
+                                        </option>
+                                        <option value="Festa dos Tabuleiros - Tomar (11 Jul 2027)" data-data="2027-07-11" data-preco="43">
+                                            Festa dos Tabuleiros (Tomar) - 11 de Julho de 2027 - 43€ / pessoa
                                         </option>
                                     </select>
                                     <i class="fas fa-route" aria-hidden="true"></i>
@@ -1118,16 +1048,19 @@
                         <!-- MENSAGEM DE SUCESSO -->
                         <div id="mensagem-sucesso" class="mensagem-status mensagem-sucesso">
                             <div class="sucesso-icon"><i class="fas fa-check-circle" aria-hidden="true"></i></div>
-                            <h3>Inscrição Enviada com Sucesso!</h3>
-                            <p>A sua reserva foi registada. Para concluir o processo, por favor efetue o pagamento para os dados abaixo e envie o comprovativo:</p>
+                            <h3>Inscrição Registada com Sucesso!</h3>
+                            <p>O seu pedido ficou pendente de revisão. Para garantir o lugar, conclua o pagamento e envie o comprovativo:</p>
 
                             <div class="resumo-pagamento-sucesso">
+                                <p><strong>Nome:</strong> <span id="sucesso-nome-txt">-</span></p>
+                                <p><strong>Passeio:</strong> <span id="sucesso-passeio-txt">-</span></p>
                                 <p><strong>Valor da Reserva:</strong> <span id="sucesso-valor-txt">0€</span></p>
-                                <p><strong>MB WAY:</strong> 965 715 465</p>
-                                <p><strong>IBAN:</strong> PT50 0045 8723 4040 6724 4720 2</p>
+                                <p><strong>MB WAY:</strong> 965 715 465 <small>(Passeios do Miguel)</small></p>
+                                <p><strong>IBAN:</strong> PT50 0045 8723 4040 6724 4720 2 <small>(Miguel A. Almeida Figueiredo)</small></p>
+                                <p><strong>Descrição:</strong> Indique o seu Nome e o Passeio</p>
                             </div>
 
-                            <a href="https://wa.me/351965715465?text=Ol%C3%A1%21%20Envio%20em%20anexo%20o%20comprovativo%20de%20pagamento%20da%20minha%20reserva." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-comprovativo">
+                            <a id="btn-whatsapp-comprovativo" href="https://wa.me/351965715465?text=Ol%C3%A1%21%20Envio%20o%20comprovativo%20de%20pagamento%20da%20minha%20reserva." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-comprovativo">
                                 <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar Comprovativo por WhatsApp
                             </a>
                         </div>
@@ -1138,8 +1071,8 @@
                     </form>
                 </div>
 
-                <!-- COLUNA DIREITA: VALOR SEMPRE VISÍVEL DESDE O INÍCIO + DADOS DE PAGAMENTO -->
-                <aside class="sidebar-resumo" aria-label="Resumo do valor e pagamento">
+                <!-- COLUNA DIREITA: VALOR SEMPRE VISÍVEL DESDE O INÍCIO -->
+                <aside class="sidebar-resumo" aria-label="Resumo do valor">
                     <div class="ticket-resumo-card">
                         <div class="ticket-eyebrow">Passeio Selecionado</div>
                         <div class="ticket-passeio-nome" id="summary-passeio-txt">Selecione um destino</div>
@@ -1162,46 +1095,6 @@
                         <div class="ticket-total-box">
                             <span class="ticket-total-label">Valor a Pagar</span>
                             <span class="ticket-total-valor" id="summary-preco-total">0€</span>
-                        </div>
-                    </div>
-
-                    <div class="card-pagamento">
-                        <h3 class="pagamento-titulo">
-                            <i class="fas fa-wallet" aria-hidden="true"></i> Dados para Pagamento
-                        </h3>
-                        <p class="pagamento-instrucoes">
-                            Poderá efetuar o pagamento do valor total ou sinalização do lugar através de um dos seguintes meios:
-                        </p>
-
-                        <div class="metodo-pagamento">
-                            <div class="metodo-header">
-                                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-                                <strong>MB WAY</strong>
-                            </div>
-                            <div class="metodo-detalhe">
-                                <strong>965 715 465</strong>
-                            </div>
-                            <div class="metodo-detalhe">
-                                <small>Passeios do Miguel</small>
-                            </div>
-                        </div>
-
-                        <div class="metodo-pagamento">
-                            <div class="metodo-header">
-                                <i class="fas fa-university" aria-hidden="true"></i>
-                                <strong>Transferência Bancária</strong>
-                            </div>
-                            <div class="metodo-detalhe">
-                                <strong>PT50 0045 8723 4040 6724 4720 2</strong>
-                            </div>
-                            <div class="metodo-detalhe">
-                                <small>Miguel A. Almeida Figueiredo</small>
-                            </div>
-                        </div>
-
-                        <div class="aviso-comprovativo">
-                            <i class="fas fa-info-circle" aria-hidden="true"></i>
-                            <span>Inclua o seu <strong>Nome e Passeio</strong> na descrição do pagamento e envie o comprovativo por WhatsApp.</span>
                         </div>
                     </div>
                 </aside>
@@ -1538,6 +1431,68 @@
                 });
             }
 
+            const SUPABASE_URL = "https://xgxfbthacdabrchkohfu.supabase.co";
+            const SUPABASE_ANON_KEY = "sb_publishable_OUvR33ZfoEIm8z_hl3ecaw_-kt5k83r";
+            const FORMSPREE_ALERT_URL = "https://formspree.io/f/manjdnbw";
+
+            function parseEuroValue(rawText) {
+                if (!rawText) return null;
+                const cleaned = String(rawText)
+                    .replace(/[^\d,.-]/g, "")
+                    .replace(",", ".");
+                const num = Number.parseFloat(cleaned);
+                return Number.isFinite(num) ? num : null;
+            }
+
+            function collectPassengers(formData, extraCount) {
+                const passengers = [];
+
+                passengers.push({
+                    role: "responsavel",
+                    name: (formData.get("nomeResponsavel") || "").toString().trim(),
+                    phone: (formData.get("contactoResponsavel") || "").toString().trim() || null,
+                    birth_date: (formData.get("nascimentoResponsavel") || "").toString().trim() || null,
+                    email: (formData.get("emailResponsavel") || "").toString().trim() || null,
+                    locality: (formData.get("localidadeResponsavel") || "").toString().trim() || null,
+                    boarding_point: (formData.get("pontoSubida") || "").toString().trim() || null,
+                    sms_consent: formData.get("autorizaSMS") !== null,
+                    emergency_contact_name: (formData.get("nomeEmergencia") || "").toString().trim() || null,
+                    emergency_contact_phone: (formData.get("contactoEmergencia") || "").toString().trim() || null,
+                    emergency_relationship: (formData.get("parentescoEmergencia") || "").toString().trim() || null
+                });
+
+                for (let i = 1; i <= extraCount; i++) {
+                    const name = (formData.get(`nomeExtra${i}`) || "").toString().trim();
+                    const phone = (formData.get(`telExtra${i}`) || "").toString().trim();
+                    const birthDate = (formData.get(`nascExtra${i}`) || "").toString().trim();
+                    const email = (formData.get(`emailExtra${i}`) || "").toString().trim();
+                    const locality = (formData.get(`localidadeExtra${i}`) || "").toString().trim();
+                    const boardingPoint = (formData.get(`pontoSubidaExtra${i}`) || "").toString().trim();
+                    const smsConsent = formData.get(`autorizaSMSExtra${i}`) !== null;
+                    const emName = (formData.get(`nomeEmergenciaExtra${i}`) || "").toString().trim();
+                    const emPhone = (formData.get(`contactoEmergenciaExtra${i}`) || "").toString().trim();
+                    const emRel = (formData.get(`parentescoEmergenciaExtra${i}`) || "").toString().trim();
+
+                    if (name || phone || email) {
+                        passengers.push({
+                            role: "acompanhante",
+                            name,
+                            phone: phone || null,
+                            birth_date: birthDate || null,
+                            email: email || null,
+                            locality: locality || null,
+                            boarding_point: boardingPoint || null,
+                            sms_consent: smsConsent,
+                            emergency_contact_name: emName || null,
+                            emergency_contact_phone: emPhone || null,
+                            emergency_relationship: emRel || null
+                        });
+                    }
+                }
+
+                return passengers;
+            }
+
             form.addEventListener("submit", async function (e) {
                 e.preventDefault();
 
@@ -1552,34 +1507,121 @@
 
                 boxTermos.classList.remove("erro-termos");
 
-                const valorAtual = document.getElementById("summary-preco-total").textContent || "0€";
-                document.getElementById("sucesso-valor-txt").textContent = valorAtual;
+                const valorAtual = document.getElementById("summary-preco-total")?.textContent || "0€";
+                const sucessoValorEl = document.getElementById("sucesso-valor-txt");
+                if (sucessoValorEl) sucessoValorEl.textContent = valorAtual;
 
-                const data = new FormData(form);
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const formData = new FormData(form);
                 const mensagemSucesso = document.getElementById("mensagem-sucesso");
                 const mensagemErro = document.getElementById("mensagem-erro");
 
-                mensagemSucesso.style.display = "none";
-                mensagemErro.style.display = "none";
+                if (mensagemSucesso) mensagemSucesso.style.display = "none";
+                if (mensagemErro) mensagemErro.style.display = "none";
+
+                const selectPasseio = document.getElementById("passeioEscolhido");
+                const optionSelecionada = selectPasseio?.selectedOptions?.[0];
+                const extraCount = Math.max(
+                    0,
+                    Number.parseInt(document.getElementById("numPessoas")?.value || "0", 10) || 0
+                );
+                const participantsCount = extraCount + 1;
+                const passengersList = collectPassengers(formData, extraCount);
+                const includeLunch = formData.get("IncluirAlmoco") !== null;
+                const estimatedTotal =
+                    parseEuroValue(formData.get("ValorTotalEstimado")) ?? parseEuroValue(valorAtual);
+
+                const payload = {
+                    trip_slug: optionSelecionada?.value || null,
+                    trip_title:
+                        optionSelecionada?.textContent?.trim() ||
+                        (formData.get("Passeio") || "").toString().trim() ||
+                        "Passeio",
+                    customer_name: (formData.get("nomeResponsavel") || "").toString().trim(),
+                    customer_email: (formData.get("emailResponsavel") || "").toString().trim() || null,
+                    customer_phone: (formData.get("contactoResponsavel") || "").toString().trim() || null,
+                    locality: (formData.get("localidadeResponsavel") || "").toString().trim() || null,
+                    boarding_point: (formData.get("pontoSubida") || "").toString().trim() || null,
+                    participants_count: participantsCount,
+                    passengers_json: passengersList,
+                    estimated_total: estimatedTotal,
+                    payment_method_hint: null,
+                    notes: [
+                        includeLunch ? "Inclui almoço: Sim" : "Inclui almoço: Não",
+                        passengersList[0]?.emergency_contact_name
+                            ? `Emergência: ${passengersList[0].emergency_contact_name} (${passengersList[0].emergency_contact_phone || "s/ tel"}, ${passengersList[0].emergency_relationship || "s/ parentesco"})`
+                            : null
+                    ]
+                        .filter(Boolean)
+                        .join(" | "),
+                    status: "pending_review"
+                };
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.disabled = true;
 
                 try {
-                    const response = await fetch("https://formspree.io/f/manjdnbw", {
+                    const response = await fetch(`${SUPABASE_URL}/rest/v1/web_registrations`, {
                         method: "POST",
-                        body: data,
-                        headers: { Accept: "application/json" }
+                        headers: {
+                            "Content-Type": "application/json",
+                            apikey: SUPABASE_ANON_KEY,
+                            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                            Prefer: "return=minimal"
+                        },
+                        body: JSON.stringify(payload)
                     });
 
                     if (response.ok) {
-                        mensagemSucesso.style.display = "block";
+                        if (FORMSPREE_ALERT_URL) {
+                            fetch(FORMSPREE_ALERT_URL, {
+                                method: "POST",
+                                body: formData,
+                                headers: { Accept: "application/json" }
+                            }).catch(() => {});
+                        }
+
+                        const nomeCliente = (formData.get("nomeResponsavel") || "").toString().trim() || "-";
+                        const nomePasseio = optionSelecionada?.value || payload.trip_title || "-";
+
+                        const sucessoNomeEl = document.getElementById("sucesso-nome-txt");
+                        const sucessoPasseioEl = document.getElementById("sucesso-passeio-txt");
+                        const whatsappLinkEl = document.getElementById("btn-whatsapp-comprovativo");
+
+                        if (sucessoNomeEl) sucessoNomeEl.textContent = nomeCliente;
+                        if (sucessoPasseioEl) sucessoPasseioEl.textContent = nomePasseio;
+                        if (sucessoValorEl) sucessoValorEl.textContent = valorAtual;
+
+                        if (whatsappLinkEl) {
+                            const msgWhatsapp = `Olá! Envio o comprovativo da reserva de ${nomeCliente} para o passeio "${nomePasseio}" (${valorAtual}).`;
+                            whatsappLinkEl.href = `https://wa.me/351965715465?text=${encodeURIComponent(msgWhatsapp)}`;
+                        }
+
+                        if (mensagemSucesso) mensagemSucesso.style.display = "block";
                         form.reset();
-                        document.getElementById("camposDinamicos").innerHTML = "";
-                        calcularPrecoTotal();
-                        mensagemSucesso.scrollIntoView({ behavior: "smooth" });
+                        const dinamicos = document.getElementById("camposDinamicos");
+                        if (dinamicos) dinamicos.innerHTML = "";
+                        if (typeof calcularPrecoTotal === "function") calcularPrecoTotal();
+                        if (mensagemSucesso) mensagemSucesso.scrollIntoView({ behavior: "smooth" });
                     } else {
-                        mensagemErro.style.display = "block";
+                        const detalhe = await response.text().catch(() => "");
+                        if (mensagemErro) {
+                            mensagemErro.textContent = `Erro ao enviar inscrição (HTTP ${response.status}). ${detalhe || "Tente novamente."}`;
+                            mensagemErro.style.display = "block";
+                        }
                     }
                 } catch (error) {
-                    mensagemErro.style.display = "block";
+                    console.error("Erro ao enviar inscrição para Supabase:", error);
+                    if (mensagemErro) {
+                        mensagemErro.textContent = "Ocorreu um erro de rede ao enviar a inscrição. Tente novamente ou contacte-nos pelo WhatsApp.";
+                        mensagemErro.style.display = "block";
+                    }
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
                 }
             });
         })();

@@ -3,29 +3,38 @@
   const DISMISS_NOTICE_KEY = "passeios_miguel_aviso_oculto_sessao";
   const DISMISS_XMAS_TICKER_KEY = "passeios_miguel_faixa_natal_oculta_sessao";
   const XMAS_TICKER_DURATION_SEC = 28;
-  const XMAS_MUSIC_MUTED_KEY = "passeios_miguel_natal_musica_silenciada_v1";
-  const XMAS_MUSIC_TIME_KEY = "passeios_miguel_natal_musica_tempo_v1";
-  const XMAS_MUSIC_INDEX_KEY = "passeios_miguel_natal_musica_indice_v1";
+  const MUSIC_MUTED_KEY = "passeios_miguel_musica_silenciada_v1";
+  const MUSIC_TIME_KEY = "passeios_miguel_musica_tempo_v1";
+  const MUSIC_INDEX_KEY = "passeios_miguel_musica_indice_v1";
+  const LEGACY_MUSIC_MUTED_KEY = "passeios_miguel_natal_musica_silenciada_v1";
+  const LEGACY_MUSIC_TIME_KEY = "passeios_miguel_natal_musica_tempo_v1";
+  const LEGACY_MUSIC_INDEX_KEY = "passeios_miguel_natal_musica_indice_v1";
 
   const FRASE_NATAL_SUPERIOR =
-    "O Natal não se mede pelo tamanho das luzes, mas pelo calor das pessoas que aquecem o coração e tornam cada encontro numa memória para guardar.";
+    "Cada viagem traz consigo novas histórias, novos encontros e memórias que ficam para sempre. Que 2027 seja um ano de caminhos felizes e destinos por descobrir!";
 
   const SLOGAN_MENU = "Passeios com Alma e Aventura";
 
-  const PLAYLIST_NATAL_PADRAO = [
+  const PLAYLIST_PADRAO = [
     "audio/musica1.mp3",
     "audio/musica2.mp3",
     "audio/musica3.mp3",
     "audio/musica4.mp3",
-    "audio/musica5.mp3"
+    "audio/musica5.mp3",
+    "audio/musica6.mp3"
   ];
 
   const CONFIG_PADRAO = {
     tema: "natal",
+    musica: {
+      ativo: true,
+      url: "",
+      urls: [...PLAYLIST_PADRAO]
+    },
     natal: {
       imagemCabecalhoUrl: "",
       musicaUrl: "",
-      musicasUrl: [...PLAYLIST_NATAL_PADRAO]
+      musicasUrl: [...PLAYLIST_PADRAO]
     },
     avisoGlobal: {
       ativo: false,
@@ -49,6 +58,43 @@
         opacity: 1 !important;
       }
 
+      .footer-container .f-legal {
+        gap: 12px;
+      }
+
+      /* Selo ESG Committed 2026 com proporção e leitura refinadas */
+      .footer-container .f-legal .selo-esg {
+        width: 64px !important;
+        height: 64px !important;
+        max-width: 64px !important;
+        max-height: 64px !important;
+        object-fit: cover !important;
+        display: inline-block;
+        vertical-align: middle;
+        border-radius: 50% !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        box-sizing: border-box;
+      }
+
+      .footer-container .f-legal .livro-reclamacoes img {
+        height: 64px !important;
+        max-height: 64px !important;
+        width: auto !important;
+        max-width: 190px !important;
+        object-fit: contain;
+      }
+
+      /* Evitar quebra a meio do domínio no botão de e-mail do rodapé */
+      .footer-container .f-btn div strong {
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        font-size: 13.5px;
+      }
+
       /* Ocultar redes sociais e RNAAT dentro da barra superior */
       #menu-lateral .redes-sociais-menu,
       #menu-lateral .pm-rnaat-rodape-menu {
@@ -68,6 +114,7 @@
         text-decoration: none;
         overflow: hidden;
         flex-shrink: 0;
+        min-width: 0;
         transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
       }
 
@@ -121,6 +168,7 @@
         display: flex;
         flex-direction: column;
         line-height: 1.15;
+        min-width: 0;
       }
 
       #menu-lateral .pm-marca-nome {
@@ -144,6 +192,27 @@
         color: rgba(255, 255, 255, 0.82);
       }
 
+      /* Botão hambúrguer no telemóvel / tablet */
+      #menu-lateral .pm-menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-size: 1.05rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      #menu-lateral .pm-menu-toggle:hover {
+        background: var(--pm-accent, #ff8c00);
+      }
+
       /* Submenu suspenso em PASSEIOS */
       #menu-lateral li.pm-menu-dropdown {
         position: relative;
@@ -157,7 +226,8 @@
       }
 
       #menu-lateral li.pm-menu-dropdown:hover > a .pm-caret,
-      #menu-lateral li.pm-menu-dropdown:focus-within > a .pm-caret {
+      #menu-lateral li.pm-menu-dropdown:focus-within > a .pm-caret,
+      #menu-lateral li.pm-menu-dropdown.is-open > a .pm-caret {
         transform: rotate(180deg);
       }
 
@@ -185,7 +255,8 @@
       }
 
       #menu-lateral li.pm-menu-dropdown:hover .pm-submenu-passeios,
-      #menu-lateral li.pm-menu-dropdown:focus-within .pm-submenu-passeios {
+      #menu-lateral li.pm-menu-dropdown:focus-within .pm-submenu-passeios,
+      #menu-lateral li.pm-menu-dropdown.is-open .pm-submenu-passeios {
         display: block !important;
       }
 
@@ -226,34 +297,7 @@
         color: #1e4d8c !important;
       }
 
-      @media (max-width: 1024px) {
-        #menu-lateral .logo-container {
-          width: 48px;
-          height: 48px;
-        }
-        #menu-lateral .pm-marca-nome {
-          font-size: 0.92rem;
-        }
-        #menu-lateral .pm-marca-slogan {
-          font-size: 0.68rem;
-        }
-        #menu-lateral li.pm-menu-dropdown .pm-submenu-passeios {
-          position: static;
-          min-width: 100%;
-          margin-top: 6px;
-          border-radius: 10px;
-          box-shadow: 0 8px 20px rgba(13, 34, 77, 0.16);
-        }
-      }
-
-      @media (max-width: 520px) {
-        #menu-lateral .pm-marca-slogan {
-          white-space: normal;
-          max-width: 175px;
-        }
-      }
-
-      /* Área direita do menu superior: apenas botão RESERVAR LUGAR */
+      /* Área direita do menu superior */
       .pm-menu-direita {
         display: flex;
         align-items: center;
@@ -289,6 +333,86 @@
       .pm-btn-reservar-menu:focus-visible {
         outline: 2px solid #ffffff;
         outline-offset: 2px;
+      }
+
+      @media (max-width: 1024px) {
+        #menu-lateral .pm-menu-toggle {
+          display: inline-flex;
+          margin-left: auto;
+          width: 36px;
+          height: 36px;
+          font-size: 0.98rem;
+        }
+        #menu-lateral .pm-marca-menu {
+          gap: 8px;
+          padding: 4px 10px 4px 4px;
+        }
+        #menu-lateral .logo-container {
+          width: 40px;
+          height: 40px;
+        }
+        #menu-lateral .pm-marca-nome {
+          font-size: 0.88rem;
+        }
+        #menu-lateral .pm-marca-slogan {
+          font-size: 0.65rem;
+        }
+        .pm-menu-direita {
+          flex: 1 1 auto;
+          min-width: 0;
+          justify-content: flex-start;
+          gap: 12px;
+        }
+        .pm-btn-reservar-menu {
+          padding: 6px 11px;
+          font-size: 0.68rem;
+        }
+        #menu-lateral ul.pm-nav-fechado {
+          display: none !important;
+        }
+        #menu-lateral ul.pm-nav-aberto {
+          display: flex !important;
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          order: 4;
+          justify-content: flex-start;
+          gap: 6px;
+          padding-top: 8px;
+          margin-top: 4px;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        #menu-lateral ul.pm-nav-aberto li a {
+          width: 100%;
+          box-sizing: border-box;
+          justify-content: flex-start;
+          padding: 7px 11px;
+          font-size: 12.5px;
+        }
+        #menu-lateral li.pm-menu-dropdown .pm-submenu-passeios {
+          position: static;
+          min-width: 100%;
+          margin-top: 6px;
+          border-radius: 10px;
+          box-shadow: 0 8px 20px rgba(13, 34, 77, 0.16);
+        }
+      }
+
+      @media (max-width: 640px) {
+        #menu-lateral .pm-marca-menu {
+          gap: 7px;
+          padding: 3px 9px 3px 3px;
+        }
+        #menu-lateral .logo-container {
+          width: 36px;
+          height: 36px;
+        }
+        #menu-lateral .pm-marca-nome {
+          font-size: 0.84rem;
+        }
+        #menu-lateral .pm-marca-slogan {
+          display: none;
+        }
       }
 
       /* Redes sociais flutuantes na lateral */
@@ -385,10 +509,23 @@
         .pm-rede-flutuante-link::after {
           display: none;
         }
-        .pm-btn-reservar-menu {
-          padding: 7px 12px;
-          font-size: 0.7rem;
-        }
+      }
+
+      /* Barra discreta de música fora do tema de Natal */
+      #pm-barra-musica {
+        position: relative;
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 820;
+        background: linear-gradient(90deg, #0d234d 0%, #17366d 50%, #0d234d 100%);
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 6px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        font-size: 0.8rem;
       }
 
       html:not([data-tema="natal"]) .pm-natal-only,
@@ -458,14 +595,14 @@
         flex-shrink: 0;
       }
 
-      html[data-tema="natal"] .pm-controles-musica-faixa {
+      .pm-controles-musica-faixa {
         display: inline-flex;
         align-items: center;
         gap: 5px;
       }
 
-      html[data-tema="natal"] .pm-musica-natal-btn,
-      html[data-tema="natal"] .pm-proxima-musica-btn {
+      .pm-musica-natal-btn,
+      .pm-proxima-musica-btn {
         background: rgba(255, 255, 255, 0.14);
         color: #fde68a;
         border: 1px solid rgba(251, 191, 36, 0.5);
@@ -478,6 +615,12 @@
         align-items: center;
         gap: 5px;
         white-space: nowrap;
+      }
+
+      html:not([data-tema="natal"]) .pm-musica-natal-btn,
+      html:not([data-tema="natal"]) .pm-proxima-musica-btn {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.35);
       }
 
       html[data-tema="natal"] .pm-faixa-natal-fechar {
@@ -586,7 +729,7 @@
       </li>
 
       <li class="pm-menu-dropdown">
-        <a href="passeios.html" data-nav-match="passeios.html,passeios_2.html,galeria.html,galeria-v13.html,galeria-v14.html,galeria-v15.html,galeria-v16.html,cancelamento.html" aria-haspopup="true">
+        <a href="passeios.html" data-nav-match="passeios.html,passeios_2.html,galeria.html,galeria-v13.html,galeria-v14.html,galeria-v15.html,galeria-v16.html,cancelamento.html" aria-haspopup="true" aria-expanded="false">
           <i class="fas fa-bus main-icon" aria-hidden="true"></i> Passeios
           <i class="fas fa-chevron-down pm-caret" aria-hidden="true"></i>
         </a>
@@ -631,10 +774,13 @@
     </ul>
 
     <div class="pm-menu-direita">
-      <a href="/inscricao" class="pm-btn-reservar-menu" data-nav-match="inscricao,inscricao.html">
+      <a href="/inscricao.html" class="pm-btn-reservar-menu" data-nav-match="inscricao,inscricao.html">
         <i class="fas fa-ticket-alt" aria-hidden="true"></i>
         <span>RESERVAR LUGAR</span>
       </a>
+      <button type="button" id="pmMenuToggle" class="pm-menu-toggle" aria-label="Abrir ou fechar menu" aria-expanded="false">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
     </div>
   `;
 
@@ -656,6 +802,98 @@
         ${MENU_ITENS_HTML}
       </nav>
     `;
+  }
+
+  let dropdownDocListenerRegistado = false;
+
+  function configurarToggleMenuMobile(container) {
+    const lista = container.querySelector("#menu-lateral > ul");
+    const btn = container.querySelector("#pmMenuToggle");
+    if (!lista || !btn) return;
+
+    const emMobile = () => Boolean(window.matchMedia && window.matchMedia("(max-width: 1024px)").matches);
+
+    const sincronizarEstado = () => {
+      if (emMobile()) {
+        if (!lista.classList.contains("pm-nav-aberto") && !lista.classList.contains("pm-nav-fechado")) {
+          lista.classList.add("pm-nav-fechado");
+        }
+      } else {
+        lista.classList.remove("pm-nav-fechado", "pm-nav-aberto");
+        btn.setAttribute("aria-expanded", "false");
+        btn.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+      }
+    };
+
+    sincronizarEstado();
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const aberto = lista.classList.toggle("pm-nav-aberto");
+      lista.classList.toggle("pm-nav-fechado", !aberto);
+      btn.setAttribute("aria-expanded", String(aberto));
+      btn.innerHTML = aberto
+        ? '<i class="fas fa-times" aria-hidden="true"></i>'
+        : '<i class="fas fa-bars" aria-hidden="true"></i>';
+    });
+
+    if (!window._pmMenuResizeRegistado) {
+      window.addEventListener("resize", () => {
+        const navAtual = document.getElementById("menu-lateral");
+        if (!navAtual) return;
+        const ulAtual = navAtual.querySelector(":scope > ul");
+        const btnAtual = navAtual.querySelector("#pmMenuToggle");
+        if (!ulAtual || !btnAtual) return;
+        if (!emMobile()) {
+          ulAtual.classList.remove("pm-nav-fechado", "pm-nav-aberto");
+          btnAtual.setAttribute("aria-expanded", "false");
+          btnAtual.innerHTML = '<i class="fas fa-bars" aria-hidden="true"></i>';
+        } else if (!ulAtual.classList.contains("pm-nav-aberto")) {
+          ulAtual.classList.add("pm-nav-fechado");
+        }
+      });
+      window._pmMenuResizeRegistado = true;
+    }
+  }
+
+  function configurarDropdownMenuMobile(container) {
+    const dropdowns = container.querySelectorAll("li.pm-menu-dropdown");
+    dropdowns.forEach((item) => {
+      const trigger = item.querySelector(":scope > a");
+      const submenu = item.querySelector(".pm-submenu-passeios");
+      if (!trigger || !submenu) return;
+
+      trigger.addEventListener("click", (e) => {
+        const emMobile = window.matchMedia && window.matchMedia("(max-width: 1024px)").matches;
+        if (!emMobile) return;
+        if (!item.classList.contains("is-open")) {
+          e.preventDefault();
+          dropdowns.forEach((outro) => {
+            if (outro !== item) {
+              outro.classList.remove("is-open");
+              const outroLink = outro.querySelector(":scope > a");
+              if (outroLink) outroLink.setAttribute("aria-expanded", "false");
+            }
+          });
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    if (!dropdownDocListenerRegistado) {
+      document.addEventListener("click", (e) => {
+        document.querySelectorAll("li.pm-menu-dropdown.is-open").forEach((item) => {
+          if (!item.contains(e.target)) {
+            item.classList.remove("is-open");
+            const trigger = item.querySelector(":scope > a");
+            if (trigger) trigger.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+      dropdownDocListenerRegistado = true;
+    }
   }
 
   function gerirRedesFlutuantes(tipoPagina) {
@@ -681,6 +919,44 @@
       </a>
     `;
     document.body.appendChild(barra);
+  }
+
+  let scrollTopoRegistado = false;
+
+  function atualizarVisibilidadeBotaoTopo() {
+    const btn = document.getElementById("pm-voltar-topo");
+    if (!btn) return;
+    const mostrar = (window.scrollY || window.pageYOffset || 0) > 320;
+    btn.classList.toggle("visivel", mostrar);
+  }
+
+  function gerirBotaoVoltarTopo(tipoPagina) {
+    const existente = document.getElementById("pm-voltar-topo");
+    if (tipoPagina === "viagem") {
+      if (existente) existente.remove();
+      return;
+    }
+
+    if (!existente) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "pm-voltar-topo";
+      btn.className = "pm-voltar-topo";
+      btn.setAttribute("aria-label", "Voltar ao topo da página");
+      btn.title = "Voltar ao topo";
+      btn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.body.appendChild(btn);
+    }
+
+    if (!scrollTopoRegistado) {
+      window.addEventListener("scroll", atualizarVisibilidadeBotaoTopo, { passive: true });
+      scrollTopoRegistado = true;
+    }
+
+    atualizarVisibilidadeBotaoTopo();
   }
 
   const RODAPE_HTML = `
@@ -763,6 +1039,12 @@
 
           <div class="f-legal">
             <span>RNAAT 688/2026</span>
+            <img
+              src="public/selos-esg-committed-26.png"
+              alt="Selo ESG Committed 2026 - Empresas Turismo 360º"
+              class="selo-esg"
+              loading="lazy"
+            >
             <a href="https://www.livroreclamacoes.pt/Inicio/"
                target="_blank"
                rel="noopener noreferrer"
@@ -779,9 +1061,13 @@
   function clonarPadrao() {
     return {
       tema: CONFIG_PADRAO.tema,
+      musica: {
+        ...CONFIG_PADRAO.musica,
+        urls: [...PLAYLIST_PADRAO]
+      },
       natal: {
         ...CONFIG_PADRAO.natal,
-        musicasUrl: [...PLAYLIST_NATAL_PADRAO]
+        musicasUrl: [...PLAYLIST_PADRAO]
       },
       avisoGlobal: { ...CONFIG_PADRAO.avisoGlobal },
       integracao: { ...CONFIG_PADRAO.integracao }
@@ -794,17 +1080,32 @@
       const padrao = clonarPadrao();
       if (!guardado) return padrao;
       const parsed = JSON.parse(guardado);
-      const listaGuardada = Array.isArray(parsed?.natal?.musicasUrl)
+
+      const listaMusica = Array.isArray(parsed?.musica?.urls)
+        ? parsed.musica.urls.filter((u) => typeof u === "string" && u.trim())
+        : [];
+      const listaNatal = Array.isArray(parsed?.natal?.musicasUrl)
         ? parsed.natal.musicasUrl.filter((u) => typeof u === "string" && u.trim())
         : [];
+      const listaFinal =
+        listaMusica.length > 0 ? listaMusica : listaNatal.length > 0 ? listaNatal : [...PLAYLIST_PADRAO];
+      const urlFinal = parsed?.musica?.url || parsed?.natal?.musicaUrl || "";
+      const ativoFinal = typeof parsed?.musica?.ativo === "boolean" ? parsed.musica.ativo : true;
+
       return {
         ...padrao,
         ...(parsed && typeof parsed === "object" ? parsed : {}),
         tema: parsed?.tema === "natal" || parsed?.tema === "normal" ? parsed.tema : padrao.tema,
+        musica: {
+          ativo: ativoFinal,
+          url: urlFinal,
+          urls: listaFinal
+        },
         natal: {
           ...padrao.natal,
           ...(parsed?.natal && typeof parsed.natal === "object" ? parsed.natal : {}),
-          musicasUrl: listaGuardada.length > 0 ? listaGuardada : [...PLAYLIST_NATAL_PADRAO]
+          musicaUrl: urlFinal,
+          musicasUrl: listaFinal
         },
         avisoGlobal: {
           ...padrao.avisoGlobal,
@@ -862,6 +1163,8 @@
     if (!placeholder) return;
     placeholder.innerHTML = construirMenuHTML();
     marcarLinkAtivoNoMenu(placeholder);
+    configurarToggleMenuMobile(placeholder);
+    configurarDropdownMenuMobile(placeholder);
   }
 
   function renderizarRodapeSeNecessario(tipoPagina) {
@@ -880,22 +1183,27 @@
     return limpo;
   }
 
-  function obterPlaylistSegura(natalCfg) {
+  function obterPlaylistSegura(cfg) {
     const lista = [];
-    if (Array.isArray(natalCfg?.musicasUrl)) {
-      natalCfg.musicasUrl.forEach((item) => {
+    const urls =
+      Array.isArray(cfg?.musica?.urls) && cfg.musica.urls.length > 0
+        ? cfg.musica.urls
+        : cfg?.natal?.musicasUrl;
+
+    if (Array.isArray(urls)) {
+      urls.forEach((item) => {
         const segura = urlSegura(item);
         if (segura && !lista.includes(segura)) lista.push(segura);
       });
     }
-    const unica = urlSegura(natalCfg?.musicaUrl);
+    const unica = urlSegura(cfg?.musica?.url || cfg?.natal?.musicaUrl);
     if (unica && !lista.includes(unica)) {
       lista.unshift(unica);
     }
-    return lista.length > 0 ? lista : [...PLAYLIST_NATAL_PADRAO];
+    return lista.length > 0 ? lista : [...PLAYLIST_PADRAO];
   }
 
-  let audioNatal = {
+  let audioAmbiente = {
     el: null,
     playlist: [],
     indiceAtual: 0,
@@ -906,48 +1214,139 @@
   };
 
   function lerPreferenciaSilencio() {
-    try { return sessionStorage.getItem(XMAS_MUSIC_MUTED_KEY) === "1"; } catch { return false; }
+    try {
+      const atual = sessionStorage.getItem(MUSIC_MUTED_KEY);
+      if (atual !== null) return atual === "1";
+      return sessionStorage.getItem(LEGACY_MUSIC_MUTED_KEY) === "1";
+    } catch { return false; }
   }
 
   function guardarPreferenciaSilencio(muted) {
-    try { sessionStorage.setItem(XMAS_MUSIC_MUTED_KEY, muted ? "1" : "0"); } catch {}
+    try {
+      const val = muted ? "1" : "0";
+      sessionStorage.setItem(MUSIC_MUTED_KEY, val);
+      sessionStorage.setItem(LEGACY_MUSIC_MUTED_KEY, val);
+    } catch {}
   }
 
   function lerIndiceGuardado(total) {
     if (total <= 0) return 0;
     try {
-      const idx = Number(sessionStorage.getItem(XMAS_MUSIC_INDEX_KEY));
+      const bruto = sessionStorage.getItem(MUSIC_INDEX_KEY) ?? sessionStorage.getItem(LEGACY_MUSIC_INDEX_KEY);
+      const idx = Number(bruto);
       if (Number.isInteger(idx) && idx >= 0 && idx < total) return idx;
     } catch {}
     return 0;
   }
 
   function guardarIndiceAtual(idx) {
-    try { sessionStorage.setItem(XMAS_MUSIC_INDEX_KEY, String(idx)); } catch {}
+    try {
+      sessionStorage.setItem(MUSIC_INDEX_KEY, String(idx));
+      sessionStorage.setItem(LEGACY_MUSIC_INDEX_KEY, String(idx));
+    } catch {}
   }
 
   function lerTempoGuardado() {
     try {
-      const guardado = Number(sessionStorage.getItem(XMAS_MUSIC_TIME_KEY));
+      const bruto = sessionStorage.getItem(MUSIC_TIME_KEY) ?? sessionStorage.getItem(LEGACY_MUSIC_TIME_KEY);
+      const guardado = Number(bruto);
       return Number.isFinite(guardado) && guardado > 0 ? guardado : 0;
     } catch { return 0; }
   }
 
   function guardarTempoMusica() {
-    if (!audioNatal.el) return;
+    if (!audioAmbiente.el) return;
     try {
-      if (Number.isFinite(audioNatal.el.currentTime) && audioNatal.el.currentTime > 0) {
-        sessionStorage.setItem(XMAS_MUSIC_TIME_KEY, String(audioNatal.el.currentTime));
+      if (Number.isFinite(audioAmbiente.el.currentTime) && audioAmbiente.el.currentTime > 0) {
+        const t = String(audioAmbiente.el.currentTime);
+        sessionStorage.setItem(MUSIC_TIME_KEY, t);
+        sessionStorage.setItem(LEGACY_MUSIC_TIME_KEY, t);
       }
-      guardarIndiceAtual(audioNatal.indiceAtual);
+      guardarIndiceAtual(audioAmbiente.indiceAtual);
     } catch {}
+  }
+
+  function criarControlesMusica(playlist) {
+    const controlesMusica = document.createElement("div");
+    controlesMusica.className = "pm-controles-musica-faixa";
+
+    const btnMusica = document.createElement("button");
+    btnMusica.type = "button";
+    btnMusica.id = "pm-musica-natal-btn";
+    btnMusica.className = "pm-musica-natal-btn";
+    btnMusica.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      audioAmbiente.silenciado = !audioAmbiente.silenciado;
+      guardarPreferenciaSilencio(audioAmbiente.silenciado);
+      atualizarBotaoMusicaUI();
+      if (!audioAmbiente.silenciado && audioAmbiente.urlAtual) {
+        tentarTocarMusica();
+      } else {
+        guardarTempoMusica();
+        audioAmbiente.el?.pause();
+      }
+    });
+    controlesMusica.appendChild(btnMusica);
+
+    if (playlist.length > 1) {
+      const btnProx = document.createElement("button");
+      btnProx.type = "button";
+      btnProx.id = "pm-proxima-musica-btn";
+      btnProx.className = "pm-proxima-musica-btn";
+      btnProx.title = "Próxima música";
+      btnProx.setAttribute("aria-label", "Próxima música");
+      btnProx.innerHTML = '<i class="fas fa-step-forward" aria-hidden="true"></i>';
+      btnProx.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        audioAmbiente.silenciado = false;
+        guardarPreferenciaSilencio(false);
+        avancarProximaFaixa();
+      });
+      controlesMusica.appendChild(btnProx);
+    }
+
+    return controlesMusica;
+  }
+
+  function gerirBarraMusicaNormal(ativar, cfg, tipoPagina) {
+    const existente = document.getElementById("pm-barra-musica");
+    const ocultarEmViagem = tipoPagina === "viagem" && document.body?.dataset?.ocultarAviso === "true";
+
+    if (!ativar || ocultarEmViagem) {
+      if (existente) existente.remove();
+      return;
+    }
+
+    const playlist = obterPlaylistSegura(cfg);
+    if (existente) {
+      const btnProx = existente.querySelector("#pm-proxima-musica-btn");
+      if (btnProx) btnProx.style.display = playlist.length > 1 ? "inline-flex" : "none";
+      atualizarBotaoMusicaUI();
+      return;
+    }
+
+    const barra = document.createElement("div");
+    barra.id = "pm-barra-musica";
+    barra.setAttribute("aria-label", "Controlo de música ambiente");
+    barra.appendChild(criarControlesMusica(playlist));
+
+    const menuPlaceholder = document.getElementById("menu-placeholder");
+    if (menuPlaceholder && menuPlaceholder.parentNode) {
+      menuPlaceholder.insertAdjacentElement("afterend", barra);
+    } else {
+      const destino = document.querySelector("main") || document.body;
+      destino.prepend(barra);
+    }
+    atualizarBotaoMusicaUI();
   }
 
   function atualizarBotaoMusicaUI() {
     const btn = document.getElementById("pm-musica-natal-btn");
     const btnProx = document.getElementById("pm-proxima-musica-btn");
     if (btn) {
-      const isMuted = audioNatal.silenciado;
+      const isMuted = audioAmbiente.silenciado;
       btn.classList.toggle("is-muted", isMuted);
       btn.setAttribute("aria-pressed", String(!isMuted));
       btn.innerHTML = isMuted
@@ -955,7 +1354,7 @@
         : '<i class="fas fa-music" aria-hidden="true"></i><span>Som</span>';
     }
     if (btnProx) {
-      btnProx.style.display = audioNatal.playlist.length > 1 ? "inline-flex" : "none";
+      btnProx.style.display = audioAmbiente.playlist.length > 1 ? "inline-flex" : "none";
     }
   }
 
@@ -990,110 +1389,115 @@
     } catch {}
   }
 
-  function tentarTocarMusicaNatal() {
-    if (audioNatal.silenciado) {
-      if (audioNatal.el?._pmFadeTimer) {
-        window.clearInterval(audioNatal.el._pmFadeTimer);
-        audioNatal.el._pmFadeTimer = null;
+  function tentarTocarMusica() {
+    if (audioAmbiente.silenciado) {
+      if (audioAmbiente.el?._pmFadeTimer) {
+        window.clearInterval(audioAmbiente.el._pmFadeTimer);
+        audioAmbiente.el._pmFadeTimer = null;
       }
-      audioNatal.el?.pause();
+      audioAmbiente.el?.pause();
       return;
     }
-    if (audioNatal.el && audioNatal.urlAtual) {
-      const promessa = audioNatal.el.play();
+    if (audioAmbiente.el && audioAmbiente.urlAtual) {
+      const promessa = audioAmbiente.el.play();
       if (promessa && typeof promessa.then === "function") {
-        promessa.then(() => fazerFadeInVolume(audioNatal.el, 0.22, 400)).catch(() => {});
+        promessa.then(() => fazerFadeInVolume(audioAmbiente.el, 0.22, 400)).catch(() => {});
       } else {
-        fazerFadeInVolume(audioNatal.el, 0.22, 400);
+        fazerFadeInVolume(audioAmbiente.el, 0.22, 400);
       }
     }
   }
 
   function carregarFaixaPorIndice(novoIndice, restaurarTempo = false) {
-    const total = audioNatal.playlist.length;
-    if (!audioNatal.el || total === 0) return;
+    const total = audioAmbiente.playlist.length;
+    if (!audioAmbiente.el || total === 0) return;
 
     const idxValido = ((novoIndice % total) + total) % total;
-    const url = audioNatal.playlist[idxValido];
+    const url = audioAmbiente.playlist[idxValido];
 
-    audioNatal.indiceAtual = idxValido;
-    audioNatal.urlAtual = url;
-    audioNatal.el.dataset.tentouErro = "0";
+    audioAmbiente.indiceAtual = idxValido;
+    audioAmbiente.urlAtual = url;
+    audioAmbiente.el.dataset.tentouErro = "0";
     guardarIndiceAtual(idxValido);
 
     const tempoAlvo = restaurarTempo ? lerTempoGuardado() : 0;
     if (!restaurarTempo) {
-      try { sessionStorage.removeItem(XMAS_MUSIC_TIME_KEY); } catch {}
+      try {
+        sessionStorage.removeItem(MUSIC_TIME_KEY);
+        sessionStorage.removeItem(LEGACY_MUSIC_TIME_KEY);
+      } catch {}
     }
 
-    if (audioNatal.el.getAttribute("src") !== url) {
-      audioNatal.el.src = url;
-      audioNatal.el.load();
+    if (audioAmbiente.el.getAttribute("src") !== url) {
+      audioAmbiente.el.src = url;
+      audioAmbiente.el.load();
     }
 
     atualizarBotaoMusicaUI();
 
     if (tempoAlvo > 0) {
-      audioNatal.el.addEventListener(
+      audioAmbiente.el.addEventListener(
         "loadedmetadata",
-        () => aplicarTempoSalvoSeNecessario(audioNatal.el, tempoAlvo),
+        () => aplicarTempoSalvoSeNecessario(audioAmbiente.el, tempoAlvo),
         { once: true }
       );
     }
 
-    tentarTocarMusicaNatal();
+    tentarTocarMusica();
   }
 
-  function avancarProximaFaixaNatal() {
-    if (audioNatal.playlist.length <= 1) return;
-    carregarFaixaPorIndice(audioNatal.indiceAtual + 1, false);
+  function avancarProximaFaixa() {
+    if (audioAmbiente.playlist.length <= 1) return;
+    carregarFaixaPorIndice(audioAmbiente.indiceAtual + 1, false);
   }
 
-  function gerirMusicaNatal(ativar, natalCfg, tipoPagina) {
+  function gerirMusicaAmbiente(ativar, cfg, tipoPagina) {
     const ocultar = tipoPagina === "viagem" && document.body?.dataset?.ocultarAviso === "true";
-    const playlist = obterPlaylistSegura(natalCfg);
-    audioNatal.playlist = playlist;
+    const playlist = obterPlaylistSegura(cfg);
+    audioAmbiente.playlist = playlist;
 
     if (!ativar || ocultar || playlist.length === 0) {
-      if (audioNatal.el) {
+      if (audioAmbiente.el) {
         guardarTempoMusica();
-        audioNatal.el.pause();
+        audioAmbiente.el.pause();
       }
       atualizarBotaoMusicaUI();
       return;
     }
 
-    audioNatal.silenciado = lerPreferenciaSilencio();
+    audioAmbiente.silenciado = lerPreferenciaSilencio();
 
-    if (!audioNatal.el) {
+    if (!audioAmbiente.el) {
       const el = document.createElement("audio");
-      el.id = "pm-audio-natal";
+      el.id = "pm-audio-ambiente";
       el.preload = "auto";
       el.volume = 0.01;
       el.style.display = "none";
       el.addEventListener("timeupdate", () => {
         if (!el.paused && Number.isFinite(el.currentTime) && el.currentTime > 0) {
           try {
-            sessionStorage.setItem(XMAS_MUSIC_TIME_KEY, String(el.currentTime));
-            guardarIndiceAtual(audioNatal.indiceAtual);
+            const t = String(el.currentTime);
+            sessionStorage.setItem(MUSIC_TIME_KEY, t);
+            sessionStorage.setItem(LEGACY_MUSIC_TIME_KEY, t);
+            guardarIndiceAtual(audioAmbiente.indiceAtual);
           } catch {}
         }
       });
       el.addEventListener("pause", guardarTempoMusica);
       el.addEventListener("ended", () => {
-        if (audioNatal.playlist.length > 1) {
-          carregarFaixaPorIndice(audioNatal.indiceAtual + 1, false);
+        if (audioAmbiente.playlist.length > 1) {
+          carregarFaixaPorIndice(audioAmbiente.indiceAtual + 1, false);
         } else {
           el.currentTime = 0;
-          tentarTocarMusicaNatal();
+          tentarTocarMusica();
         }
       });
       document.body.appendChild(el);
-      audioNatal.el = el;
+      audioAmbiente.el = el;
 
-      if (!audioNatal.syncTimer) {
-        audioNatal.syncTimer = window.setInterval(() => {
-          if (audioNatal.el && !audioNatal.el.paused && audioNatal.el.currentTime > 0) {
+      if (!audioAmbiente.syncTimer) {
+        audioAmbiente.syncTimer = window.setInterval(() => {
+          if (audioAmbiente.el && !audioAmbiente.el.paused && audioAmbiente.el.currentTime > 0) {
             guardarTempoMusica();
           }
         }, 400);
@@ -1103,18 +1507,18 @@
       window.addEventListener("beforeunload", guardarTempoMusica);
     }
 
-    audioNatal.el.loop = playlist.length === 1;
+    audioAmbiente.el.loop = playlist.length === 1;
     carregarFaixaPorIndice(lerIndiceGuardado(playlist.length), true);
 
-    if (!audioNatal.retryHookRegistado) {
+    if (!audioAmbiente.retryHookRegistado) {
       const aoInteragir = () => {
-        if (!audioNatal.silenciado && audioNatal.urlAtual && audioNatal.el?.paused) {
-          tentarTocarMusicaNatal();
+        if (!audioAmbiente.silenciado && audioAmbiente.urlAtual && audioAmbiente.el?.paused) {
+          tentarTocarMusica();
         }
       };
       document.addEventListener("pointerdown", aoInteragir, { passive: true });
       document.addEventListener("keydown", aoInteragir, { passive: true });
-      audioNatal.retryHookRegistado = true;
+      audioAmbiente.retryHookRegistado = true;
     }
   }
 
@@ -1219,7 +1623,7 @@
     document.body.appendChild(cenas);
   }
 
-  function gerirFaixaNatal(ativar, natalCfg, tipoPagina) {
+  function gerirFaixaNatal(ativar, cfg, tipoPagina) {
     const existente = document.getElementById("pm-faixa-natal");
     const ocultarEmViagem = tipoPagina === "viagem" && document.body?.dataset?.ocultarAviso === "true";
 
@@ -1256,48 +1660,10 @@
     const acoes = document.createElement("div");
     acoes.className = "pm-faixa-natal-acoes";
 
-    const controlesMusica = document.createElement("div");
-    controlesMusica.className = "pm-controles-musica-faixa";
-
-    const btnMusica = document.createElement("button");
-    btnMusica.type = "button";
-    btnMusica.id = "pm-musica-natal-btn";
-    btnMusica.className = "pm-musica-natal-btn";
-    btnMusica.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      audioNatal.silenciado = !audioNatal.silenciado;
-      guardarPreferenciaSilencio(audioNatal.silenciado);
-      atualizarBotaoMusicaUI();
-      if (!audioNatal.silenciado && audioNatal.urlAtual) {
-        tentarTocarMusicaNatal();
-      } else {
-        guardarTempoMusica();
-        audioNatal.el?.pause();
-      }
-    });
-    controlesMusica.appendChild(btnMusica);
-
-    const playlist = obterPlaylistSegura(natalCfg);
-    if (playlist.length > 1) {
-      const btnProx = document.createElement("button");
-      btnProx.type = "button";
-      btnProx.id = "pm-proxima-musica-btn";
-      btnProx.className = "pm-proxima-musica-btn";
-      btnProx.title = "Próxima música";
-      btnProx.setAttribute("aria-label", "Próxima música de Natal");
-      btnProx.innerHTML = '<i class="fas fa-step-forward" aria-hidden="true"></i>';
-      btnProx.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        audioNatal.silenciado = false;
-        guardarPreferenciaSilencio(false);
-        avancarProximaFaixaNatal();
-      });
-      controlesMusica.appendChild(btnProx);
+    const playlist = obterPlaylistSegura(cfg);
+    if (cfg?.musica?.ativo !== false) {
+      acoes.appendChild(criarControlesMusica(playlist));
     }
-
-    acoes.appendChild(controlesMusica);
 
     const btnFechar = document.createElement("button");
     btnFechar.type = "button";
@@ -1410,12 +1776,14 @@
 
     renderizarMenu(tipoPagina);
     gerirRedesFlutuantes(tipoPagina);
+    gerirBotaoVoltarTopo(tipoPagina);
     renderizarRodapeSeNecessario(tipoPagina);
     gerirRastoRatoNatal(temaValido === "natal", tipoPagina);
     gerirSobreposicaoCabecalhoNatal(temaValido === "natal", cfg.natal, tipoPagina);
     gerirCenasNatal(temaValido === "natal", tipoPagina);
-    gerirFaixaNatal(temaValido === "natal", cfg.natal, tipoPagina);
-    gerirMusicaNatal(temaValido === "natal", cfg.natal, tipoPagina);
+    gerirFaixaNatal(temaValido === "natal", cfg, tipoPagina);
+    gerirBarraMusicaNormal(temaValido !== "natal" && cfg?.musica?.ativo !== false, cfg, tipoPagina);
+    gerirMusicaAmbiente(cfg?.musica?.ativo !== false, cfg, tipoPagina);
     gerirNeve(temaValido === "natal", tipoPagina);
     renderizarAvisoGlobal(cfg.avisoGlobal, tipoPagina);
   }
@@ -1430,6 +1798,17 @@
       aplicarTemaNoDOM(estadoAtual);
       return this.get();
     },
+    setMusica(musicaParcial) {
+      estadoAtual.musica = { ...estadoAtual.musica, ...(musicaParcial || {}) };
+      estadoAtual.natal = {
+        ...estadoAtual.natal,
+        musicaUrl: estadoAtual.musica.url,
+        musicasUrl: estadoAtual.musica.urls
+      };
+      guardarConfigLocal(estadoAtual);
+      aplicarTemaNoDOM(estadoAtual);
+      return this.get();
+    },
     setAviso(avisoParcial) {
       estadoAtual.avisoGlobal = { ...estadoAtual.avisoGlobal, ...avisoParcial };
       guardarConfigLocal(estadoAtual);
@@ -1438,6 +1817,13 @@
     },
     setNatal(natalParcial) {
       estadoAtual.natal = { ...estadoAtual.natal, ...(natalParcial || {}) };
+      if (natalParcial && ("musicaUrl" in natalParcial || "musicasUrl" in natalParcial)) {
+        estadoAtual.musica = {
+          ...estadoAtual.musica,
+          url: estadoAtual.natal.musicaUrl,
+          urls: estadoAtual.natal.musicasUrl
+        };
+      }
       guardarConfigLocal(estadoAtual);
       aplicarTemaNoDOM(estadoAtual);
       return this.get();

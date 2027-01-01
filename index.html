@@ -88,7 +88,26 @@
             outline-offset: 2px;
         }
 
-        /* 1. ANIMAÇÃO INICIAL: ESTRADA + AUTOCARRO A SUBIR + ROSA DOS VENTOS + TEXTO SEPARADO */
+        .skip-to-content {
+            position: fixed;
+            top: -100px;
+            left: 16px;
+            z-index: 100001;
+            background: var(--primary-dark);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .skip-to-content:focus {
+            top: 16px;
+        }
+
+        /* 1. ANIMAÇÃO INICIAL */
         #logo-intro-overlay {
             position: fixed;
             inset: 0;
@@ -102,6 +121,13 @@
             color: var(--primary);
             overflow: hidden;
             transition: opacity 0.65s var(--ease-spring), visibility 0.65s ease;
+        }
+
+        body.skip-intro #logo-intro-overlay {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
         }
 
         #logo-intro-overlay.is-settling .intro-compass-stage {
@@ -250,9 +276,9 @@
             top: 20px;
             right: 20px;
             z-index: 5;
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             color: var(--primary);
-            border: 1px solid rgba(23, 54, 109, 0.22);
+            border: 1px solid rgba(23, 54, 109, 0.25);
             padding: 8px 16px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -821,25 +847,20 @@
             gap: 8px;
         }
 
-        .iberia-spain {
-            fill: #102a5c;
-            stroke: rgba(251, 191, 36, 0.24);
-            stroke-width: 1.2;
-        }
-
         .portugal-mainland {
             fill: #1c468e;
             stroke: #fbbf24;
             stroke-width: 2.1;
             stroke-linejoin: round;
+            stroke-linecap: round;
             filter: drop-shadow(0 10px 18px rgba(3, 10, 24, 0.6));
         }
 
         .country-label {
-            fill: rgba(253, 230, 138, 0.34);
-            font-size: 10px;
+            fill: rgba(253, 230, 138, 0.36);
+            font-size: 9.5px;
             font-weight: 700;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.2em;
             pointer-events: none;
         }
 
@@ -920,9 +941,13 @@
 
         .dest-node text {
             fill: #f8fafc;
-            font-size: 8.6px;
+            font-size: 8px;
             font-weight: 600;
             pointer-events: none;
+            paint-order: stroke;
+            stroke: rgba(9, 20, 44, 0.85);
+            stroke-width: 2.2px;
+            stroke-linejoin: round;
             transition: fill 0.2s ease;
         }
 
@@ -996,7 +1021,7 @@
             box-shadow: 0 6px 14px rgba(23, 54, 109, 0.2);
         }
 
-        /* 1. TRÊS PILARES */
+        /* TRÊS PILARES */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1052,7 +1077,7 @@
             line-height: 1.65;
         }
 
-        /* 2. PRÓXIMA VIAGEM EM DESTAQUE */
+        /* PRÓXIMA VIAGEM EM DESTAQUE */
         .next-trip-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -1145,39 +1170,7 @@
             font-size: 0.85rem;
         }
 
-        /* 3. HISTÓRICO / AGENDA DE PASSEIOS */
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .filter-btn {
-            background: var(--surface);
-            color: var(--primary);
-            border: 1px solid var(--border);
-            padding: 7px 15px;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s var(--ease-spring);
-        }
-
-        .filter-btn:hover {
-            border-color: var(--primary);
-            transform: translateY(-1px);
-        }
-
-        .filter-btn.is-active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 6px 14px rgba(23, 54, 109, 0.2);
-        }
-
+        /* AGENDA DE PASSEIOS */
         .trips-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1277,7 +1270,7 @@
             transition: transform 0.2s var(--ease-spring);
         }
 
-        /* 4. HISTÓRIA + MARCOS DO PROJETO */
+        /* HISTÓRIA + MARCOS DO PROJETO */
         .intro-story-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -1370,7 +1363,7 @@
             line-height: 1.6;
         }
 
-        /* 5. VÍDEO */
+        /* VÍDEO */
         .video-highlight {
             background-color: var(--surface);
             padding: 24px;
@@ -1403,92 +1396,127 @@
             font-size: 0.94rem;
         }
 
-        /* 6. GALERIA RÁPIDA */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
+        /* RELATOS DE QUEM VIAJOU (COMPACTOS SEM CORTES) */
+        .pm-relatos-band {
+            padding-top: 36px;
+            padding-bottom: 36px;
         }
 
-        .gallery-item {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            aspect-ratio: 4 / 3;
-            background: var(--primary-dark);
-            border: 1px solid var(--border);
-            box-shadow: 0 6px 16px rgba(15, 39, 73, 0.06);
-            transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+        .pm-relatos-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
         }
 
-        .gallery-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 26px rgba(15, 39, 73, 0.12);
+        .pm-relatos-head .section-title {
+            margin-bottom: 0;
         }
 
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 45%;
-            display: block;
-            transition: transform 0.38s var(--ease-spring);
+        .pm-relatos-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.07);
-        }
-
-        .gallery-caption {
-            position: absolute;
-            inset-inline: 0;
-            bottom: 0;
-            padding: 20px 12px 11px;
-            background: linear-gradient(to top, rgba(9, 22, 48, 0.9), transparent);
-            color: #ffffff;
-            font-size: 0.78rem;
+        .pm-relatos-link {
+            font-size: 0.84rem;
             font-weight: 600;
+            color: #1e4d8c;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(30, 77, 140, 0.08);
         }
 
-        /* 7. RELATOS DE QUEM VIAJOU */
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+        .pm-relatos-link:hover {
+            background: rgba(255, 140, 0, 0.16);
+            color: #c2410c;
         }
 
-        .testimonial-card {
+        .pm-relatos-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: #ffffff;
+            color: #1e4d8c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .pm-relatos-btn:hover {
+            background: #ff8c00;
+            color: #ffffff;
+            border-color: #ff8c00;
+        }
+
+        .pm-relatos-viewport {
+            overflow: hidden;
+            outline: none;
+        }
+
+        .pm-relatos-track {
+            display: flex !important;
+            grid-template-columns: none !important;
+            align-items: flex-start;
+            gap: 16px;
+            transition: transform 0.38s ease;
+            will-change: transform;
+            touch-action: pan-y;
+        }
+
+        .pm-relatos-card {
+            flex: 0 0 calc((100% - 32px) / 3) !important;
+            width: calc((100% - 32px) / 3) !important;
+            max-width: none !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 16px 18px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 24px 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
             box-shadow: 0 6px 18px rgba(15, 39, 73, 0.04);
-            transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
         }
 
-        .testimonial-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(15, 39, 73, 0.08);
-        }
-
-        .testimonial-card blockquote {
-            color: var(--text);
+        .pm-relatos-card blockquote {
+            margin: 0;
             font-size: 0.9rem;
-            line-height: 1.66;
-            font-style: normal;
+            line-height: 1.5;
+            color: var(--text);
+            overflow: visible;
         }
 
-        .testimonial-author {
-            font-size: 0.82rem;
+        .pm-relatos-card .testimonial-author {
+            font-size: 0.78rem;
             color: var(--muted);
             font-weight: 600;
         }
 
-        /* 8. COMO FUNCIONA A RESERVA (3 PASSOS) */
+        @media (max-width: 960px) {
+            .pm-relatos-card {
+                flex: 0 0 calc((100% - 16px) / 2) !important;
+                width: calc((100% - 16px) / 2) !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .pm-relatos-card {
+                flex: 0 0 100% !important;
+                width: 100% !important;
+            }
+        }
+
+        /* COMO FUNCIONA A RESERVA */
         .steps-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1536,7 +1564,7 @@
             line-height: 1.62;
         }
 
-        /* 9. DICAS PRÁTICAS + FAQ RÁPIDO */
+        /* FAQ */
         .faq-list {
             display: grid;
             gap: 12px;
@@ -1597,7 +1625,7 @@
             font-weight: 600;
         }
 
-        /* 10. BLOCO FINAL DE CONTACTO DIRETO */
+        /* CONTACTO DIRETO */
         .cta-final-box {
             background: linear-gradient(145deg, #0d234d 0%, #17366d 100%);
             color: #ffffff;
@@ -1629,7 +1657,7 @@
             gap: 12px;
         }
 
-        /* 4. ASSISTENTE VIRTUAL */
+        /* ASSISTENTE VIRTUAL */
         #splash-screen {
             position: fixed;
             inset: 0;
@@ -1700,12 +1728,40 @@
             gap: 10px;
         }
 
+        .chat-quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 14px 10px;
+            background: var(--surface);
+            border-top: 1px solid #eef2f7;
+        }
+
+        .chat-quick-btn {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #c9d9ee;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .chat-quick-btn:hover {
+            background: #dce9f8;
+            transform: translateY(-1px);
+        }
+
         .msg {
             max-width: 86%;
             padding: 10px 14px;
             border-radius: 12px;
             font-size: 0.88rem;
             line-height: 1.5;
+            white-space: pre-line;
         }
 
         .msg.bot {
@@ -1713,6 +1769,11 @@
             color: var(--text);
             align-self: flex-start;
             border: 1px solid var(--border);
+        }
+
+        .msg.bot a {
+            color: var(--primary);
+            font-weight: 600;
         }
 
         .msg.user {
@@ -1735,6 +1796,7 @@
             padding: 9px 12px;
             border-radius: 8px;
             font-family: inherit;
+            font-size: 0.88rem;
         }
 
         .send-btn {
@@ -1760,6 +1822,7 @@
             padding: 6px 12px;
             border-radius: 8px;
             font-weight: 600;
+            font-family: inherit;
             cursor: pointer;
             transition: background-color 0.2s ease;
         }
@@ -1797,34 +1860,17 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            .road-asphalt-track,
-            .road-shoulder-line,
-            .road-center-dash,
-            .intro-bus-mover,
-            .compass-stroke,
-            .compass-stroke--accent,
-            .compass-needle,
-            .intro-text-block,
-            .route-flow,
-            .map-header-bar .dot-gold {
+            html { scroll-behavior: auto; }
+            .road-asphalt-track, .road-shoulder-line, .road-center-dash, .intro-bus-mover,
+            .compass-stroke, .compass-stroke--accent, .compass-needle, .intro-text-block,
+            .route-flow, .map-header-bar .dot-gold {
                 animation: none !important;
                 opacity: 1 !important;
                 stroke-dashoffset: 0 !important;
                 transform: none !important;
             }
-            [data-reveal],
-            body.js-reveal-ready [data-reveal]:not(.is-revealed),
-            .feature-card,
-            .trip-card,
-            .gallery-item,
-            .gallery-item img,
-            .hero-featured-card,
-            .milestone-box,
-            .testimonial-card,
-            .step-card {
+            [data-reveal], body.js-reveal-ready [data-reveal]:not(.is-revealed),
+            .feature-card, .trip-card, .hero-featured-card, .milestone-box, .step-card {
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;
@@ -1832,54 +1878,53 @@
         }
 
         @media (max-width: 1080px) {
-            .hero-grid-card,
-            .next-trip-card,
-            .intro-story-card {
+            .hero-grid-card, .next-trip-card, .intro-story-card {
                 grid-template-columns: 1fr;
             }
-            .hero-map-panel {
-                min-height: 450px;
-            }
+            .hero-map-panel { min-height: 450px; }
         }
 
         @media (max-width: 900px) {
-            .section-band {
-                padding: 40px 0;
-            }
-            .features-grid,
-            .trips-grid,
-            .milestones-grid,
-            .testimonials-grid,
-            .steps-grid {
+            .section-band { padding: 40px 0; }
+            .features-grid, .trips-grid, .milestones-grid, .steps-grid {
                 grid-template-columns: 1fr;
             }
-            .gallery-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .hero-left,
-            .next-trip-body,
-            .intro-text-col {
+            .hero-left, .next-trip-body, .intro-text-col {
                 padding: 24px 20px;
             }
         }
     </style>
 </head>
 <body data-pagina="geral">
+    <script>
+        (function () {
+            var INTRO_KEY = "pdm_intro_seen_v1";
+            var veioDeDentro = false;
+            if (document.referrer) {
+                try {
+                    veioDeDentro = new URL(document.referrer).hostname === window.location.hostname;
+                } catch (_) { veioDeDentro = false; }
+            }
+            var jaViu = false;
+            try { jaViu = window.sessionStorage.getItem(INTRO_KEY) === "1"; } catch (_) { jaViu = false; }
+            var prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefereMenosMovimento || veioDeDentro || jaViu) {
+                document.body.classList.add("skip-intro");
+            }
+        })();
+    </script>
+    <a href="#mainContent" class="skip-to-content">Saltar para o conteúdo principal</a>
 
-    <!-- 1. ANIMAÇÃO INICIAL: ESTRADA + AUTOCARRO A SUBIR + ROSA DOS VENTOS + TEXTO SEPARADO -->
-    <div id="logo-intro-overlay" role="dialog" aria-label="Animação de entrada Passeios do Miguel">
+    <!-- 1. ANIMAÇÃO INICIAL -->
+    <div id="logo-intro-overlay" role="dialog" aria-modal="false" aria-hidden="false" aria-label="Animação de entrada Passeios do Miguel">
         <button type="button" class="intro-skip-btn" id="skipIntroBtn">Entrar agora</button>
-
         <svg class="intro-road-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <path class="road-scenery-hill" d="M 0 540 Q 320 430 660 520 T 1200 440 L 1200 700 L 0 700 Z" />
             <path class="road-scenery-hill" d="M 0 610 Q 420 510 820 590 T 1200 520 L 1200 700 L 0 700 Z" />
-
             <path class="road-asphalt-track" d="M 95 730 C 260 560, 440 490, 610 380 C 780 270, 950 155, 1140 -40" />
             <path class="road-shoulder-line" d="M 81 722 C 246 552, 426 482, 596 372 C 766 262, 936 147, 1126 -48" />
             <path class="road-shoulder-line" d="M 109 738 C 274 568, 454 498, 624 388 C 794 278, 964 163, 1154 -32" />
             <path class="road-center-dash" d="M 95 730 C 260 560, 440 490, 610 380 C 780 270, 950 155, 1140 -40" />
-
-            <!-- Autocarro a subir a estrada -->
             <g class="intro-bus-mover">
                 <g transform="translate(-26, -13)">
                     <rect x="0" y="2" width="52" height="22" rx="5" fill="#17366d" />
@@ -1893,7 +1938,6 @@
                 </g>
             </g>
         </svg>
-
         <div class="intro-compass-stage" aria-hidden="true">
             <svg class="intro-compass-svg" viewBox="0 0 136 136">
                 <circle class="compass-stroke" cx="68" cy="68" r="54" />
@@ -1911,7 +1955,6 @@
                 </g>
             </svg>
         </div>
-
         <div class="intro-text-block">
             <strong>Passeios do Miguel</strong>
             <span>RNAAT 688/2026 · Viagens em Grupo</span>
@@ -1926,14 +1969,19 @@
                     <div class="avatar"><i class="fas fa-bus" aria-hidden="true"></i></div>
                     <div>
                         <h3 id="chatAssistantTitle">Passeios do Miguel</h3>
-                        <p style="font-size:0.74rem; color:#cbd5e1;">Atendimento Virtual</p>
+                        <p style="font-size:0.74rem; color:#cbd5e1;">Atendimento Virtual (IA)</p>
                     </div>
                 </div>
                 <button type="button" class="skip-btn" id="skipBtn">Fechar</button>
             </div>
-            <div class="chat-body" id="chatBody"></div>
+            <div class="chat-body" id="chatBody" aria-live="polite"></div>
+            <div class="chat-quick-prompts" aria-label="Perguntas rápidas">
+                <button type="button" class="chat-quick-btn" data-q="Onde são os embarques?">Embarques</button>
+                <button type="button" class="chat-quick-btn" data-q="Quais são os próximos passeios de 2027?">Agenda 2027</button>
+                <button type="button" class="chat-quick-btn" data-q="Como faço a reserva?">Reservas</button>
+            </div>
             <div class="chat-footer">
-                <input type="text" class="chat-input" id="userInput" placeholder="Escreva a sua dúvida...">
+                <input type="text" class="chat-input" id="userInput" placeholder="Escreva a sua dúvida..." autocomplete="off">
                 <button type="button" class="send-btn" id="sendChatBtn" aria-label="Enviar">
                     <i class="fas fa-paper-plane" aria-hidden="true"></i>
                 </button>
@@ -1941,7 +1989,6 @@
         </div>
     </div>
 
-    <!-- Menu superior gerido pela base -->
     <div id="menu-placeholder"></div>
 
     <main id="mainContent">
@@ -1951,52 +1998,34 @@
                 <div class="hero-left">
                     <div>
                         <div class="hero-meta-top">
-                            <span class="hero-pill-tag">
-                                <i class="fas fa-shield-alt" aria-hidden="true"></i> RNAAT 688/2026
-                            </span>
-                            <span class="hero-pill-tag">
-                                <i class="fas fa-bus" aria-hidden="true"></i> Passeios de 1 Dia em Autocarro
-                            </span>
+                            <span class="hero-pill-tag"><i class="fas fa-shield-alt" aria-hidden="true"></i> RNAAT 688/2026</span>
+                            <span class="hero-pill-tag"><i class="fas fa-bus" aria-hidden="true"></i> Passeios de 1 Dia em Autocarro</span>
                         </div>
-
-                        <h1>
-                            Estradas partilhadas com <span class="destaque-ouro">alma</span>, ritmo e boa companhia.
-                        </h1>
-
-                        <p class="hero-lead">
-                            Organizamos passeios de um dia em autocarro com foco no que realmente importa: roteiros equilibrados, tempo para desfrutar sem pressas e um ambiente próximo onde cada pessoa conta.
-                        </p>
-
+                        <h1>Estradas partilhadas com <span class="destaque-ouro">alma</span>, ritmo e boa companhia.</h1>
+                        <p class="hero-lead">Organizamos passeios de um dia em autocarro com foco no que realmente importa: roteiros equilibrados, tempo para desfrutar sem pressas e um ambiente próximo onde cada pessoa conta.</p>
                         <div class="hero-departures-box" aria-label="Localidades de saída e embarque">
                             <div class="hero-departures-label">
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                 <span>Partida em São Pedro do Sul · embarques em rota (clique para ver):</span>
                             </div>
                             <div class="hero-departures-list" id="departurePills">
-                                <button type="button" class="departure-pill is-focus" data-dep="sao_pedro_do_sul">São Pedro do Sul</button>
-                                <button type="button" class="departure-pill" data-dep="vouzela">Vouzela (em rota)</button>
-                                <button type="button" class="departure-pill" data-dep="oliveira_de_frades">Oliveira de Frades (em rota)</button>
-                                <button type="button" class="departure-pill" data-dep="viseu">Viseu (em rota)</button>
-                                <button type="button" class="departure-pill" data-dep="castro_daire">Castro Daire (em rota)</button>
+                                <button type="button" class="departure-pill is-focus" data-dep="sao_pedro_do_sul" aria-pressed="true">São Pedro do Sul</button>
+                                <button type="button" class="departure-pill" data-dep="vouzela" aria-pressed="false">Vouzela (em rota)</button>
+                                <button type="button" class="departure-pill" data-dep="viseu" aria-pressed="false">Viseu (em rota)</button>
+                                <button type="button" class="departure-pill" data-dep="castro_daire" aria-pressed="false">Castro Daire (em rota)</button>
                             </div>
                         </div>
-
                         <div class="hero-cta-row">
-                            <a href="passeios.html" class="btn-primary-pill">
-                                VER PASSEIOS <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <a href="inscricao.html" class="btn-accent-pill">
-                                <i class="fas fa-ticket-alt" aria-hidden="true"></i> RESERVAR LUGAR
-                            </a>
+                            <a href="passeios.html" class="btn-primary-pill">VER PASSEIOS <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="inscricao.html" class="btn-accent-pill"><i class="fas fa-ticket-alt" aria-hidden="true"></i> RESERVAR LUGAR</a>
                         </div>
                     </div>
-
-                    <a href="2027podence.html" class="hero-featured-card" id="featuredRouteCard">
-                        <img src="https://i.imgur.com/uxOScxT.png" alt="Entrudo Chocalheiro de Podence" class="hero-featured-thumb" id="featuredThumb">
+                    <a href="passeios.html" class="hero-featured-card" id="featuredRouteCard">
+                        <img src="https://i.imgur.com/uxOScxT.png" alt="Passeio em destaque" class="hero-featured-thumb" id="featuredThumb">
                         <div class="hero-featured-info">
-                            <small id="featuredKicker">07 FEVEREIRO 2027 · TRÁS-OS-MONTES · 35 €</small>
-                            <strong id="featuredTitle">Entrudo Chocalheiro de Podence</strong>
-                            <span id="featuredSub">Podence · Macedo de Cavaleiros · Caretos e tradição</span>
+                            <small id="featuredKicker">ROTEIRO SELECIONADO</small>
+                            <strong id="featuredTitle">A carregar destino...</strong>
+                            <span id="featuredSub">Clique para abrir os detalhes do passeio</span>
                         </div>
                         <i class="fas fa-arrow-right" style="color:var(--primary);" aria-hidden="true"></i>
                     </a>
@@ -2006,64 +2035,52 @@
                     <div class="map-header-bar">
                         <span>PORTUGAL CONTINENTAL · ROTAS</span>
                         <div class="map-mode-switch" role="group" aria-label="Alternar destinos futuros ou já visitados">
-                            <button type="button" class="map-mode-btn is-active" id="mapModeUpcoming" data-mode="upcoming">Próximos</button>
-                            <button type="button" class="map-mode-btn" id="mapModeVisited" data-mode="visited">Já visitados</button>
+                            <button type="button" class="map-mode-btn is-active" id="mapModeUpcoming" data-mode="upcoming" aria-pressed="true">Próximos</button>
+                            <button type="button" class="map-mode-btn" id="mapModeVisited" data-mode="visited" aria-pressed="false">Já visitados</button>
                         </div>
-                        <span><i class="dot-gold"></i>INTERATIVO</span>
+                        <span><i class="dot-gold" aria-hidden="true"></i>INTERATIVO</span>
                     </div>
-
                     <div class="map-canvas-wrap" id="heroMapWrap">
                         <div class="map-zoom-controls" aria-label="Controlos de zoom do mapa">
                             <button type="button" class="map-zoom-btn" id="heroZoomIn" title="Ampliar" aria-label="Ampliar">+</button>
                             <button type="button" class="map-zoom-btn" id="heroZoomOut" title="Reduzir" aria-label="Reduzir">−</button>
                             <button type="button" class="map-zoom-btn" id="heroZoomReset" title="Repor vista" aria-label="Repor vista">↺</button>
                         </div>
-
                         <div class="map-stage" id="heroMapStage">
-                            <svg viewBox="0 0 360 440" width="100%" height="100%" role="img" aria-label="Mapa de Portugal Continental com pontos de saída e destinos">
+                            <svg id="ptMainlandSvg" viewBox="0 0 360 440" width="100%" height="100%" role="img" aria-label="Mapa de Portugal Continental com pontos de saída e destinos">
                                 <defs>
                                     <pattern id="ptGrid" width="24" height="24" patternUnits="userSpaceOnUse">
                                         <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(251,191,36,0.07)" stroke-width="1"/>
                                     </pattern>
                                 </defs>
                                 <rect x="-90" y="-90" width="540" height="620" fill="url(#ptGrid)"/>
-
-                                <!-- Contorno geográfico de Portugal Continental -->
-                                <path d="M 115.2 51.8 L 122 22 L 185 18 L 265 18 L 342 18 L 342 422 L 195 422 L 197.9 367.3" fill="none" stroke="rgba(251,191,36,0.16)" stroke-width="1"/>
-                                <text x="295" y="200" class="country-label">ESPANHA</text>
-
-                                <path class="portugal-mainland" d="M 115.2 51.8 Q 115.2 51.8, 116.1 57.6 Q 116.9 63.4, 118.7 72.5 Q 120.5 81.5, 123.8 92.3 Q 127.1 103.2, 127.4 111.6 Q 127.7 119.9, 125.3 129.3 Q 122.9 138.7, 121.1 148.8 Q 119.3 158.9, 116.0 165.4 Q 112.8 172.0, 110.1 184.3 Q 107.4 196.6, 105.1 206.0 Q 102.7 215.4, 98.5 220.8 Q 94.3 226.2, 88.9 229.4 Q 83.6 232.7, 85.7 240.7 Q 87.8 248.7, 86.3 256.6 Q 84.8 264.6, 81.2 269.6 Q 77.6 274.7, 82.1 277.6 Q 86.6 280.5, 92.8 280.5 Q 99.1 280.5, 104.4 285.9 Q 109.8 291.4, 107.1 293.9 Q 104.4 296.4, 99.3 299.3 Q 94.3 302.2, 99.3 305.9 Q 104.4 309.5, 110.3 318.9 Q 116.3 328.3, 118.1 331.6 Q 119.9 334.8, 119.3 345.6 Q 118.7 356.5, 117.2 367.7 Q 115.8 378.9, 113.4 386.1 Q 111.0 393.4, 109.2 398.1 Q 107.4 402.8, 112.2 400.6 Q 116.9 398.5, 122.0 397.4 Q 127.1 396.3, 131.6 395.6 Q 136.0 394.8, 143.2 396.2 Q 150.3 397.7, 157.8 399.9 Q 165.2 402.1, 173.6 401.0 Q 181.9 399.9, 191.7 395.2 Q 201.5 390.5, 199.7 378.9 Q 197.9 367.3, 204.4 351.1 Q 211.0 334.8, 216.9 316.7 Q 222.9 298.6, 226.2 281.6 Q 229.5 264.6, 225.9 261.4 Q 222.3 258.1, 223.2 246.9 Q 224.1 235.6, 214.0 233.1 Q 203.9 230.6, 216.4 221.2 Q 228.9 211.8, 233.7 197.3 Q 238.4 182.8, 238.1 164.7 Q 237.8 146.6, 240.5 132.2 Q 243.2 117.7, 248.2 104.3 Q 253.3 90.9, 252.4 77.9 Q 251.5 64.9, 245.6 56.9 Q 239.6 48.9, 228.6 46.0 Q 217.6 43.2, 206.6 43.9 Q 195.6 44.6, 183.6 46.0 Q 171.7 47.5, 162.2 41.0 Q 152.7 34.5, 143.4 38.9 Q 134.2 43.2, 124.7 47.5 Q 115.2 51.8, 115.2 51.8 Z"/>
-
+                                <text x="276" y="210" class="country-label">ESPANHA</text>
+                                <path id="ptMainlandPath" class="portugal-mainland" d=""></path>
                                 <g id="ptArcsLayer"></g>
                                 <g id="ptDepsLayer"></g>
                                 <g id="ptNodesLayer"></g>
                             </svg>
                         </div>
                     </div>
-
                     <div class="map-footer-bar">
                         <span id="mapCaptionText">Partida de São Pedro do Sul (com embarques em rota).</span>
-                        <strong style="color:#fde68a;" id="mapSelectedTag">Podence</strong>
+                        <strong style="color:#fde68a;" id="mapSelectedTag">—</strong>
                     </div>
                 </div>
             </section>
         </div>
 
-        <!-- FAIXA 1 (BASE): BANNER DE ROTA SELECIONADA + 3 PILARES -->
+        <!-- FAIXA 1 (BASE): BANNER + CHIPS + 3 PILARES -->
         <section class="section-band section-band--base" aria-labelledby="pillarsTitle">
             <div class="page-container">
                 <div class="active-route-banner" aria-live="polite" data-reveal>
                     <div>
-                        <h2 id="bannerTitle">Entrudo Chocalheiro de Podence</h2>
-                        <p id="bannerDesc">07 fevereiro 2027 · Uma das manifestações mais genuínas da cultura popular portuguesa, num dia dedicado aos Caretos, à alegria e à identidade transmontana.</p>
+                        <h2 id="bannerTitle">Selecione um destino no mapa ou nos atalhos</h2>
+                        <p id="bannerDesc">Clique num ponto do mapa ou num atalho abaixo para ver o resumo e aceder ao roteiro completo.</p>
                     </div>
-                    <a href="2027podence.html" class="btn-primary-pill" id="bannerLink">
-                        VER ROTEIRO <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
+                    <a href="passeios.html" class="btn-primary-pill" id="bannerLink">VER ROTEIRO <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
-
                 <div class="quick-dest-tabs" id="destChips" style="margin-bottom:40px;" data-reveal></div>
-
                 <div class="section-head" data-reveal>
                     <span class="section-eyebrow">O Que Nos Distingue</span>
                     <h2 class="section-title" id="pillarsTitle">Viajar sem pressas, bem acompanhado</h2>
@@ -2089,150 +2106,21 @@
             </div>
         </section>
 
-        <!-- FAIXA 2 (SUAVE AZULADA): PRÓXIMA VIAGEM EM DESTAQUE + AGENDA / HISTÓRICO -->
+        <!-- FAIXA 2 (SUAVE AZULADA): PRÓXIMA VIAGEM + AGENDA -->
         <section class="section-band section-band--soft" aria-labelledby="nextTripTitle">
             <div class="page-container">
                 <div class="section-head" data-reveal>
                     <span class="section-eyebrow">Em Destaque</span>
                     <h2 class="section-title" id="nextTripTitle">Próxima saída no horizonte</h2>
-                    <p class="section-lead">Consulte os pontos de interesse e garanta o seu lugar com antecedência.</p>
                 </div>
-                <div class="next-trip-card" data-reveal>
-                    <div class="next-trip-media">
-                        <img src="https://i.imgur.com/uxOScxT.png" alt="Entrudo Chocalheiro de Podence" loading="lazy">
-                    </div>
-                    <div class="next-trip-body">
-                        <span class="status-badge upcoming"><i class="fas fa-calendar-check" aria-hidden="true"></i> 07 Fevereiro 2027 · 35 €</span>
-                        <h3>Entrudo Chocalheiro de Podence</h3>
-                        <p class="section-lead">Uma ida a Trás-os-Montes para sentir de perto uma das tradições mais vivas e singulares de Portugal Continental.</p>
-                        <ul class="next-trip-highlights">
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Partida de São Pedro do Sul, com embarques em rota (Vouzela, Oliveira de Frades, Viseu e Castro Daire)</li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Paragem no Miradouro do Monte de São Domingos, em Murça</li>
-                            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Acompanhamento por Tour Leader e seguro incluído</li>
-                        </ul>
-                        <div class="hero-cta-row" style="margin-top:0;">
-                            <a href="2027podence.html" class="btn-primary-pill">ABRIR PROGRAMA</a>
-                            <a href="inscricao.html" class="btn-accent-pill">FAZER RESERVA</a>
-                        </div>
-                    </div>
-                </div>
-
+                <div class="next-trip-card" id="nextTripShowcase" data-reveal></div>
                 <div style="margin-top:52px;" aria-labelledby="historyTitle">
                     <div class="section-head" data-reveal>
                         <span class="section-eyebrow">Calendário e Trajetória</span>
-                        <h2 class="section-title" id="historyTitle">Passeios na agenda 2027 e anteriores</h2>
-                        <p class="section-lead">Filtre entre os próximos roteiros de 2027 e os passeios já realizados.</p>
+                        <h2 class="section-title" id="historyTitle">Próximas Aventuras</h2>
+                        <p class="section-lead">Consulte as próximas aventuras e garanta o seu lugar com antecedência.</p>
                     </div>
-
-                    <div class="filter-row" role="tablist" aria-label="Filtrar passeios por estado" data-reveal>
-                        <button type="button" class="filter-btn is-active" data-filter="all">Todos</button>
-                        <button type="button" class="filter-btn" data-filter="upcoming">Próximos</button>
-                        <button type="button" class="filter-btn" data-filter="done">Realizados</button>
-                    </div>
-
-                    <div class="trips-grid" id="tripsGrid" data-reveal>
-                        <article class="trip-card" data-status="upcoming">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/uxOScxT.png" alt="Entrudo Chocalheiro de Podence" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">07 Fevereiro 2027 · 35 €</div>
-                                    <h3>Entrudo Chocalheiro de Podence</h3>
-                                    <p>Tradição popular, cultura local e convívio num passeio de um dia a Trás-os-Montes.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge upcoming" style="margin:0;">Próximo</span>
-                                <a href="2027podence.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-
-                        <article class="trip-card" data-status="upcoming">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/kazu0ip.png" alt="Sexta-Feira Santa em Braga" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">26 Março 2027 · 35 €</div>
-                                    <h3>Sexta-Feira Santa em Braga</h3>
-                                    <p>Património histórico, Santuário do Sameiro e Procissão do Enterro em Braga.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge upcoming" style="margin:0;">Próximo</span>
-                                <a href="2027semanasantabraga.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-
-                        <article class="trip-card" data-status="upcoming">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/H08pfCj.jpg" alt="Bombarral – Buddha Eden e Roliça" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">17 Abril 2027 · 51 €</div>
-                                    <h3>Bombarral – Buddha Eden e Roliça</h3>
-                                    <p>Jardins orientais, Mata dos Gigantes, Museu Municipal e Batalha da Roliça.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge upcoming" style="margin:0;">Próximo</span>
-                                <a href="2027bombarral.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-
-                        <article class="trip-card" data-status="upcoming">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/4G4sKVn.jpg" alt="Festa dos Tabuleiros em Tomar" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">11 Julho 2027 · 43 €</div>
-                                    <h3>Festa dos Tabuleiros · Tomar</h3>
-                                    <p>Grande Cortejo, tradição, cor e tempo livre no encanto histórico de Tomar.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge upcoming" style="margin:0;">Próximo</span>
-                                <a href="2027festadostabuleiros.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-
-                        <article class="trip-card" data-status="done">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/tETEqHK.png" alt="Natal em Salamanca e Ciudad Rodrigo" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">28 Novembro e 12 Dezembro 2026 · Salamanca</div>
-                                    <h3>Natal em Salamanca e Ciudad Rodrigo</h3>
-                                    <p>Muralhas medievais, mercados de Natal, iluminação festiva e tempo livre de inverno.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge done" style="margin:0;">Realizado</span>
-                                <a href="salamanca.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-
-                        <article class="trip-card" data-status="done">
-                            <div>
-                                <div class="trip-card-media">
-                                    <img src="https://i.imgur.com/xmx2ooK.png" alt="Feiras Novas em Ponte de Lima" class="trip-card-cover" loading="lazy">
-                                </div>
-                                <div class="trip-card-body">
-                                    <div class="trip-year-tag">12 Setembro 2026 · Alto Minho</div>
-                                    <h3>Feiras Novas · Ponte de Lima</h3>
-                                    <p>Santuário de Nossa Senhora do Alívio, Cortejo Etnográfico e animação das Feiras Novas com 57 viajantes.</p>
-                                </div>
-                            </div>
-                            <div class="trip-card-footer">
-                                <span class="status-badge done" style="margin:0;">Realizado</span>
-                                <a href="pontedelima.html" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
+                    <div class="trips-grid" id="tripsGrid" data-reveal></div>
                 </div>
             </div>
         </section>
@@ -2244,14 +2132,13 @@
                     <div class="intro-text-col">
                         <span class="section-eyebrow">Quem Organiza e Como Trabalhamos</span>
                         <h2 id="storyTitle">Cada viagem é preparada como quem recebe pessoas conhecidas</h2>
-                        <p>Os <strong>Passeios do Miguel</strong> cresceram a partir do gosto por aproximar pessoas, valorizar o território e transformar dias livres em memórias partilhadas.</p>
-                        <p>Com licença <strong>RNAAT 688/2026</strong>, tratamos da logística do transporte e do roteiro para que só tenha de aproveitar o caminho, conversar e viver o destino ao seu ritmo.</p>
+                        <p>Os <strong>Passeios do Miguel</strong> nasceram do gosto por aproximar pessoas, valorizar o território e transformar dias livres em memórias partilhadas em autocarro.</p>
+                        <p>Com registo <strong>RNAAT 688/2026</strong>, tratamos da organização e do acompanhamento de rota para que só tenha de aproveitar o caminho, conversar e viver o destino ao seu ritmo.</p>
                     </div>
                     <div class="intro-media-col">
                         <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80" alt="Autocarro de turismo em viagem" loading="lazy">
                     </div>
                 </div>
-
                 <div class="milestones-grid" data-reveal>
                     <div class="milestone-box">
                         <strong>Março 2025</strong>
@@ -2269,7 +2156,6 @@
                         <p>Organização responsável de passeios de um dia em autocarro a partir da nossa região.</p>
                     </div>
                 </div>
-
                 <div style="margin-top:52px;" aria-labelledby="videoTitle">
                     <div class="section-head" data-reveal>
                         <span class="section-eyebrow">Em Movimento</span>
@@ -2278,7 +2164,7 @@
                     </div>
                     <div class="video-highlight" data-reveal>
                         <div class="video-wrapper">
-                            <iframe src="https://www.youtube.com/embed/7uOx4BxH0rk" title="Vídeo Passeios do Miguel" allowfullscreen></iframe>
+                            <iframe src="https://www.youtube.com/embed/7uOx4BxH0rk" title="Vídeo Passeios do Miguel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </div>
                         <p class="video-caption">Momentos, percursos e o ambiente que acompanha quem viaja connosco.</p>
                     </div>
@@ -2286,50 +2172,36 @@
             </div>
         </section>
 
-        <!-- FAIXA 4 (QUENTE SUAVE): GALERIA RÁPIDA + RELATOS -->
-        <section class="section-band section-band--warm" aria-labelledby="galleryTitle">
+        <!-- FAIXA 4 (QUENTE SUAVE): RELATOS SEM CORTES -->
+        <section class="section-band section-band--warm pm-relatos-band" aria-labelledby="testimonialsTitle">
             <div class="page-container">
-                <div class="section-head" data-reveal>
-                    <span class="section-eyebrow">Diário de Bordo</span>
-                    <h2 class="section-title" id="galleryTitle">Destinos em destaque e recentes</h2>
-                    <p class="section-lead">Fotografias dos nossos últimos passeios realizados e dos próximos roteiros em preparação.</p>
-                </div>
-                <div class="gallery-grid" data-reveal>
-                    <a href="pontedelima.html" class="gallery-item">
-                        <img src="https://i.imgur.com/xmx2ooK.png" alt="Feiras Novas em Ponte de Lima" loading="lazy">
-                        <span class="gallery-caption">Ponte de Lima · 12 Set</span>
-                    </a>
-                    <a href="salamanca.html" class="gallery-item">
-                        <img src="https://i.imgur.com/tETEqHK.png" alt="Natal em Salamanca e Ciudad Rodrigo" loading="lazy">
-                        <span class="gallery-caption">Salamanca · Nov/Dez</span>
-                    </a>
-                    <a href="2027podence.html" class="gallery-item">
-                        <img src="https://i.imgur.com/uxOScxT.png" alt="Entrudo Chocalheiro de Podence" loading="lazy">
-                        <span class="gallery-caption">Podence · 07 Fev</span>
-                    </a>
-                    <a href="2027semanasantabraga.html" class="gallery-item">
-                        <img src="https://i.imgur.com/kazu0ip.png" alt="Sexta-Feira Santa em Braga" loading="lazy">
-                        <span class="gallery-caption">Braga · 26 Mar</span>
-                    </a>
-                </div>
-
-                <div style="margin-top:52px;" aria-labelledby="testimonialsTitle">
-                    <div class="section-head" data-reveal>
+                <div class="pm-relatos-head" data-reveal>
+                    <div>
                         <span class="section-eyebrow">Experiências Partilhadas</span>
                         <h2 class="section-title" id="testimonialsTitle">O que valorizam os viajantes</h2>
-                        <p class="section-lead">A proximidade, a clareza na organização e o ambiente leve fazem toda a diferença num passeio de um dia.</p>
                     </div>
-                    <div class="testimonials-grid" data-reveal>
-                        <article class="testimonial-card">
-                            <blockquote>“Fui sozinha sem conhecer ninguém e senti-me à vontade desde a primeira paragem. O ritmo do passeio foi calmo e bem organizado.”</blockquote>
-                            <div class="testimonial-author">Participante · Região de São Pedro do Sul</div>
-                        </article>
-                        <article class="testimonial-card">
-                            <blockquote>“Tudo claro antes de sair de casa: horários, pontos de embarque e acompanhamento durante o dia. Dá gosto viajar assim.”</blockquote>
+                    <div class="pm-relatos-controls">
+                        <a href="testemunhos.html" class="pm-relatos-link">Ver todos</a>
+                        <button type="button" class="pm-relatos-btn" id="pmPrevBtn" aria-label="Testemunho anterior">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="pm-relatos-btn" id="pmNextBtn" aria-label="Próximo testemunho">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="pm-relatos-viewport" id="pmViewport" tabindex="0" aria-roledescription="carousel" aria-label="Testemunhos de viajantes">
+                    <div class="pm-relatos-track" id="homeTestimonialsGrid">
+                        <article class="testimonial-card pm-relatos-card">
+                            <blockquote>“Fui sozinha sem conhecer ninguém e senti-me à vontade desde a primeira paragem.”</blockquote>
                             <div class="testimonial-author">Participante · São Pedro do Sul</div>
                         </article>
-                        <article class="testimonial-card">
-                            <blockquote>“Bom ambiente no autocarro, tempo suficiente para passear sem correrias e atenção constante a quem precisa de apoio.”</blockquote>
+                        <article class="testimonial-card pm-relatos-card">
+                            <blockquote>“Tudo claro antes de sair de casa: horários, embarques e acompanhamento durante o dia.”</blockquote>
+                            <div class="testimonial-author">Participante · São Pedro do Sul</div>
+                        </article>
+                        <article class="testimonial-card pm-relatos-card">
+                            <blockquote>“Bom ambiente no autocarro, tempo sem correrias e atenção constante a quem precisa.”</blockquote>
                             <div class="testimonial-author">Participante · Embarque em rota</div>
                         </article>
                     </div>
@@ -2361,7 +2233,6 @@
                         <p>Antes da partida, partilhamos as confirmações e horas de embarque para seguir descansado.</p>
                     </div>
                 </div>
-
                 <div style="margin-top:52px;" aria-labelledby="faqTitle">
                     <div class="section-head" data-reveal>
                         <span class="section-eyebrow">Dicas e Dúvidas Frequentes</span>
@@ -2370,7 +2241,7 @@
                     <div class="faq-list" data-reveal>
                         <details class="faq-item" open>
                             <summary>Onde se realizam as partidas? <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
-                            <div class="faq-answer">A partida realiza-se em <strong>São Pedro do Sul</strong>, com possibilidade de embarque noutros pontos em rota (como <strong>Vouzela</strong>, <strong>Oliveira de Frades</strong>, <strong>Viseu</strong> e <strong>Castro Daire</strong>), mediante organização e confirmação prévia.</div>
+                            <div class="faq-answer">A partida realiza-se em <strong>São Pedro do Sul</strong>, com possibilidade de embarque noutros pontos em rota (como <strong>Vouzela</strong>, <strong>Oliveira de Frades</strong>, <strong>Viseu</strong> e <strong>Castro Daire</strong>), mediante organização prévia.</div>
                         </details>
                         <details class="faq-item">
                             <summary>Posso viajar sozinho ou sozinha? <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
@@ -2382,11 +2253,10 @@
                         </details>
                         <details class="faq-item">
                             <summary>Como tiro dúvidas rápidas ou peço ajuda com a inscrição? <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
-                            <div class="faq-answer">Pode contactar diretamente pelo telefone <strong>965 715 465</strong>, por WhatsApp ou através da página de <a href="contactos.html">Contactos</a>.</div>
+                            <div class="faq-answer">Pode contactar diretamente pelo telefone <strong>965 715 465</strong>, por WhatsApp ou através da página de <a href="contatos.html">Contactos</a>.</div>
                         </details>
                     </div>
                 </div>
-
                 <div style="margin-top:48px;" aria-label="Contacto direto">
                     <div class="cta-final-box" data-reveal>
                         <div>
@@ -2395,19 +2265,14 @@
                             <p>Respondemos de forma simples e direta para o ajudar a escolher o passeio certo e confirmar o seu embarque.</p>
                         </div>
                         <div class="cta-final-actions">
-                            <a href="tel:+351965715465" class="btn-accent-pill">
-                                <i class="fas fa-phone" aria-hidden="true"></i> 965 715 465
-                            </a>
-                            <a href="contactos.html" class="btn-ghost-pill">
-                                CONTACTOS
-                            </a>
+                            <a href="tel:+351965715465" class="btn-accent-pill"><i class="fas fa-phone" aria-hidden="true"></i> 965 715 465</a>
+                            <a href="contatos.html" class="btn-ghost-pill">CONTACTOS</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Rodapé único gerido pela base -->
         <div id="rodape-placeholder"></div>
     </main>
 
@@ -2416,16 +2281,259 @@
         <span>ASSISTENTE</span>
     </button>
 
-    <script src="base/config-site.js" defer></script>
     <script>
-        (function () {
+        window.SUPABASE_CONFIG = window.SUPABASE_CONFIG || {
+            url: "https://xgxfbthacdabrchkohfu.supabase.co",
+            anonKey: "sb_publishable_OUvR33ZfoEIm8z_hl3ecaw_-kt5k83r"
+        };
+    </script>
+    <script src="base/config-site.js"></script>
+    <script src="base/dados-passeios.js"></script>
+    <script>
+        (async function initRelatosSemCortes() {
+            const band = document.querySelector('.pm-relatos-band');
+            const viewport = document.getElementById('pmViewport');
+            const track = document.getElementById('homeTestimonialsGrid');
+            const prevBtn = document.getElementById('pmPrevBtn');
+            const nextBtn = document.getElementById('pmNextBtn');
+            if (!band || !viewport || !track) return;
+
+            const AUTOPLAY_MS = 5000;
+            const MAX_CHARS_HOME = 190;
+            let offsetIndex = 0, timer = null, startX = 0, deltaX = 0, dragging = false;
+
+            const escapeHtml = (str) => str
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+            const baralhar = (arr) => {
+                const copia = [...arr];
+                for (let i = copia.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copia[i], copia[j]] = [copia[j], copia[i]];
+                }
+                return copia;
+            };
+
+            const visiveisPorVista = () => window.innerWidth <= 640 ? 1 : (window.innerWidth <= 960 ? 2 : 3);
+            const passoPx = () => {
+                const first = track.querySelector('.pm-relatos-card');
+                if (!first) return viewport.clientWidth;
+                const gap = parseFloat(getComputedStyle(track).gap) || 16;
+                return first.getBoundingClientRect().width + gap;
+            };
+            const maxOffset = () => Math.max(0, track.querySelectorAll('.pm-relatos-card').length - visiveisPorVista());
+
+            function aplicarPosicao(extraPx = 0) {
+                const max = maxOffset();
+                if (offsetIndex > max) offsetIndex = 0;
+                if (offsetIndex < 0) offsetIndex = max;
+                track.style.transform = `translate3d(${-(offsetIndex * passoPx()) + extraPx}px, 0, 0)`;
+            }
+
+            const parar = () => { if (timer) { clearInterval(timer); timer = null; } };
+            const iniciar = () => {
+                parar();
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                timer = setInterval(() => {
+                    const max = maxOffset();
+                    offsetIndex = offsetIndex >= max ? 0 : offsetIndex + 1;
+                    aplicarPosicao();
+                }, AUTOPLAY_MS);
+            };
+
+            try {
+                const resp = await fetch('testemunhos.html', { cache: 'no-store' });
+                if (resp.ok) {
+                    const html = await resp.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+                    const notas = Array.from(doc.querySelectorAll('#listaTestemunhos .nota'));
+                    if (notas.length) {
+                        const todos = notas.map(nota => ({
+                            autor: (nota.querySelector('.autor')?.textContent || 'Participante').trim(),
+                            viagem: (nota.querySelector('.viagem-tag')?.textContent || '').trim(),
+                            texto: (nota.querySelector('.comentario')?.textContent || '').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim()
+                        })).filter(x => x.texto);
+
+                        const filtrados = todos.filter(x => x.texto.length <= MAX_CHARS_HOME);
+                        const listaFinal = baralhar(filtrados.length >= 3 ? filtrados : todos);
+                        track.innerHTML = listaFinal.map(item => `
+                            <article class="testimonial-card pm-relatos-card">
+                                <blockquote>“${escapeHtml(item.texto)}”</blockquote>
+                                <div class="testimonial-author">${escapeHtml(item.autor)}${item.viagem ? ` · ${escapeHtml(item.viagem)}` : ''}</div>
+                            </article>
+                        `).join('');
+                    }
+                }
+            } catch (_) {}
+
+            aplicarPosicao();
+            iniciar();
+
+            prevBtn?.addEventListener('click', () => { offsetIndex = offsetIndex <= 0 ? maxOffset() : offsetIndex - 1; aplicarPosicao(); iniciar(); });
+            nextBtn?.addEventListener('click', () => { offsetIndex = offsetIndex >= maxOffset() ? 0 : offsetIndex + 1; aplicarPosicao(); iniciar(); });
+            viewport.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') prevBtn?.click(); if (e.key === 'ArrowRight') nextBtn?.click(); });
+            viewport.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; deltaX = 0; track.style.transition = 'none'; parar(); });
+            window.addEventListener('pointermove', (e) => { if (!dragging) return; deltaX = e.clientX - startX; aplicarPosicao(deltaX); });
+            window.addEventListener('pointerup', () => {
+                if (!dragging) return;
+                dragging = false; track.style.transition = '';
+                if (Math.abs(deltaX) > 50) offsetIndex += deltaX < 0 ? 1 : -1;
+                deltaX = 0; aplicarPosicao(); iniciar();
+            });
+            band.addEventListener('mouseenter', parar);
+            band.addEventListener('mouseleave', iniciar);
+            window.addEventListener('resize', () => aplicarPosicao());
+        })();
+    </script>
+
+    <script>
+        (function (global) {
             "use strict";
 
-            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            // CONFIGURAÇÃO SUPABASE EDGE FUNCTION
+            const SUPABASE_CHAT_URL = "https://xgxfbthacdabrchkohfu.supabase.co/functions/v1/assistente-ia";
+            const SUPABASE_ANON_KEY = "sb_publishable_OUvR33ZfoEIm8z_hl3ecaw_-kt5k83r"; // Só precisas de trocar se a função tiver JWT ativo
+            
+            const MAX_GRELHA = 3;
+            const INTRO_STORAGE_KEY = "pdm_intro_seen_v1";
+            const MESES = {
+                Jan: "01", Fev: "02", Mar: "03", Abr: "04", Mai: "05", Jun: "06",
+                Jul: "07", Ago: "08", Set: "09", Out: "10", Nov: "11", Dez: "12"
+            };
 
+            const MAPA_PROJ = { latMin: 36.90, latMax: 42.20, lonMin: -9.65, lonMax: -6.05, xMin: 64, xMax: 256, yMin: 36, yMax: 404, latRef: 39.60 };
+            const COS_LAT_REF = Math.cos((MAPA_PROJ.latRef * Math.PI) / 180);
+
+            function projectLatLon(lat, lon) {
+                const lonSpanEff = (MAPA_PROJ.lonMax - MAPA_PROJ.lonMin) * COS_LAT_REF;
+                const latSpan = MAPA_PROJ.latMax - MAPA_PROJ.latMin;
+                const boxW = MAPA_PROJ.xMax - MAPA_PROJ.xMin;
+                const boxH = MAPA_PROJ.yMax - MAPA_PROJ.yMin;
+                const scale = Math.min(boxW / lonSpanEff, boxH / latSpan);
+                const drawnW = lonSpanEff * scale;
+                const drawnH = latSpan * scale;
+                const offsetX = MAPA_PROJ.xMin + (boxW - drawnW) / 2;
+                const offsetY = MAPA_PROJ.yMin + (boxH - drawnH) / 2;
+                return {
+                    x: Number((offsetX + (Number(lon) - MAPA_PROJ.lonMin) * COS_LAT_REF * scale).toFixed(2)),
+                    y: Number((offsetY + (MAPA_PROJ.latMax - Number(lat)) * scale).toFixed(2))
+                };
+            }
+
+            const CONTORNO_PORTUGAL_CONTINENTAL = [
+                [42.115, -8.215], [42.065, -8.475], [42.029, -8.645], [41.875, -8.838],
+                [41.768, -8.872], [41.694, -8.842], [41.531, -8.785], [41.380, -8.765],
+                [41.235, -8.725], [41.158, -8.695], [41.124, -8.645], [41.008, -8.655],
+                [40.795, -8.685], [40.640, -8.755], [40.425, -8.845], [40.148, -8.885],
+                [39.920, -8.955], [39.602, -9.075], [39.398, -9.165], [39.358, -9.385],
+                [39.180, -9.365], [38.960, -9.415], [38.780, -9.499], [38.695, -9.320],
+                [38.680, -9.140], [38.520, -9.180], [38.405, -9.225], [38.485, -8.915],
+                [38.375, -8.865], [38.120, -8.795], [37.955, -8.875], [37.735, -8.795],
+                [37.465, -8.795], [37.245, -8.905], [37.080, -8.945], [37.003, -8.998],
+                [37.015, -8.850], [37.100, -8.670], [37.120, -8.535], [37.085, -8.250],
+                [37.015, -7.935], [37.065, -7.735], [37.125, -7.650], [37.175, -7.415],
+                [37.260, -7.435], [37.550, -7.495], [37.880, -7.565], [38.220, -7.320],
+                [38.575, -7.125], [38.880, -6.970], [39.185, -7.085], [39.394, -7.240],
+                [39.685, -7.035], [39.985, -6.865], [40.265, -6.835], [40.585, -6.785],
+                [40.915, -6.855], [41.185, -6.665], [41.485, -6.475], [41.785, -6.255],
+                [41.975, -6.585], [41.935, -6.965], [41.845, -7.355], [41.865, -7.785],
+                [42.025, -8.125], [42.115, -8.215]
+            ];
+
+            const pathEl = document.getElementById("ptMainlandPath");
+            if (pathEl) {
+                pathEl.setAttribute("d", CONTORNO_PORTUGAL_CONTINENTAL.map(([lat, lon], idx) => {
+                    const pt = projectLatLon(lat, lon);
+                    return `${idx === 0 ? "M" : "L"} ${pt.x} ${pt.y}`;
+                }).join(" ") + " Z");
+            }
+
+            const COORDENADAS_APOIO = {
+                podence: { lat: 41.582, lon: -6.925, lift: 24, tag: "Podence" },
+                braga: { lat: 41.545, lon: -8.426, lift: 20, tag: "Braga" },
+                bombarral: { lat: 39.268, lon: -9.156, lift: 24, tag: "Bombarral", labelLeft: true },
+                vilafrancadolima: { lat: 41.727, lon: -8.702, lift: 22, tag: "Vila Franca do Lima", labelLeft: true, dx: -14, dy: -2 },
+                tomar: { lat: 39.603, lon: -8.414, lift: 22, tag: "Tomar" },
+                salamanca: { lat: 40.965, lon: -5.664, lift: 26, tag: "Salamanca" },
+                fatima: { lat: 39.633, lon: -8.678, lift: 20, tag: "Fátima" },
+                pontedelima: { lat: 41.768, lon: -8.584, lift: 20, tag: "Ponte de Lima", dy: -4 },
+                campomaior: { lat: 39.013, lon: -7.069, lift: 24, tag: "Campo Maior" },
+                fundao: { lat: 40.139, lon: -7.503, lift: 20, tag: "Fundão" },
+                barcelos: { lat: 41.531, lon: -8.615, lift: 18, tag: "Barcelos", labelLeft: true, dy: 6 },
+                celoricodebasto: { lat: 41.387, lon: -8.000, lift: 18, tag: "Celorico de Basto" },
+                gaia: { lat: 41.124, lon: -8.612, lift: 16, tag: "Gaia", labelLeft: true },
+                valenca: { lat: 42.029, lon: -8.645, lift: 20, tag: "Valença", labelLeft: true },
+                marvao: { lat: 39.394, lon: -7.376, lift: 22, tag: "Marvão" },
+                espinho: { lat: 41.008, lon: -8.641, lift: 16, tag: "Espinho", labelLeft: true },
+                vianadocastelo: { lat: 41.694, lon: -8.831, lift: 20, tag: "Viana do Castelo", labelLeft: true, dy: -2 },
+                geres: { lat: 41.725, lon: -8.165, lift: 22, tag: "Gerês" },
+                obidos: { lat: 39.360, lon: -9.157, lift: 18, tag: "Óbidos", labelLeft: true },
+                fozcoa: { lat: 41.083, lon: -7.136, lift: 20, tag: "Foz Côa" }
+            };
+
+            const MAPA_ID_PARA_COORDENADA = {
+                "2027-tabuleiros": "tomar", "2027-rosas": "vilafrancadolima", "2027-cruzes": "barcelos",
+                "2027-bombarral": "bombarral", "2027-braga": "braga", "2027-podence": "podence",
+                "2026-salamanca-g2": "salamanca", "2026-salamanca-g1": "salamanca", "2026-santoinho": "vianadocastelo",
+                "2026-fatima": "fatima", "2026-pontedelima": "pontedelima", "2026-campomaior": "campomaior",
+                "2026-cereja": "fundao", "2026-cruzes": "barcelos", "2026-camelias": "celoricodebasto",
+                "2026-gaia": "gaia", "2025-vigo": "valenca", "2025-marvao": "marvao", "2025-espinho": "espinho",
+                "2025-viana": "vianadocastelo", "2025-geres": "geres", "2025-obidos": "obidos", "2025-amendoeiras": "fozcoa"
+            };
+
+            const hojeISO = () => {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            };
+
+            function normalizarPasseio(raw) {
+                const data = raw.data || `${Number(raw.ano) || 2026}-${MESES[raw.mes] || "01"}-${String(raw.dia || "01").padStart(2, "0")}`;
+                const jaPassou = raw.estado === "realizado" || raw.categoria === "concluidos" || data < hojeISO();
+                const isCancelado = raw.estado === "cancelado";
+                const status = (!jaPassou && !isCancelado) ? "upcoming" : "done";
+                const keyMapa = raw.keyMapa || raw.id || (raw.titulo || "passeio").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                const chaveCoord = MAPA_ID_PARA_COORDENADA[String(raw.id || keyMapa).toLowerCase().replace(/_\d+$/, "")];
+                const baseCoord = Object.assign({}, COORDENADAS_APOIO[chaveCoord] || { lat: 40.657, lon: -7.912, lift: 20, tag: raw.local || raw.titulo || "Destino" });
+                const pt = projectLatLon(baseCoord.lat, baseCoord.lon);
+                const dataTexto = raw.dataTexto || `${raw.dia || ""} ${raw.mes || ""} ${raw.ano || ""}`.trim();
+                const precoValor = raw.precoTexto || raw.preco || null;
+                const metaCurta = raw.metaCurta || `${dataTexto}${raw.local ? ` · ${raw.local}` : ""}${precoValor ? ` · ${precoValor}` : ""}`;
+
+                return Object.assign({}, raw, {
+                    id: raw.id || keyMapa,
+                    keyMapa,
+                    data,
+                    dataTexto,
+                    metaCurta,
+                    kicker: raw.kicker || metaCurta.toUpperCase(),
+                    titulo: raw.titulo || "Passeio",
+                    subtitulo: raw.subtitulo || raw.local || "Passeio de 1 dia em autocarro",
+                    resumoCurto: raw.resumoCurto || raw.descricao || raw.descricaoBanner || "Passeio em grupo organizado.",
+                    descricaoBanner: raw.descricaoBanner || raw.descricao || raw.resumoCurto || "",
+                    href: raw.href || raw.detalhesUrl || raw.url || "passeios.html",
+                    img: raw.img || raw.imagem || "https://i.imgur.com/uxOScxT.png",
+                    mapa: Object.assign({}, baseCoord, { x: pt.x, y: pt.y }),
+                    status,
+                    badgeLabel: raw.badgePersonalizado || (status === "upcoming" ? "Próximo" : (isCancelado ? "Cancelado" : "Realizado"))
+                });
+            }
+
+            const obterListaBruta = () => (global.PasseiosStore && typeof global.PasseiosStore.todos === "function")
+                ? global.PasseiosStore.todos()
+                : (Array.isArray(global.PASSEIOS_DATA) ? global.PASSEIOS_DATA : []);
+
+            const getTodosNormalizados = () => obterListaBruta().map(normalizarPasseio).sort((a, b) => a.data.localeCompare(b.data));
+            const getProximos = () => getTodosNormalizados().filter((p) => p.status === "upcoming");
+            const getConcluidos = () => getTodosNormalizados().filter((p) => p.status === "done");
+            const getProximoDestaque = () => {
+                const prox = getProximos();
+                return prox.find((p) => p.destaque) || prox[0] || getTodosNormalizados()[0] || null;
+            };
+
+            const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             if (!reduceMotion && "IntersectionObserver" in window) {
                 document.body.classList.add("js-reveal-ready");
-                const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
                 const observer = new IntersectionObserver((entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
@@ -2434,330 +2542,61 @@
                         }
                     });
                 }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 });
-
-                revealEls.forEach((el) => observer.observe(el));
-                window.setTimeout(() => {
-                    revealEls.forEach((el) => el.classList.add("is-revealed"));
-                }, 2600);
+                document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+                window.setTimeout(() => document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed")), 2600);
             }
 
-            // 1. Animação inicial com estrada, autocarro a subir, rosa dos ventos e texto separado (ritmo calmo)
             const introOverlay = document.getElementById("logo-intro-overlay");
             const skipIntroBtn = document.getElementById("skipIntroBtn");
             let introDone = false;
 
-            function fecharIntro() {
+            function fecharIntro(imediato) {
+                try { window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1"); } catch (_) {}
                 if (introDone || !introOverlay) return;
                 introDone = true;
-                if (reduceMotion) {
+                introOverlay.setAttribute("aria-hidden", "true");
+                if (imediato || reduceMotion || document.body.classList.contains("skip-intro")) {
+                    document.body.classList.add("skip-intro");
                     introOverlay.classList.add("is-done");
                     return;
                 }
                 introOverlay.classList.add("is-settling");
-                window.setTimeout(() => introOverlay.classList.add("is-done"), 800);
+                window.setTimeout(() => { introOverlay.classList.add("is-done"); document.body.classList.add("skip-intro"); }, 800);
             }
 
-            if (skipIntroBtn) skipIntroBtn.addEventListener("click", fecharIntro);
-            if (reduceMotion) {
-                fecharIntro();
-            } else {
-                window.setTimeout(fecharIntro, 3850);
-            }
+            skipIntroBtn?.addEventListener("click", () => fecharIntro(false));
+            if (reduceMotion || document.body.classList.contains("skip-intro")) fecharIntro(true);
+            else window.setTimeout(() => fecharIntro(false), 3850);
 
-            // 2. Pontos de partida/embarque
-            const saidas = {
-                sao_pedro_do_sul: { x: 163.4, y: 131.4, label: "São Pedro do Sul", short: "S. Pedro do Sul", note: "Partida de São Pedro do Sul (com embarques em rota)." },
-                vouzela: { x: 160.4, y: 134.3, label: "Vouzela", short: "Vouzela", note: "Embarque em rota: Vouzela (mediante organização prévia)." },
-                oliveira_de_frades: { x: 156.8, y: 133.6, label: "Oliveira de Frades", short: "Oliveira de Frades", note: "Embarque em rota: Oliveira de Frades (mediante organização prévia)." },
-                viseu: { x: 172.3, y: 138.7, label: "Viseu", short: "Viseu", note: "Embarque em rota: Viseu (mediante organização prévia)." },
-                castro_daire: { x: 171.1, y: 121.3, label: "Castro Daire", short: "Castro Daire", note: "Embarque em rota: Castro Daire (mediante organização prévia)." }
+            const saidasRaw = {
+                sao_pedro_do_sul: { lat: 40.758, lon: -8.062, label: "São Pedro do Sul", short: "S. Pedro do Sul", note: "Partida de São Pedro do Sul (com embarques em rota)." },
+                vouzela: { lat: 40.723, lon: -8.111, label: "Vouzela", short: "Vouzela", note: "Embarque em rota: Vouzela (mediante organização prévia)." },
+                viseu: { lat: 40.657, lon: -7.912, label: "Viseu", short: "Viseu", note: "Embarque em rota: Viseu (mediante organização prévia)." },
+                castro_daire: { lat: 40.899, lon: -7.934, label: "Castro Daire", short: "Castro Daire", note: "Embarque em rota: Castro Daire (mediante organização prévia)." }
             };
+            const saidas = {};
+            Object.entries(saidasRaw).forEach(([k, s]) => { saidas[k] = Object.assign({}, s, projectLatLon(s.lat, s.lon)); });
 
             let origemKey = "sao_pedro_do_sul";
             let origemAtiva = saidas[origemKey];
 
-            // Destinos futuros (padrão)
-            const rotasFuturas = {
-                podence: {
-                    x: 230.7,
-                    y: 72.1,
-                    lift: 28,
-                    tag: "Podence",
-                    chip: "Podence · 07 Fev",
-                    kicker: "07 FEVEREIRO 2027 · TRÁS-OS-MONTES · 35 €",
-                    title: "Entrudo Chocalheiro de Podence",
-                    sub: "Podence · Macedo de Cavaleiros · Caretos e tradição",
-                    desc: "07 fevereiro 2027 · Há tradições que não se explicam: vivem-se! Um dia dedicado aos Caretos, à alegria e à identidade transmontana.",
-                    href: "2027podence.html",
-                    img: "https://i.imgur.com/uxOScxT.png"
-                },
-                braga: {
-                    x: 142.0,
-                    y: 74.3,
-                    lift: 22,
-                    tag: "Braga",
-                    chip: "Braga · 26 Mar",
-                    kicker: "26 MARÇO 2027 · MINHO · 35 €",
-                    title: "Sexta-Feira Santa em Braga",
-                    sub: "Braga · Santuário do Sameiro e Procissão do Enterro",
-                    desc: "26 março 2027 · Um dia dedicado ao património, às tradições da Semana Santa e à emoção da Procissão do Enterro.",
-                    href: "2027semanasantabraga.html",
-                    img: "https://i.imgur.com/kazu0ip.png"
-                },
-                bombarral: {
-                    x: 97.9,
-                    y: 239.3,
-                    lift: 28,
-                    tag: "Bombarral",
-                    chip: "Bombarral · 17 Abr",
-                    kicker: "17 ABRIL 2027 · OESTE · 51 €",
-                    title: "Bombarral – Buddha Eden e Roliça",
-                    sub: "Bombarral · Roliça · Jardins orientais e história",
-                    desc: "17 abril 2027 · Descubra o Buddha Eden, a Mata dos Gigantes, o Museu Municipal e o Núcleo Interpretativo da Batalha da Roliça.",
-                    href: "2027bombarral.html",
-                    img: "https://i.imgur.com/H08pfCj.jpg"
-                },
-                tomar: {
-                    x: 142.6,
-                    y: 215.4,
-                    lift: 24,
-                    tag: "Tomar",
-                    chip: "Tomar · 11 Jul",
-                    kicker: "11 JULHO 2027 · MÉDIO TEJO · 43 €",
-                    title: "Festa dos Tabuleiros · Tomar",
-                    sub: "Tomar · Grande Cortejo e Convento de Cristo",
-                    desc: "11 julho 2027 · Viva uma das mais emblemáticas celebrações tradicionais de Portugal com o Grande Cortejo e o encanto de Tomar.",
-                    href: "2027festadostabuleiros.html",
-                    img: "https://i.imgur.com/4G4sKVn.jpg"
-                }
-            };
+            function buildRotasMap(lista) {
+                const mapObj = {};
+                lista.forEach((p, idx) => {
+                    const uniqueKey = mapObj[p.keyMapa] ? `${p.keyMapa}_${idx}` : p.keyMapa;
+                    const tagCurta = p.mapa.tag || p.local || p.titulo;
+                    mapObj[uniqueKey] = {
+                        x: p.mapa.x, y: p.mapa.y, lift: p.mapa.lift || 20, tag: tagCurta,
+                        chip: `${tagCurta} · ${p.dataTexto}`, labelLeft: Boolean(p.mapa.labelLeft),
+                        dy: p.mapa.dy || 0, cancelled: p.estado === "cancelado",
+                        kicker: p.kicker, title: p.titulo, sub: p.subtitulo, desc: p.descricaoBanner, href: p.href, img: p.img
+                    };
+                });
+                return mapObj;
+            }
 
-            // Destinos já visitados / realizados
-            const rotasVisitadas = {
-                amendoeiras: {
-                    x: 218.2,
-                    y: 108.3,
-                    lift: 20,
-                    tag: "Foz Côa",
-                    chip: "Foz Côa · 02 Mar 2025",
-                    kicker: "02 MARÇO 2025 · REALIZADO · 53 PARTICIPANTES",
-                    title: "Amendoeiras em Flor",
-                    sub: "Vila Nova de Foz Côa · Marofa, Castelo Rodrigo e Vale do Côa",
-                    desc: "02 março 2025 · Passeio inaugural no Douro Superior entre amendoeiras em flor, património histórico e Vale do Côa.",
-                    href: "amendoeiras.html",
-                    img: "https://i.imgur.com/lzztxZn.png"
-                },
-                obidos: {
-                    x: 97.9,
-                    y: 232.7,
-                    lift: 18,
-                    tag: "Óbidos",
-                    chip: "Óbidos · 06 Abr 2025",
-                    kicker: "06 ABRIL 2025 · REALIZADO · 35 PARTICIPANTES",
-                    title: "Festival do Chocolate · Óbidos",
-                    sub: "Óbidos · Caldas da Rainha e Senhor Jesus da Pedra",
-                    desc: "06 abril 2025 · Percurso entre Caldas da Rainha, Senhor Jesus da Pedra e o Festival do Chocolate em Óbidos.",
-                    href: "obidos.html",
-                    img: "https://i.imgur.com/mj2zdBW.png"
-                },
-                fatima: {
-                    x: 128.3,
-                    y: 213.9,
-                    lift: 20,
-                    tag: "Fátima",
-                    chip: "Fátima · 15 Jun 2025",
-                    kicker: "15 JUNHO 2025 · REALIZADO · 35 PARTICIPANTES",
-                    title: "Santuário de Fátima",
-                    sub: "Fátima · Capelinha das Aparições e Museu da Vida de Cristo",
-                    desc: "15 junho 2025 · Dia de fé e reflexão no Santuário de Fátima com visita ao Museu da Vida de Cristo.",
-                    href: "fatima.html",
-                    img: "https://i.imgur.com/xvYfjVN.png"
-                },
-                geres: {
-                    x: 157.4,
-                    y: 61.2,
-                    lift: 22,
-                    tag: "Gerês",
-                    chip: "Gerês · 20 Jul 2025",
-                    kicker: "20 JULHO 2025 · REALIZADO · 50 PARTICIPANTES",
-                    title: "Peneda-Gerês e Braga",
-                    sub: "Vila do Gerês · Rio Caldo, S. Bento da Porta Aberta e Braga",
-                    desc: "20 julho 2025 · Parque Nacional da Peneda-Gerês, passeio de barco, S. Bento da Porta Aberta e Bom Jesus.",
-                    href: "geres.html",
-                    img: "https://i.imgur.com/lAvl99R.png"
-                },
-                viana: {
-                    x: 117.5,
-                    y: 64.1,
-                    lift: 20,
-                    tag: "Viana",
-                    chip: "Viana · 16 Ago 2025",
-                    kicker: "16 AGOSTO 2025 · REALIZADO · 45 PARTICIPANTES",
-                    title: "Nossa Senhora d’Agonia · Viana do Castelo",
-                    sub: "Viana do Castelo · Museu do Traje e Cortejo Etnográfico",
-                    desc: "16 agosto 2025 · Romaria em Viana do Castelo com Museu do Traje, gigantones, cabeçudos e cortejo.",
-                    href: "viana.html",
-                    img: "https://i.imgur.com/dmDWuTt.png"
-                },
-                espinho: {
-                    x: 128.9,
-                    y: 113.3,
-                    lift: 14,
-                    tag: "Espinho",
-                    chip: "Espinho · 21 Set 2025",
-                    kicker: "21 SETEMBRO 2025 · REALIZADO · 35 PARTICIPANTES",
-                    title: "Nossa Senhora d’Ajuda · Espinho",
-                    sub: "Espinho · Santa Maria Adelaide e celebrações",
-                    desc: "21 setembro 2025 · Celebrações em honra de Nossa Senhora d'Ajuda em Espinho e paragem em Santa Maria Adelaide.",
-                    href: "espinho.html",
-                    img: "https://i.imgur.com/Vn7Ti8i.png"
-                },
-                marvao: {
-                    x: 203.9,
-                    y: 230.6,
-                    lift: 24,
-                    tag: "Marvão",
-                    chip: "Marvão · 09 Nov 2025",
-                    kicker: "09 NOVEMBRO 2025 · REALIZADO · 53 PARTICIPANTES",
-                    title: "Festa da Castanha · Nisa e Marvão",
-                    sub: "Marvão · Nisa e tradições de outono",
-                    desc: "09 novembro 2025 · Património de Nisa e animação da Feira da Castanha na vila medieval de Marvão.",
-                    href: "marvao.html",
-                    img: "https://i.imgur.com/DRUKOJL.png"
-                },
-                vigo: {
-                    x: 124.1,
-                    y: 24.3,
-                    lift: 18,
-                    tag: "Vigo",
-                    chip: "Vigo · 07 Dez 2025",
-                    kicker: "07 DEZEMBRO 2025 · REALIZADO · 57 PARTICIPANTES",
-                    title: "Magia do Natal · Valença e Vigo",
-                    sub: "Vigo · Valença do Minho e iluminações natalícias",
-                    desc: "07 dezembro 2025 · Passagem por Valença e visita às iluminações e mercados de Natal de Vigo.",
-                    href: "vigo.html",
-                    img: "https://i.imgur.com/HwHpYFW.png"
-                },
-                gaia: {
-                    x: 130.6,
-                    y: 105.4,
-                    lift: 14,
-                    tag: "Gaia",
-                    chip: "Gaia · 08 Fev 2026 (Canc.)",
-                    kicker: "08 FEVEREIRO 2026 · CANCELADO · REGISTO HISTÓRICO",
-                    title: "Magia Animal em Gaia",
-                    sub: "Vila Nova de Gaia · Parque Biológico e Zoo de Santo Inácio",
-                    desc: "08 fevereiro 2026 · Passeio previsto para Gaia que acabou por ser cancelado, mantido como registo histórico.",
-                    href: "gaia.html",
-                    img: "https://i.imgur.com/k6szPlt.jpg",
-                    cancelled: true
-                },
-                camelias: {
-                    x: 173.5,
-                    y: 82.2,
-                    lift: 16,
-                    tag: "Celorico",
-                    chip: "Celorico · 15 Mar 2026",
-                    kicker: "15 MARÇO 2026 · REALIZADO · 55 PARTICIPANTES",
-                    title: "1º Aniversário · Camélias em Celorico",
-                    sub: "Celorico de Basto · Monte Farinha / Senhora da Graça",
-                    desc: "15 março 2026 · Celebração do 1.º aniversário no Monte Farinha e Festa Internacional das Camélias em Celorico.",
-                    href: "camelias.html",
-                    img: "https://i.imgur.com/KNa2Naq.png"
-                },
-                cruzes: {
-                    x: 130.0,
-                    y: 75.7,
-                    lift: 18,
-                    tag: "Barcelos",
-                    chip: "Barcelos · 01 Mai 2026",
-                    kicker: "01 MAIO 2026 · REALIZADO · 40 PARTICIPANTES",
-                    title: "Festa das Cruzes · Barcelos",
-                    sub: "Barcelos · Tapetes de flores e tradição minhota",
-                    desc: "01 maio 2026 · Festa das Cruzes em Barcelos entre tapetes florais, artesanato e animação popular.",
-                    href: "cruzes.html",
-                    img: "https://i.imgur.com/6uhc4J1.png"
-                },
-                cereja: {
-                    x: 196.7,
-                    y: 176.3,
-                    lift: 20,
-                    tag: "Fundão",
-                    chip: "Fundão · 14 Jun 2026",
-                    kicker: "14 JUNHO 2026 · REALIZADO · 42 PARTICIPANTES",
-                    title: "Rota da Cereja · Fundão",
-                    sub: "Fundão · Quinta das Rasas, Casa da Cereja e Castelo Novo",
-                    desc: "14 junho 2026 · Rota da Cereja no Fundão com visita à Quinta das Rasas, Casa da Cereja e Castelo Novo.",
-                    href: "cereja.html",
-                    img: "https://i.imgur.com/AFUqUpt.jpg"
-                },
-                campomaior: {
-                    x: 222.3,
-                    y: 258.1,
-                    lift: 26,
-                    tag: "Campo Maior",
-                    chip: "Campo Maior · 08 Ago 2026",
-                    kicker: "08 AGOSTO 2026 · REALIZADO · 114 PARTICIPANTES",
-                    title: "Festas do Povo · Campo Maior e Tejo",
-                    sub: "Campo Maior · Cruzeiro no Rio Tejo e Portas do Ródão",
-                    desc: "08 agosto 2026 · Cruzeiro no Rio Tejo com almoço a bordo e visita às Festas do Povo em Campo Maior.",
-                    href: "campomaior.html",
-                    img: "https://i.imgur.com/Un4E3qX.jpg"
-                },
-                pontedelima: {
-                    x: 132.4,
-                    y: 58.4,
-                    lift: 18,
-                    tag: "Ponte de Lima",
-                    chip: "Ponte de Lima · 12 Set 2026",
-                    kicker: "12 SETEMBRO 2026 · REALIZADO · 57 VIAJANTES",
-                    title: "Feiras Novas · Ponte de Lima",
-                    sub: "Ponte de Lima · Santuário de N.ª Sr.ª do Alívio e Cortejo",
-                    desc: "12 setembro 2026 · Santuário de Nossa Senhora do Alívio, Cortejo Etnográfico e Feiras Novas em Ponte de Lima.",
-                    href: "pontedelima.html",
-                    img: "https://i.imgur.com/xmx2ooK.png"
-                },
-                fatima2026: {
-                    x: 123.5,
-                    y: 215.4,
-                    lift: 18,
-                    tag: "Pia do Urso",
-                    chip: "Pia do Urso / Fátima · 10 Out 2026",
-                    kicker: "10 OUTUBRO 2026 · REALIZADO · 42 VIAJANTES",
-                    title: "Santuário de Fátima e Pia do Urso",
-                    sub: "Pia do Urso · Ecoparque Sensorial e Fátima",
-                    desc: "10 outubro 2026 · Ecoparque Sensorial da Pia do Urso e Santuário de Fátima com Procissão das Velas.",
-                    href: "fatima2026.html",
-                    img: "https://imgur.com/Oj0EE8I.jpg"
-                },
-                santoinho2026: {
-                    x: 118.1,
-                    y: 65.6,
-                    lift: 16,
-                    tag: "Santoinho",
-                    chip: "Santoinho · 07 Nov 2026",
-                    kicker: "07 NOVEMBRO 2026 · REALIZADO · 50 VIAJANTES",
-                    title: "Arraial Minhoto no Santoinho",
-                    sub: "Viana do Castelo · Monte de Santa Luzia e Santoinho",
-                    desc: "07 novembro 2026 · Monte de Santa Luzia, Viana do Castelo e arraial minhoto com magusto no Santoinho.",
-                    href: "santoinho2026.html",
-                    img: "https://i.imgur.com/SqY2vAX.png"
-                },
-                salamanca: {
-                    x: 306.3,
-                    y: 116.2,
-                    lift: 24,
-                    tag: "Salamanca",
-                    chip: "Salamanca · Nov/Dez 2026",
-                    kicker: "28 NOV E 12 DEZ 2026 · REALIZADO · SALAMANCA",
-                    title: "Natal em Salamanca e Ciudad Rodrigo",
-                    sub: "Salamanca · Ciudad Rodrigo e iluminações de Natal",
-                    desc: "28 novembro e 12 dezembro 2026 · Muralhas de Ciudad Rodrigo, mercados de Natal e luzes em Salamanca.",
-                    href: "salamanca.html",
-                    img: "https://i.imgur.com/tETEqHK.png"
-                }
-            };
-
+            let rotasFuturas = buildRotasMap(getProximos());
+            let rotasVisitadas = buildRotasMap(getConcluidos());
             const arcsLayer = document.getElementById("ptArcsLayer");
             const depsLayer = document.getElementById("ptDepsLayer");
             const nodesLayer = document.getElementById("ptNodesLayer");
@@ -2766,36 +2605,23 @@
             const modeVisitedBtn = document.getElementById("mapModeVisited");
             const svgNS = "http://www.w3.org/2000/svg";
 
-            let modoMapa = "upcoming";
-            let rotaSelecionadaKey = "podence";
-            let nodeMap = {};
-            let depNodeMap = {};
+            let modoMapa = Object.keys(rotasFuturas).length ? "upcoming" : "visited";
+            let rotaSelecionadaKey = Object.keys(rotasFuturas)[0] || Object.keys(rotasVisitadas)[0];
+            let nodeMap = {}, depNodeMap = {};
 
-            function getColecaoAtiva() {
-                return modoMapa === "visited" ? rotasVisitadas : rotasFuturas;
-            }
-
-            function criarCurva(p1, p2, lift) {
-                const mx = (p1.x + p2.x) / 2;
-                const my = (p1.y + p2.y) / 2;
-                const cx = mx + (p2.x - p1.x) * 0.14;
-                const cy = my - lift;
-                return `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`;
-            }
+            const getColecaoAtiva = () => modoMapa === "visited" ? rotasVisitadas : rotasFuturas;
+            const criarCurva = (p1, p2, lift) => `M ${p1.x} ${p1.y} Q ${((p1.x + p2.x) / 2) + (p2.x - p1.x) * 0.14} ${((p1.y + p2.y) / 2) - lift} ${p2.x} ${p2.y}`;
 
             function redesenharArcos() {
                 if (!arcsLayer) return;
                 arcsLayer.innerHTML = "";
-                const rotas = getColecaoAtiva();
-                Object.entries(rotas).forEach(([key, r]) => {
+                Object.entries(getColecaoAtiva()).forEach(([key, r]) => {
                     const d = criarCurva(origemAtiva, r, r.lift);
                     const active = key === rotaSelecionadaKey;
-
                     const baseLine = document.createElementNS(svgNS, "path");
                     baseLine.setAttribute("d", d);
                     baseLine.setAttribute("class", active ? "route-arc is-active" : "route-arc");
                     arcsLayer.appendChild(baseLine);
-
                     const flowLine = document.createElementNS(svgNS, "path");
                     flowLine.setAttribute("d", d);
                     flowLine.setAttribute("class", active ? "route-flow is-active" : "route-flow");
@@ -2803,89 +2629,46 @@
                 });
             }
 
-            function atualizarEstadoPartida() {
-                Object.entries(depNodeMap).forEach(([k, grp]) => {
-                    grp.classList.toggle("is-active-dep", k === origemKey);
-                });
-            }
-
             function construirMapaEChips() {
                 if (!depsLayer || !nodesLayer || !chipsContainer) return;
-                depsLayer.innerHTML = "";
-                nodesLayer.innerHTML = "";
-                chipsContainer.innerHTML = "";
-                nodeMap = {};
-                depNodeMap = {};
+                depsLayer.innerHTML = ""; nodesLayer.innerHTML = ""; chipsContainer.innerHTML = "";
+                nodeMap = {}; depNodeMap = {};
 
                 Object.entries(saidas).forEach(([key, s]) => {
                     const g = document.createElementNS(svgNS, "g");
                     g.setAttribute("class", key === origemKey ? "dep-node is-active-dep" : "dep-node");
-                    g.setAttribute("data-dep", key);
-
                     const c = document.createElementNS(svgNS, "circle");
-                    c.setAttribute("cx", s.x);
-                    c.setAttribute("cy", s.y);
-                    c.setAttribute("r", key === "sao_pedro_do_sul" ? "5.2" : "3.5");
-
-                    const titleEl = document.createElementNS(svgNS, "title");
-                    titleEl.textContent = s.label;
-                    g.appendChild(titleEl);
+                    c.setAttribute("cx", s.x); c.setAttribute("cy", s.y); c.setAttribute("r", key === "sao_pedro_do_sul" ? "4.8" : "3.2");
                     g.appendChild(c);
-
                     if (key === "sao_pedro_do_sul") {
                         const txt = document.createElementNS(svgNS, "text");
-                        txt.setAttribute("x", s.x + 7);
-                        txt.setAttribute("y", s.y - 5);
-                        txt.setAttribute("fill", "#fde68a");
-                        txt.setAttribute("font-size", "8.5");
-                        txt.setAttribute("font-weight", "700");
+                        txt.setAttribute("x", s.x + 7); txt.setAttribute("y", s.y - 4);
+                        txt.setAttribute("fill", "#fde68a"); txt.setAttribute("font-size", "8"); txt.setAttribute("font-weight", "700");
                         txt.textContent = s.short;
                         g.appendChild(txt);
                     }
-
                     depsLayer.appendChild(g);
                     depNodeMap[key] = g;
                 });
 
-                const rotas = getColecaoAtiva();
-                Object.entries(rotas).forEach(([key, r]) => {
+                Object.entries(getColecaoAtiva()).forEach(([key, r]) => {
                     const g = document.createElementNS(svgNS, "g");
-                    let cls = "dest-node";
-                    if (modoMapa === "visited") cls += " is-visited";
-                    if (r.cancelled) cls += " is-cancelled";
-                    g.setAttribute("class", cls);
-                    g.setAttribute("data-key", key);
-
+                    g.setAttribute("class", `dest-node${modoMapa === "visited" ? " is-visited" : ""}${r.cancelled ? " is-cancelled" : ""}`);
+                    g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
                     const c = document.createElementNS(svgNS, "circle");
-                    c.setAttribute("cx", r.x);
-                    c.setAttribute("cy", r.y);
-                    c.setAttribute("r", modoMapa === "visited" ? "4.6" : "5.5");
-
+                    c.setAttribute("cx", r.x); c.setAttribute("cy", r.y); c.setAttribute("r", modoMapa === "visited" ? "4.2" : "5");
                     const txt = document.createElementNS(svgNS, "text");
-                    const deslocarEsquerda = ["bombarral", "braga", "viana", "obidos", "santoinho2026", "espinho"].includes(key);
-                    txt.setAttribute("x", deslocarEsquerda ? r.x - 8 : r.x + 8);
-                    txt.setAttribute("y", r.y + 3);
-                    if (deslocarEsquerda) txt.setAttribute("text-anchor", "end");
+                    txt.setAttribute("x", r.labelLeft ? r.x - 7.5 : r.x + 7.5);
+                    txt.setAttribute("y", r.y + 2.8 + (r.dy || 0));
+                    if (r.labelLeft) txt.setAttribute("text-anchor", "end");
                     txt.textContent = r.tag;
-
-                    const titleEl = document.createElementNS(svgNS, "title");
-                    titleEl.textContent = `${r.title} (${r.chip})`;
-                    g.appendChild(titleEl);
-                    g.appendChild(c);
-                    g.appendChild(txt);
-
-                    g.addEventListener("click", (e) => {
-                        e.stopPropagation();
-                        selecionarRota(key);
-                    });
-
+                    g.appendChild(c); g.appendChild(txt);
+                    g.addEventListener("click", (e) => { e.stopPropagation(); selecionarRota(key); });
                     nodesLayer.appendChild(g);
                     nodeMap[key] = g;
 
                     const chip = document.createElement("button");
-                    chip.type = "button";
-                    chip.className = "dest-chip";
-                    chip.setAttribute("data-key", key);
+                    chip.type = "button"; chip.className = "dest-chip"; chip.setAttribute("data-key", key);
                     chip.textContent = r.chip;
                     chip.addEventListener("click", () => selecionarRota(key));
                     chipsContainer.appendChild(chip);
@@ -2893,28 +2676,18 @@
             }
 
             function selecionarRota(key) {
-                const rotas = getColecaoAtiva();
-                const r = rotas[key];
+                const r = getColecaoAtiva()[key];
                 if (!r) return;
                 rotaSelecionadaKey = key;
-
                 redesenharArcos();
-
-                Object.entries(nodeMap).forEach(([k, grp]) => {
-                    grp.classList.toggle("is-active", k === key);
-                });
-
-                Array.from(chipsContainer?.querySelectorAll(".dest-chip") || []).forEach((chip) => {
-                    chip.classList.toggle("is-active", chip.getAttribute("data-key") === key);
-                });
-
+                Object.entries(nodeMap).forEach(([k, grp]) => grp.classList.toggle("is-active", k === key));
+                Array.from(chipsContainer?.querySelectorAll(".dest-chip") || []).forEach((chip) => chip.classList.toggle("is-active", chip.getAttribute("data-key") === key));
                 document.getElementById("mapSelectedTag").textContent = r.tag;
                 document.getElementById("featuredKicker").textContent = r.kicker;
                 document.getElementById("featuredTitle").textContent = r.title;
                 document.getElementById("featuredSub").textContent = r.sub;
                 document.getElementById("featuredRouteCard").href = r.href;
                 document.getElementById("featuredThumb").src = r.img;
-                document.getElementById("featuredThumb").alt = r.title;
                 document.getElementById("bannerTitle").textContent = r.title;
                 document.getElementById("bannerDesc").textContent = r.desc;
                 document.getElementById("bannerLink").href = r.href;
@@ -2925,13 +2698,9 @@
                 modoMapa = novoModo;
                 modeUpcomingBtn?.classList.toggle("is-active", modoMapa === "upcoming");
                 modeVisitedBtn?.classList.toggle("is-active", modoMapa === "visited");
-                const rotas = getColecaoAtiva();
-                rotaSelecionadaKey = modoMapa === "visited" ? "amendoeiras" : "podence";
-                if (!rotas[rotaSelecionadaKey]) {
-                    rotaSelecionadaKey = Object.keys(rotas)[0];
-                }
+                rotaSelecionadaKey = Object.keys(getColecaoAtiva())[0];
                 construirMapaEChips();
-                selecionarRota(rotaSelecionadaKey);
+                if (rotaSelecionadaKey) selecionarRota(rotaSelecionadaKey);
             }
 
             modeUpcomingBtn?.addEventListener("click", () => alternarModoMapa("upcoming"));
@@ -2942,107 +2711,306 @@
                 btn.addEventListener("click", () => {
                     const depKey = btn.getAttribute("data-dep");
                     if (!saidas[depKey]) return;
-                    origemKey = depKey;
-                    origemAtiva = saidas[depKey];
+                    origemKey = depKey; origemAtiva = saidas[depKey];
                     depButtons.forEach((b) => b.classList.toggle("is-focus", b === btn));
-                    atualizarEstadoPartida();
+                    Object.entries(depNodeMap).forEach(([k, grp]) => grp.classList.toggle("is-active-dep", k === origemKey));
                     redesenharArcos();
                     document.getElementById("mapCaptionText").textContent = origemAtiva.note;
                 });
             });
 
+            const nextTripShowcase = document.getElementById("nextTripShowcase");
+            const tripsGrid = document.getElementById("tripsGrid");
+
+            function renderizarDestaquesEGrelha() {
+                const prox = getProximoDestaque();
+                if (nextTripShowcase) {
+                    if (!prox) {
+                        nextTripShowcase.innerHTML = '<div class="next-trip-body"><h3>Sem saídas agendadas de momento</h3></div>';
+                    } else {
+                        const highlights = Array.isArray(prox.destaques) && prox.destaques.length
+                            ? prox.destaques
+                            : [`Data prevista: ${prox.dataTexto}`, `Destino: ${prox.subtitulo}`, "Acompanhamento por Tour Leader e seguro incluído"];
+                        nextTripShowcase.innerHTML = `
+                            <div class="next-trip-media"><img src="${prox.img}" alt="${prox.titulo}" loading="lazy"></div>
+                            <div class="next-trip-body">
+                                <span class="status-badge ${prox.status}"><i class="fas fa-calendar-check" aria-hidden="true"></i> ${prox.metaCurta}</span>
+                                <h3>${prox.titulo}</h3>
+                                <p class="section-lead">${prox.descricaoDestaque || prox.descricaoBanner}</p>
+                                <ul class="next-trip-highlights">${highlights.map((item) => `<li><i class="fas fa-check-circle" aria-hidden="true"></i> ${item}</li>`).join("")}</ul>
+                                <div class="hero-cta-row" style="margin-top:0;">
+                                    <a href="${prox.href}" class="btn-primary-pill">ABRIR PROGRAMA</a>
+                                    <a href="inscricao.html" class="btn-accent-pill">FAZER RESERVA</a>
+                                </div>
+                            </div>`;
+                    }
+                }
+
+                if (tripsGrid) {
+                    const futurosSeguintes = getProximos().filter((p) => !prox || p.id !== prox.id).slice(0, MAX_GRELHA);
+                    tripsGrid.innerHTML = futurosSeguintes.length
+                        ? futurosSeguintes.map((p) => `
+                            <article class="trip-card" data-status="${p.status}">
+                                <div>
+                                    <div class="trip-card-media"><img src="${p.img}" alt="${p.titulo}" class="trip-card-cover" loading="lazy"></div>
+                                    <div class="trip-card-body">
+                                        <div class="trip-year-tag">${p.metaCurta}</div>
+                                        <h3>${p.titulo}</h3>
+                                        <p>${p.resumoCurto}</p>
+                                    </div>
+                                </div>
+                                <div class="trip-card-footer">
+                                    <span class="status-badge ${p.status}" style="margin:0;">${p.badgeLabel}</span>
+                                    <a href="${p.href}" class="trip-link">Ver detalhes <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                            </article>`).join("")
+                        : '<p class="section-lead">Não há outros passeios futuros agendados além do destaque.</p>';
+                }
+            }
+
             construirMapaEChips();
-            selecionarRota("podence");
+            if (rotaSelecionadaKey) selecionarRota(rotaSelecionadaKey);
+            renderizarDestaquesEGrelha();
 
-            // Filtro de passeios (Todos / Próximos / Realizados)
-            const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-            const tripCards = Array.from(document.querySelectorAll("#tripsGrid .trip-card"));
-
-            filterBtns.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const status = btn.getAttribute("data-filter");
-                    filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-                    tripCards.forEach((card) => {
-                        const cardStatus = card.getAttribute("data-status");
-                        card.style.display = (status === "all" || status === cardStatus) ? "" : "none";
-                    });
-                });
+            window.addEventListener("passeios:atualizados", () => {
+                rotasFuturas = buildRotasMap(getProximos());
+                rotasVisitadas = buildRotasMap(getConcluidos());
+                if (!getColecaoAtiva()[rotaSelecionadaKey]) {
+                    rotaSelecionadaKey = Object.keys(getColecaoAtiva())[0];
+                }
+                construirMapaEChips();
+                if (rotaSelecionadaKey) selecionarRota(rotaSelecionadaKey);
+                renderizarDestaquesEGrelha();
             });
 
             // Zoom e arrastar no mapa
             const wrap = document.getElementById("heroMapWrap");
             const stage = document.getElementById("heroMapStage");
             let scale = 1, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0;
-
-            function renderMapTransform() {
-                if (stage) stage.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
-            }
-
-            document.getElementById("heroZoomIn")?.addEventListener("click", () => {
-                scale = Math.min(2, Number((scale + 0.25).toFixed(2)));
-                renderMapTransform();
-            });
-            document.getElementById("heroZoomOut")?.addEventListener("click", () => {
-                scale = Math.max(0.85, Number((scale - 0.25).toFixed(2)));
-                if (scale <= 1) { panX = 0; panY = 0; }
-                renderMapTransform();
-            });
-            document.getElementById("heroZoomReset")?.addEventListener("click", () => {
-                scale = 1; panX = 0; panY = 0;
-                renderMapTransform();
-            });
-
+            const renderMapTransform = () => { if (stage) stage.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`; };
+            document.getElementById("heroZoomIn")?.addEventListener("click", () => { scale = Math.min(2, Number((scale + 0.25).toFixed(2))); renderMapTransform(); });
+            document.getElementById("heroZoomOut")?.addEventListener("click", () => { scale = Math.max(0.85, Number((scale - 0.25).toFixed(2))); if (scale <= 1) { panX = 0; panY = 0; } renderMapTransform(); });
+            document.getElementById("heroZoomReset")?.addEventListener("click", () => { scale = 1; panX = 0; panY = 0; renderMapTransform(); });
             if (wrap) {
                 wrap.addEventListener("pointerdown", (e) => {
                     if (e.target.closest(".map-zoom-btn") || e.target.closest(".dest-node")) return;
-                    dragging = true;
-                    sx = e.clientX - panX;
-                    sy = e.clientY - panY;
-                    wrap.classList.add("is-dragging");
+                    dragging = true; sx = e.clientX - panX; sy = e.clientY - panY;
+                    wrap.classList.add("is-dragging"); wrap.setPointerCapture(e.pointerId);
                 });
-                window.addEventListener("pointermove", (e) => {
-                    if (!dragging) return;
-                    panX = Math.max(-110, Math.min(110, e.clientX - sx));
-                    panY = Math.max(-110, Math.min(110, e.clientY - sy));
-                    renderMapTransform();
-                });
-                window.addEventListener("pointerup", () => {
-                    if (!dragging) return;
-                    dragging = false;
-                    wrap.classList.remove("is-dragging");
-                });
+                wrap.addEventListener("pointermove", (e) => { if (!dragging) return; panX = e.clientX - sx; panY = e.clientY - sy; renderMapTransform(); });
+                const endDrag = (e) => { if (!dragging) return; dragging = false; wrap.classList.remove("is-dragging"); if (e && e.pointerId !== undefined && wrap.hasPointerCapture(e.pointerId)) wrap.releasePointerCapture(e.pointerId); };
+                wrap.addEventListener("pointerup", endDrag); wrap.addEventListener("pointercancel", endDrag);
             }
 
-            // 3. Assistente Virtual
+            // Assistente Virtual com Supabase Edge Function + fallback local
             const splash = document.getElementById("splash-screen");
             const chatBody = document.getElementById("chatBody");
-            const input = document.getElementById("userInput");
-            const sendBtn = document.getElementById("sendChatBtn");
+            const userInput = document.getElementById("userInput");
+            const skipBtn = document.getElementById("skipBtn");
+            const sendChatBtn = document.getElementById("sendChatBtn");
+            const reopenBtn = document.getElementById("reopenAssistantBtn");
+            const historicoChat = [];
+            let started = false;
 
-            function botReply(html) {
+            function addMsg(text, who, isHtml) {
                 if (!chatBody) return;
                 const div = document.createElement("div");
-                div.className = "msg bot";
-                div.innerHTML = html;
+                div.className = `msg ${who}`;
+                if (isHtml) div.innerHTML = text;
+                else div.textContent = text;
                 chatBody.appendChild(div);
                 chatBody.scrollTop = chatBody.scrollHeight;
             }
 
-            botReply("Olá! Partimos de <strong>São Pedro do Sul</strong>, com embarques em rota (<strong>Vouzela</strong>, <strong>Oliveira de Frades</strong>, <strong>Viseu</strong> e <strong>Castro Daire</strong>). Veja os roteiros em <a href='passeios.html'>Passeios</a>.");
+            function montarContextoSite() {
+                const todos = getTodosNormalizados();
+                const proximos = todos.filter((p) => p.status === "upcoming");
+                const concluidos = todos.filter((p) => p.status === "done").slice(-10);
+                const atual = getColecaoAtiva()[rotaSelecionadaKey];
 
-            document.getElementById("reopenAssistantBtn")?.addEventListener("click", () => splash?.classList.remove("splash-hidden"));
-            document.getElementById("skipBtn")?.addEventListener("click", () => splash?.classList.add("splash-hidden"));
-            sendBtn?.addEventListener("click", () => {
-                const txt = input?.value.trim();
-                if (!txt || !chatBody) return;
-                const u = document.createElement("div");
-                u.className = "msg user";
-                u.textContent = txt;
-                chatBody.appendChild(u);
-                input.value = "";
-                botReply("Para falar diretamente comigo sobre lugares, embarques ou condições, ligue para <strong>965 715 465</strong> ou envie mensagem no WhatsApp.");
+                const proxTxt = proximos
+                    .map((p, i) => {
+                        const preco = p.precoTexto || p.preco || p.valor || "por confirmar";
+                        return `- ${i + 1}. ${p.titulo} | ${p.metaCurta} | Preço: ${preco} | ${p.resumoCurto}`;
+                    })
+                    .join("\n");
+
+                const concTxt = concluidos
+                    .map((p) => `- ${p.titulo} | ${p.metaCurta} (já realizado)`)
+                    .join("\n");
+
+                const faqTxt = Array.from(document.querySelectorAll(".faq-item"))
+                    .map((el) => {
+                        const q = el.querySelector("summary")?.textContent?.trim() || "";
+                        const a = el.querySelector(".faq-answer")?.textContent?.trim() || "";
+                        return `P: ${q} | R: ${a}`;
+                    })
+                    .join("\n");
+
+                return [
+                    "Empresa: Passeios do Miguel (RNAAT 688/2026) — passeios de 1 dia em autocarro.",
+                    "Organizador e fundador: Miguel Figueiredo (Tour Leader e Assistente de Viagem).",
+                    "Sede e base operacional: São Pedro do Sul, distrito de Viseu. Embarques em rota: Vouzela, Oliveira de Frades, Viseu e Castro Daire (mediante organização prévia).",
+                    "Contacto: 965 715 465 | passeiosdomiguel@gmail.com | https://www.passeiosdomiguel.com/",
+                    "Preços por pessoa: usar sempre o campo 'Preço:' indicado na lista de próximos passeios; apenas se vier 'por confirmar', indicar para confirmar na página do passeio/inscrição ou pelo 965 715 465.",
+                    "Cuidados recomendados em viagem: calçado confortável para caminhar, roupa adequada ao clima do destino, agasalho leve para o autocarro/fim da tarde, água, documentos/cartão de saúde e pontualidade nos embarques.",
+                    atual ? `Destino atualmente selecionado no mapa: ${atual.title} (${atual.kicker}).` : "",
+                    "Próximos passeios:\n" + (proxTxt || "Nenhum agendado."),
+                    "Passeios já realizados (recentes):\n" + (concTxt || "Sem registo."),
+                    "FAQ do site:\n" + faqTxt
+                ].filter(Boolean).join("\n\n");
+            }
+
+            function replyAssistantFallback(q) {
+                const raw = (q || "").trim();
+                const t = raw.toLowerCase();
+
+                if (/^(ol[áa]|oi|bom dia|boa tarde|boa noite|tudo bem|ola)/.test(t) && t.length <= 24) {
+                    addMsg("Olá! Tudo bem por aqui. Em que posso ajudar sobre os <strong>Passeios do Miguel</strong> (RNAAT 688/2026)?", "bot", true);
+                    return;
+                }
+                if (t.includes("dono") || t.includes("propriet") || t.includes("fundador") || t.includes("quem organiza") || t.includes("responsável") || t.includes("responsavel")) {
+                    addMsg("A organização e o acompanhamento dos <strong>Passeios do Miguel</strong> estão a cargo de <strong>Miguel Figueiredo</strong> (RNAAT 688/2026). Para contacto direto: <strong>965 715 465</strong>.", "bot", true);
+                    return;
+                }
+                if (t.includes("sede") || t.includes("sediado") || t.includes("onde ficam") || t.includes("morada") || t.includes("base")) {
+                    addMsg("A base operacional fica em <strong>São Pedro do Sul</strong> (distrito de Viseu), com embarques em rota em <strong>Vouzela</strong>, <strong>Oliveira de Frades</strong>, <strong>Viseu</strong> e <strong>Castro Daire</strong> (mediante organização prévia).", "bot", true);
+                    return;
+                }
+                if (t.includes("licenc") || t.includes("rnaat") || t.includes("legal")) {
+                    addMsg("Sim, os <strong>Passeios do Miguel</strong> operam com registo <strong>RNAAT 688/2026</strong>.", "bot", true);
+                    return;
+                }
+                if (t.includes("preç") || t.includes("preco") || t.includes("bilhete") || t.includes("custa") || t.includes("valor")) {
+                    const prox = getProximos();
+                    const alvo = prox.find((p) => t.includes("podence") && p.id === "2027-podence")
+                        || prox.find((p) => t.includes("braga") && p.id === "2027-braga")
+                        || prox.find((p) => t.includes("bombarral") && p.id === "2027-bombarral")
+                        || prox.find((p) => t.includes("cruzes") && p.id === "2027-cruzes")
+                        || prox.find((p) => t.includes("rosas") && p.id === "2027-rosas")
+                        || prox.find((p) => t.includes("tabuleiros") && p.id === "2027-tabuleiros")
+                        || prox[0];
+                    if (alvo && alvo.precoTexto) {
+                        addMsg(`O preço indicado para <strong>${alvo.titulo}</strong> (${alvo.dataTexto}) é <strong>${alvo.precoTexto}</strong>. Pode confirmar detalhes em <a href="${alvo.href}">ver programa</a> ou pelo <strong>965 715 465</strong>.`, "bot", true);
+                        return;
+                    }
+                    addMsg("Os valores por pessoa variam conforme o programa e eventuais entradas/refeições incluídas. Para confirmar o preço exato (por exemplo de <strong>Podence</strong>), consulte <a href=\"passeios.html\">Passeios</a>, <a href=\"inscricao.html\">Inscrição</a> ou ligue para <strong>965 715 465</strong>.", "bot", true);
+                    return;
+                }
+                if (t.includes("cuidado") || t.includes("levar") || t.includes("calçado") || t.includes("calcado") || t.includes("roupa") || t.includes("dica")) {
+                    addMsg("Recomendamos <strong>calçado confortável</strong>, roupa adequada ao tempo do destino, um agasalho leve para o autocarro, água, identificação e chegar alguns minutos antes da hora de embarque.", "bot", true);
+                    return;
+                }
+                if (t.includes("embarque") || t.includes("partida") || t.includes("são pedro") || t.includes("sao pedro") || t.includes("rota")) {
+                    addMsg("A partida realiza-se em <strong>São Pedro do Sul</strong>, com embarques em rota (Vouzela, Oliveira de Frades, Viseu e Castro Daire) mediante organização prévia.", "bot", true);
+                    return;
+                }
+                if (t.includes("2027") || t.includes("próxim") || t.includes("proxim") || t.includes("podence") || t.includes("agenda") || t.includes("viagen") || t.includes("tabuleiros") || t.includes("braga")) {
+                    const proxList = getProximos().map((p) => `<li><strong>${p.titulo}</strong> — ${p.metaCurta} (<a href=\"${p.href}\">ver programa</a>)</li>`).join("");
+                    addMsg(`Próximos passeios na agenda:<ul style=\"margin-top:6px;padding-left:16px;\">${proxList}</ul>`, "bot", true);
+                    return;
+                }
+                if (t.includes("reserva") || t.includes("inscri")) {
+                    addMsg("Pode reservar o seu lugar em <a href=\"inscricao.html\">Inscrição</a> ou pelo <strong>965 715 465</strong>.", "bot", true);
+                    return;
+                }
+                addMsg("Não consegui obter uma resposta completa de momento. Pode ver os programas em <a href=\"passeios.html\">Passeios</a>, reservar em <a href=\"inscricao.html\">Inscrição</a> ou falar connosco pelo <strong>965 715 465</strong>.", "bot", true);
+            }
+
+            async function replyAssistantIA(pergunta) {
+                const loadingDiv = document.createElement("div");
+                loadingDiv.className = "msg bot";
+                loadingDiv.textContent = "A escrever...";
+                chatBody?.appendChild(loadingDiv);
+                if (chatBody) chatBody.scrollTop = chatBody.scrollHeight;
+
+                try {
+                    if (SUPABASE_CHAT_URL.includes("SEU-PROJECT-REF")) throw new Error("Edge Function não configurada");
+
+                    if (global.PasseiosStore && typeof global.PasseiosStore.sincronizar === "function") {
+                        await global.PasseiosStore.sincronizar().catch(() => {});
+                    }
+
+                    const headers = { "Content-Type": "application/json" };
+                    if (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("SUA_SUPABASE_ANON_KEY")) {
+                        headers["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
+                        headers["apikey"] = SUPABASE_ANON_KEY;
+                    }
+
+                    const resp = await fetch(SUPABASE_CHAT_URL, {
+                        method: "POST",
+                        headers,
+                        body: JSON.stringify({
+                            mensagem: pergunta,
+                            contexto: montarContextoSite(),
+                            historico: historicoChat.slice(-6)
+                        })
+                    });
+
+                    if (!resp.ok) {
+                        const errText = await resp.text().catch(() => "");
+                        throw new Error(`HTTP ${resp.status}: ${errText || "Resposta HTTP inválida"}`);
+                    }
+                    const data = await resp.json();
+                    const resposta = (data.resposta || "").trim();
+                    if (!resposta) throw new Error("Resposta vazia");
+
+                    loadingDiv.remove();
+                    addMsg(resposta, "bot", false);
+                    historicoChat.push({ role: "user", text: pergunta }, { role: "model", text: resposta });
+                } catch (err) {
+                    console.warn("Assistente IA fallback:", err);
+                    loadingDiv.remove();
+                    replyAssistantFallback(pergunta);
+                }
+            }
+
+            function openAssistant() {
+                if (!splash) return;
+                fecharIntro(true);
+                splash.classList.remove("splash-hidden");
+                splash.setAttribute("aria-hidden", "false");
+                if (!started) {
+                    started = true;
+                    const prox = getProximoDestaque();
+                    const infoProx = prox ? ` Próxima saída: <strong>${prox.titulo}</strong> (${prox.metaCurta}).` : "";
+                    addMsg(`Olá! Sou o assistente dos <strong>Passeios do Miguel</strong> (RNAAT 688/2026).${infoProx} Como posso ajudar?`, "bot", true);
+                }
+                userInput?.focus();
+            }
+
+            function closeAssistant() {
+                if (!splash) return;
+                splash.classList.add("splash-hidden");
+                splash.setAttribute("aria-hidden", "true");
+                reopenBtn?.focus();
+            }
+
+            function handleSend() {
+                if (!userInput) return;
+                const text = userInput.value.trim();
+                if (!text) return;
+                addMsg(text, "user", false);
+                userInput.value = "";
+                replyAssistantIA(text);
+            }
+
+            skipBtn?.addEventListener("click", closeAssistant);
+            reopenBtn?.addEventListener("click", openAssistant);
+            sendChatBtn?.addEventListener("click", handleSend);
+            userInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") handleSend(); });
+            document.querySelectorAll(".chat-quick-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const q = btn.getAttribute("data-q");
+                    if (!q) return;
+                    addMsg(q, "user", false);
+                    replyAssistantIA(q);
+                });
             });
-        })();
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && splash && !splash.classList.contains("splash-hidden")) closeAssistant();
+            });
+        })(window);
     </script>
 </body>
 </html>
