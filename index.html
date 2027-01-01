@@ -956,38 +956,49 @@
             font-weight: 700;
         }
 
-        /* BANNER DE ROTA SELECIONADA + CHIPS */
-        .active-route-banner {
+        /* EXPLORADOR DE ROTA UNIFICADO (BANNER + CHIPS) */
+        .route-explorer-bar {
             background: var(--surface);
             border: 1px solid var(--border);
             border-left: 5px solid var(--accent);
             border-radius: 20px;
-            padding: 22px 26px;
-            margin-bottom: 16px;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+            box-shadow: 0 10px 26px rgba(15, 36, 73, 0.07);
+            transition: box-shadow 0.25s ease;
+        }
+
+        .route-explorer-bar:hover {
+            box-shadow: 0 14px 32px rgba(15, 36, 73, 0.1);
+        }
+
+        .route-explorer-top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            box-shadow: 0 10px 26px rgba(15, 36, 73, 0.07);
-            transition: box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #eef2f7;
         }
 
-        .active-route-banner:hover {
-            box-shadow: 0 14px 32px rgba(15, 36, 73, 0.1);
+        .route-explorer-top > div {
+            min-width: 0;
+            flex: 1 1 320px;
         }
 
-        .active-route-banner h2 {
-            font-size: 1.24rem;
+        .route-explorer-top h2 {
+            font-size: 1.22rem;
             color: var(--primary);
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
-        .active-route-banner p {
+        .route-explorer-top p {
             font-size: 0.9rem;
             color: var(--muted);
-            max-width: 760px;
+            line-height: 1.55;
         }
 
         .quick-dest-tabs {
@@ -997,7 +1008,7 @@
         }
 
         .dest-chip {
-            background: var(--surface);
+            background: var(--bg);
             color: var(--primary);
             border: 1px solid var(--border);
             padding: 7px 14px;
@@ -2073,14 +2084,17 @@
         <!-- FAIXA 1 (BASE): BANNER + CHIPS + 3 PILARES -->
         <section class="section-band section-band--base" aria-labelledby="pillarsTitle">
             <div class="page-container">
-                <div class="active-route-banner" aria-live="polite" data-reveal>
-                    <div>
-                        <h2 id="bannerTitle">Selecione um destino no mapa ou nos atalhos</h2>
-                        <p id="bannerDesc">Clique num ponto do mapa ou num atalho abaixo para ver o resumo e aceder ao roteiro completo.</p>
+                <div class="route-explorer-bar" aria-live="polite" data-reveal>
+                    <div class="route-explorer-top">
+                        <div>
+                            <span class="section-eyebrow" style="margin-bottom:2px;">Destino Selecionado</span>
+                            <h2 id="bannerTitle">Selecione um destino no mapa ou nos atalhos</h2>
+                            <p id="bannerDesc">Clique num ponto do mapa ou num atalho abaixo para ver o resumo e aceder ao roteiro completo.</p>
+                        </div>
+                        <a href="passeios.html" class="btn-primary-pill" id="bannerLink">VER ROTEIRO <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                    <a href="passeios.html" class="btn-primary-pill" id="bannerLink">VER ROTEIRO <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <div class="quick-dest-tabs" id="destChips"></div>
                 </div>
-                <div class="quick-dest-tabs" id="destChips" style="margin-bottom:40px;" data-reveal></div>
                 <div class="section-head" data-reveal>
                     <span class="section-eyebrow">O Que Nos Distingue</span>
                     <h2 class="section-title" id="pillarsTitle">Viajar sem pressas, bem acompanhado</h2>
@@ -2689,7 +2703,8 @@
                 document.getElementById("featuredRouteCard").href = r.href;
                 document.getElementById("featuredThumb").src = r.img;
                 document.getElementById("bannerTitle").textContent = r.title;
-                document.getElementById("bannerDesc").textContent = r.desc;
+                document.getElementById("bannerDesc").textContent =
+                    r.desc || r.sub || "Consulte o programa completo, horários e pontos de embarque.";
                 document.getElementById("bannerLink").href = r.href;
             }
 
