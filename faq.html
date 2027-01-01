@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-temporada="2027">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0BKTCRNV9"></script>
     <script>
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Central de Ajuda | Passeios do Miguel">
     <meta property="og:description" content="Esclareça dúvidas sobre reservas, embarques, lugares, pagamentos e condições dos passeios em grupo.">
     <meta property="og:url" content="https://www.passeiosdomiguel.com/faq.html">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,6 @@
         body {
             font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             background-color: var(--bg);
-            display: flex;
             color: var(--text);
             min-height: 100vh;
             overflow-x: clip;
@@ -91,23 +90,18 @@
             outline-offset: 2px;
         }
 
-        #menu-placeholder {
-            width: 250px;
-            flex-shrink: 0;
-        }
-
-        main {
-            flex-grow: 1;
+        main#mainContent {
             display: flex;
             flex-direction: column;
             min-width: 0;
+            width: 100%;
         }
 
-        /* BANNER COM CARROSSEL DE 3 IMAGENS */
+        /* BANNER COM CARROSSEL DE 3 NOVAS IMAGENS */
         .banner-ajuda {
             position: relative;
-            min-height: 370px;
-            padding: 52px 24px 74px;
+            min-height: 385px;
+            padding: 54px 24px 78px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -146,9 +140,9 @@
             inset: 0;
             z-index: 1;
             background: linear-gradient(
-                125deg,
-                rgba(15, 39, 73, 0.86) 0%,
-                rgba(22, 58, 109, 0.74) 55%,
+                130deg,
+                rgba(10, 26, 52, 0.86) 0%,
+                rgba(22, 58, 109, 0.72) 55%,
                 rgba(15, 23, 42, 0.86) 100%
             );
         }
@@ -156,7 +150,7 @@
         .banner-content {
             position: relative;
             z-index: 2;
-            max-width: 740px;
+            max-width: 760px;
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -170,18 +164,18 @@
             font-size: 0.76rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 15px;
-            border-radius: 6px;
+            letter-spacing: 0.8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 16px;
+            border-radius: 999px;
             margin-bottom: 14px;
             backdrop-filter: blur(6px);
             color: #fde68a;
         }
 
         .banner-ajuda h1 {
-            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            font-size: clamp(2.15rem, 4.5vw, 3.15rem);
             text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
             margin-bottom: 8px;
             font-weight: 700;
@@ -217,7 +211,7 @@
         .search-box-container input {
             width: 100%;
             padding: 14px 44px 14px 46px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--border);
             font-size: 0.95rem;
             outline: none;
@@ -307,7 +301,7 @@
         .contact-pill {
             background: var(--surface);
             padding: 12px 22px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -336,11 +330,56 @@
             font-size: 1.25rem;
         }
 
+        /* ATALHOS RÁPIDOS DE DÚVIDAS MAIS PROCURADAS */
+        .top-shortcuts {
+            max-width: 920px;
+            width: 100%;
+            margin: 22px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .shortcut-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(15, 39, 73, 0.03);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .shortcut-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 18px rgba(15, 39, 73, 0.07);
+        }
+
+        .shortcut-card i {
+            color: var(--accent);
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .shortcut-card span {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            line-height: 1.25;
+        }
+
         /* FILTROS DE CATEGORIA */
         .filter-toolbar {
             max-width: 920px;
             width: 100%;
-            margin: 32px auto 8px;
+            margin: 24px auto 8px;
             padding: 14px 18px;
             background: var(--surface);
             border: 1px solid var(--border);
@@ -350,7 +389,7 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
         }
 
         .filter-tags {
@@ -386,6 +425,32 @@
             border-color: var(--primary);
         }
 
+        .filter-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-toggle-all {
+            height: 32px;
+            padding: 0 11px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--primary-dark);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-toggle-all:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
         .faq-count-label {
             font-size: 0.82rem;
             font-weight: 600;
@@ -403,7 +468,7 @@
         .faq-item {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 12px;
             overflow: hidden;
             box-shadow: 0 4px 14px rgba(15, 39, 73, 0.03);
@@ -417,6 +482,7 @@
 
         .faq-item.open {
             border-color: var(--primary);
+            box-shadow: 0 10px 22px rgba(15, 39, 73, 0.08);
         }
 
         .faq-trigger {
@@ -442,9 +508,9 @@
         }
 
         .faq-icon-box {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: var(--primary-soft);
             color: var(--primary);
             border: 1px solid var(--border);
@@ -493,8 +559,8 @@
 
         .faq-content {
             display: none;
-            padding: 16px 22px 20px 72px;
-            background: var(--bg);
+            padding: 16px 22px 20px 74px;
+            background: linear-gradient(180deg, #f8fafd 0%, #f2f6fb 100%);
             border-top: 1px solid var(--border);
         }
 
@@ -504,7 +570,7 @@
 
         .faq-content p {
             font-size: 0.93rem;
-            line-height: 1.62;
+            line-height: 1.64;
             color: var(--text);
         }
 
@@ -688,29 +754,21 @@
             .faq-arrow,
             .contact-pill,
             .tag-btn,
-            .btn-action {
+            .btn-action,
+            .shortcut-card {
                 transition: none !important;
             }
         }
 
-        @media (max-width: 1024px) {
-            body {
-                display: block;
-            }
-
-            #menu-placeholder {
-                width: 100%;
-                height: auto;
-            }
-
-            main {
-                width: 100%;
+        @media (max-width: 900px) {
+            .top-shortcuts {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 768px) {
             .filter-toolbar {
-                margin: 24px 20px 6px;
+                margin: 20px 20px 6px;
                 width: calc(100% - 40px);
             }
 
@@ -754,19 +812,26 @@
                 padding: 16px 18px 18px;
             }
         }
+
+        @media (max-width: 480px) {
+            .top-shortcuts {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body data-pagina="geral">
 
+    <!-- Menu / navegação gerido por base/config-site.js -->
     <div id="menu-placeholder"></div>
 
     <main id="mainContent">
-        <!-- CABEÇALHO COM CARROSSEL DE 3 IMAGENS E PESQUISA -->
+        <!-- CABEÇALHO COM CARROSSEL DE 3 NOVAS IMAGENS E PESQUISA -->
         <section class="banner-ajuda" aria-roledescription="carousel" aria-label="Central de Ajuda — Passeios do Miguel">
             <div class="hero-slides-layer" id="heroSlidesLayer">
-                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Apoio e esclarecimento de dúvidas de viagem"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Planeamento de rotas e embarques"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Passeios em grupo com segurança e acompanhamento"></div>
+                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Paisagem natural e rota cénica de viagem"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Viajantes a explorar novos destinos"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Passeio tranquilo junto à água e natureza"></div>
             </div>
 
             <div class="hero-overlay"></div>
@@ -811,6 +876,26 @@
             </a>
         </div>
 
+        <!-- ATALHOS RÁPIDOS PARA AS PERGUNTAS MAIS PROCURADAS -->
+        <div class="top-shortcuts" aria-label="Atalhos rápidos">
+            <button type="button" class="shortcut-card" data-target-faq="faq-ans-1">
+                <i class="fas fa-pen-fancy" aria-hidden="true"></i>
+                <span>Como fazer inscrição</span>
+            </button>
+            <button type="button" class="shortcut-card" data-target-faq="faq-ans-3">
+                <i class="fas fa-chair" aria-hidden="true"></i>
+                <span>Atribuição de lugares</span>
+            </button>
+            <button type="button" class="shortcut-card" data-target-faq="faq-ans-7">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
+                <span>Métodos de pagamento</span>
+            </button>
+            <button type="button" class="shortcut-card" data-target-faq="faq-ans-11">
+                <i class="fas fa-user-times" aria-hidden="true"></i>
+                <span>Desistências e reembolsos</span>
+            </button>
+        </div>
+
         <!-- FILTROS DE CATEGORIA -->
         <div class="filter-toolbar">
             <div class="filter-tags" role="group" aria-label="Filtrar perguntas por tema">
@@ -822,7 +907,11 @@
                 <button type="button" class="tag-btn" data-filter="Política">Política</button>
                 <button type="button" class="tag-btn" data-filter="Redes">Redes</button>
             </div>
-            <span class="faq-count-label" id="faqCountLabel">14 perguntas</span>
+            <div class="filter-right-actions">
+                <button type="button" class="btn-toggle-all" id="expandAllFaqBtn">Expandir tudo</button>
+                <button type="button" class="btn-toggle-all" id="collapseAllFaqBtn">Recolher tudo</button>
+                <span class="faq-count-label" id="faqCountLabel">14 perguntas</span>
+            </div>
         </div>
 
         <!-- LISTA FAQ -->
@@ -1150,9 +1239,9 @@
             </div>
         </section>
 
+        <!-- Rodapé gerido por base/config-site.js -->
         <div class="footer-wrapper">
             <div id="rodape-placeholder"></div>
-            <div id="footer-placeholder"></div>
         </div>
     </main>
 
@@ -1161,10 +1250,19 @@
         (function () {
             "use strict";
 
+            window.addEventListener("DOMContentLoaded", () => {
+                const rodape = document.getElementById("rodape-placeholder");
+                if (rodape && !document.getElementById("footer-placeholder")) {
+                    const alias = document.createElement("div");
+                    alias.id = "footer-placeholder";
+                    rodape.appendChild(alias);
+                }
+            });
+
             const prefersReducedMotion =
                 window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            // Carrossel de 3 imagens no cabeçalho
+            // 1. Carrossel de 3 imagens no cabeçalho
             const slides = Array.from(document.querySelectorAll(".hero-slide"));
             const dots = Array.from(document.querySelectorAll(".hero-dot"));
             let currentSlide = 0;
@@ -1215,7 +1313,7 @@
 
             startAutoSlide();
 
-            // Acordeão acessível
+            // 2. Acordeão acessível
             const faqItems = Array.from(document.querySelectorAll(".faq-item"));
             faqItems.forEach((item) => {
                 const trigger = item.querySelector(".faq-trigger");
@@ -1227,13 +1325,37 @@
                 });
             });
 
-            // Pesquisa + filtro por categoria combinados
+            // 3. Atalhos rápidos que abrem e levam até à resposta escolhida
+            document.querySelectorAll(".shortcut-card").forEach((card) => {
+                card.addEventListener("click", () => {
+                    const targetId = card.getAttribute("data-target-faq");
+                    const contentEl = targetId ? document.getElementById(targetId) : null;
+                    const item = contentEl ? contentEl.closest(".faq-item") : null;
+                    if (!item) return;
+
+                    activeCategory = "all";
+                    searchQuery = "";
+                    if (searchInput) searchInput.value = "";
+                    syncClearButton();
+                    applyFaqFilters();
+
+                    item.classList.add("open");
+                    const trig = item.querySelector(".faq-trigger");
+                    if (trig) trig.setAttribute("aria-expanded", "true");
+
+                    item.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+                });
+            });
+
+            // 4. Pesquisa + filtro por categoria + expandir/recolher tudo
             const searchInput = document.getElementById("faq-search");
             const clearFaqSearch = document.getElementById("clearFaqSearch");
             const filterBtns = Array.from(document.querySelectorAll(".tag-btn"));
             const noResults = document.getElementById("no-results");
             const faqCountLabel = document.getElementById("faqCountLabel");
             const resetFaqBtn = document.getElementById("resetFaqBtn");
+            const expandAllBtn = document.getElementById("expandAllFaqBtn");
+            const collapseAllBtn = document.getElementById("collapseAllFaqBtn");
 
             let activeCategory = "all";
             let searchQuery = "";
@@ -1288,6 +1410,28 @@
                 }
             }
 
+            if (expandAllBtn) {
+                expandAllBtn.addEventListener("click", () => {
+                    faqItems.forEach((item) => {
+                        if (item.style.display !== "none") {
+                            item.classList.add("open");
+                            const trig = item.querySelector(".faq-trigger");
+                            if (trig) trig.setAttribute("aria-expanded", "true");
+                        }
+                    });
+                });
+            }
+
+            if (collapseAllBtn) {
+                collapseAllBtn.addEventListener("click", () => {
+                    faqItems.forEach((item) => {
+                        item.classList.remove("open");
+                        const trig = item.querySelector(".faq-trigger");
+                        if (trig) trig.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+
             filterBtns.forEach((btn) => {
                 btn.addEventListener("click", () => {
                     activeCategory = btn.dataset.filter || "all";
@@ -1325,7 +1469,7 @@
                 });
             }
 
-            // Feedback útil / não útil
+            // 5. Feedback útil / não útil
             document.querySelectorAll(".feedback-btn").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     const bar = btn.closest(".feedback-bar");

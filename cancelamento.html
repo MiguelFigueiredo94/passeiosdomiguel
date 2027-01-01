@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-temporada="2027">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G0BKTCRNV9"></script>
     <script>
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Termos e Condições | Passeios do Miguel">
     <meta property="og:description" content="Condições gerais de inscrição, pagamento, cancelamento e participação nos passeios organizados pelos Passeios do Miguel.">
     <meta property="og:url" content="https://www.passeiosdomiguel.com/cancelamento.html">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +84,6 @@
         body {
             font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             background-color: var(--bg);
-            display: flex;
             color: var(--text);
             min-height: 100vh;
             overflow-x: clip;
@@ -95,22 +94,17 @@
             outline-offset: 2px;
         }
 
-        #menu-placeholder {
-            width: 250px;
-            flex-shrink: 0;
-        }
-
-        main {
-            flex-grow: 1;
+        main#mainContent {
             display: flex;
             flex-direction: column;
             min-width: 0;
+            width: 100%;
         }
 
-        /* CABEÇALHO COM CARROSSEL DE 3 IMAGENS */
+        /* CABEÇALHO COM CARROSSEL DE 3 NOVAS IMAGENS */
         .banner-legal {
             position: relative;
-            min-height: 360px;
+            min-height: 370px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -118,7 +112,7 @@
             color: #ffffff;
             text-align: center;
             border-bottom: 4px solid var(--accent);
-            padding: 44px 24px 64px;
+            padding: 46px 24px 66px;
             overflow: hidden;
             background: var(--primary-dark);
         }
@@ -150,9 +144,9 @@
             inset: 0;
             z-index: 1;
             background: linear-gradient(
-                125deg,
-                rgba(15, 39, 73, 0.86) 0%,
-                rgba(22, 58, 109, 0.74) 55%,
+                130deg,
+                rgba(10, 26, 52, 0.86) 0%,
+                rgba(22, 58, 109, 0.72) 55%,
                 rgba(15, 23, 42, 0.86) 100%
             );
         }
@@ -160,7 +154,7 @@
         .banner-content {
             position: relative;
             z-index: 2;
-            max-width: 740px;
+            max-width: 760px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -173,18 +167,18 @@
             font-size: 0.76rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 15px;
-            border-radius: 6px;
+            letter-spacing: 0.8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 16px;
+            border-radius: 999px;
             margin-bottom: 14px;
             backdrop-filter: blur(6px);
             color: #fde68a;
         }
 
         .banner-legal h1 {
-            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            font-size: clamp(2.15rem, 4.5vw, 3.15rem);
             text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
             margin-bottom: 10px;
             font-weight: 700;
@@ -227,15 +221,15 @@
             background: #fbbf24;
         }
 
-        /* CONTEÚDO PRINCIPAL — INÍCIO LIMPO ABAIXO DO CABEÇALHO */
+        /* CONTEÚDO PRINCIPAL */
         .seccao-legal {
             padding: 36px 36px 44px;
             background: var(--surface);
-            max-width: 960px;
+            max-width: 980px;
             width: calc(100% - 64px);
             margin: 32px auto 48px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(15, 39, 73, 0.05);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(15, 39, 73, 0.06);
             border: 1px solid var(--border);
         }
 
@@ -250,10 +244,46 @@
             background: var(--primary-soft);
             border: 1px solid var(--border);
             border-left: 4px solid var(--accent);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 16px 20px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             line-height: 1.65;
+        }
+
+        /* RESUMO RÁPIDO EM 4 PONTOS */
+        .resumo-regras-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .regra-destaque-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 15px;
+        }
+
+        .regra-destaque-box i {
+            color: var(--accent);
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .regra-destaque-box strong {
+            display: block;
+            font-size: 0.86rem;
+            color: var(--primary-dark);
+            margin-bottom: 3px;
+        }
+
+        .regra-destaque-box span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.4;
+            display: block;
         }
 
         /* ÍNDICE RÁPIDO DE CLÁUSULAS */
@@ -278,7 +308,8 @@
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
-        .indice-link:hover {
+        .indice-link:hover,
+        .indice-link.active {
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
@@ -286,21 +317,50 @@
 
         .container-legal h2 {
             color: var(--primary-dark);
-            font-size: 1.26rem;
+            font-size: 1.24rem;
             font-weight: 600;
             margin-top: 34px;
             margin-bottom: 14px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
             scroll-margin-top: 24px;
         }
 
-        .container-legal h2 i {
+        .h2-titulo-esq {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .h2-titulo-esq i {
             color: var(--accent);
             font-size: 1rem;
+        }
+
+        .btn-copiar-ancora {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 7px;
+            padding: 4px 9px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copiar-ancora:hover {
+            color: var(--primary-dark);
+            border-color: var(--primary);
+            background: var(--primary-soft);
         }
 
         .container-legal p {
@@ -425,17 +485,8 @@
         }
 
         @media (max-width: 1024px) {
-            body {
-                display: block;
-            }
-
-            #menu-placeholder {
-                width: 100%;
-                height: auto;
-            }
-
-            main {
-                width: 100%;
+            .resumo-regras-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .seccao-legal {
@@ -446,6 +497,10 @@
         }
 
         @media (max-width: 640px) {
+            .resumo-regras-grid {
+                grid-template-columns: 1fr;
+            }
+
             .banner-legal {
                 min-height: 300px;
                 padding: 36px 18px 54px;
@@ -480,15 +535,16 @@
 </head>
 <body data-pagina="geral">
 
+    <!-- Menu / navegação gerido por base/config-site.js -->
     <div id="menu-placeholder"></div>
 
     <main id="mainContent">
-        <!-- CABEÇALHO COM CARROSSEL DE 3 IMAGENS -->
+        <!-- CABEÇALHO COM CARROSSEL DE 3 NOVAS IMAGENS -->
         <section class="banner-legal" aria-roledescription="carousel" aria-label="Termos e Condições — Passeios do Miguel">
             <div class="hero-slides-layer" id="heroSlidesLayer">
-                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Documentação, transparência e condições de viagem"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Planeamento de rotas e viagens organizadas"></div>
-                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Viagens em grupo com acompanhamento e segurança"></div>
+                <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Estrada panorâmica e planeamento de viagem"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Vale e paisagem natural em excursão"></div>
+                <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=80');" role="img" aria-label="Passeio organizado com segurança e tranquilidade"></div>
             </div>
 
             <div class="hero-overlay"></div>
@@ -515,6 +571,30 @@
                     Os presentes Termos e Condições regulam a inscrição, pagamento, participação, alterações e cancelamentos nos passeios e excursões promovidos pelos <strong>Passeios do Miguel</strong> (licença <strong>RNAAT 688/2026</strong>).
                 </p>
 
+                <!-- RESUMO RÁPIDO EM 4 CARTÕES -->
+                <div class="resumo-regras-grid" aria-label="Resumo rápido das condições">
+                    <div class="regra-destaque-box">
+                        <i class="fas fa-undo-alt" aria-hidden="true"></i>
+                        <strong>Reembolso até 30 dias</strong>
+                        <span>100% de reembolso até 30 dias antes da data da viagem.</span>
+                    </div>
+                    <div class="regra-destaque-box">
+                        <i class="fas fa-user-check" aria-hidden="true"></i>
+                        <strong>Cedência de lugar</strong>
+                        <span>Possibilidade de substituir o participante mediante aviso prévio.</span>
+                    </div>
+                    <div class="regra-destaque-box">
+                        <i class="fas fa-stopwatch" aria-hidden="true"></i>
+                        <strong>Pontualidade</strong>
+                        <span>Partidas pontuais; faltas ou atrasos não conferem reembolso.</span>
+                    </div>
+                    <div class="regra-destaque-box">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <strong>Seguros RNAAT</strong>
+                        <span>Cobertura legal de acidentes pessoais e responsabilidade civil.</span>
+                    </div>
+                </div>
+
                 <nav class="indice-clausulas" aria-label="Navegação rápida pelas cláusulas">
                     <a href="#sec-1" class="indice-link">1. Inscrição e Pagamento</a>
                     <a href="#sec-2" class="indice-link">2. Cancelamento pelo Participante</a>
@@ -527,7 +607,10 @@
                     <a href="#sec-9" class="indice-link">9. Dados Pessoais e Aceitação</a>
                 </nav>
 
-                <h2 id="sec-1"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> 1. Inscrição e Pagamento</h2>
+                <h2 id="sec-1">
+                    <span class="h2-titulo-esq"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> 1. Inscrição e Pagamento</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-1"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     A inscrição considera-se concluída e confirmada <strong>após o pagamento do valor definido para o passeio</strong> e respetiva validação pela organização.
                 </p>
@@ -535,7 +618,10 @@
                     A atribuição de lugares no transporte segue, por regra, a ordem de inscrição e liquidação, salvo indicação específica no programa de cada viagem.
                 </p>
 
-                <h2 id="sec-2"><i class="fas fa-user-times" aria-hidden="true"></i> 2. Cancelamento pelo Participante</h2>
+                <h2 id="sec-2">
+                    <span class="h2-titulo-esq"><i class="fas fa-user-times" aria-hidden="true"></i> 2. Cancelamento pelo Participante</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-2"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     A organização assume compromissos prévios com fornecedores de transporte, restauração, entradas ou atividades que se tornam vinculativos com antecedência.
                 </p>
@@ -550,7 +636,10 @@
                     <strong>Cedência de lugar:</strong> Caso não possa comparecer, poderá ceder a sua inscrição a outra pessoa, comunicando previamente à organização (preferencialmente até 24 horas antes da partida) os dados do novo participante.
                 </p>
 
-                <h2 id="sec-3"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> 3. Cancelamento ou Alterações pela Organização</h2>
+                <h2 id="sec-3">
+                    <span class="h2-titulo-esq"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> 3. Cancelamento ou Alterações pela Organização</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-3"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     Os <strong>Passeios do Miguel</strong> reservam-se o direito de alterar ou cancelar um passeio por motivos alheios à organização, nomeadamente número mínimo de participantes não atingido, condicionalismos operacionais, condições meteorológicas adversas ou motivos de força maior.
                 </p>
@@ -561,7 +650,10 @@
                     Em caso de cancelamento imputável à organização, o participante poderá optar pela <strong>remarcação</strong> para outra viagem/data disponível ou pelo <strong>reembolso</strong> do montante pago (deduzindo eventuais custos externos já assumidos e não recuperáveis, quando aplicável e devidamente justificados).
                 </p>
 
-                <h2 id="sec-4"><i class="fas fa-clipboard-list" aria-hidden="true"></i> 4. Responsabilidades e Menores</h2>
+                <h2 id="sec-4">
+                    <span class="h2-titulo-esq"><i class="fas fa-clipboard-list" aria-hidden="true"></i> 4. Responsabilidades e Menores</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-4"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <ul class="lista-legal">
                     <li><strong>Horários e itinerário:</strong> O participante deve cumprir os horários indicados para embarque, paragens e regresso.</li>
                     <li><strong>Menores de idade:</strong> A participação de menores requer acompanhamento por responsável legal ou autorização prévia expressa e condições adequadas à atividade.</li>
@@ -569,12 +661,18 @@
                     <li><strong>Pertences pessoais:</strong> Cada participante é responsável pela vigilância e guarda dos seus objetos pessoais durante todo o percurso e visitas.</li>
                 </ul>
 
-                <h2 id="sec-5"><i class="fas fa-clock" aria-hidden="true"></i> 5. Pontualidade e Falta de Comparência</h2>
+                <h2 id="sec-5">
+                    <span class="h2-titulo-esq"><i class="fas fa-clock" aria-hidden="true"></i> 5. Pontualidade e Falta de Comparência</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-5"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <div class="box-perigo">
                     <strong><i class="fas fa-bus" aria-hidden="true"></i> Horário de Partida:</strong> As partidas realizam-se pontualmente às horas previstas. A não comparência no ponto e hora de embarque, ou o atraso que impeça o acompanhamento do grupo, implica a perda do direito à viagem sem reembolso ou crédito automático.
                 </div>
 
-                <h2 id="sec-6"><i class="fas fa-shield-alt" aria-hidden="true"></i> 6. Seguros</h2>
+                <h2 id="sec-6">
+                    <span class="h2-titulo-esq"><i class="fas fa-shield-alt" aria-hidden="true"></i> 6. Seguros</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-6"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     As viagens organizadas no âmbito da atividade turística e do transporte contratado dispõem dos seguros legalmente obrigatórios aplicáveis (nomeadamente acidentes pessoais e responsabilidade civil), conforme as condições da apólice e do programa respetivo.
                 </p>
@@ -582,7 +680,10 @@
                     A cobertura de seguro não substitui os cuidados individuais de saúde, medicação própria ou a guarda diligente de bens pessoais de elevado valor.
                 </p>
 
-                <h2 id="sec-7"><i class="fas fa-camera" aria-hidden="true"></i> 7. Direito de Imagem</h2>
+                <h2 id="sec-7">
+                    <span class="h2-titulo-esq"><i class="fas fa-camera" aria-hidden="true"></i> 7. Direito de Imagem</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-7"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     Durante os passeios podem ser captadas fotografias e vídeos para registo da atividade e divulgação nos canais oficiais dos <strong>Passeios do Miguel</strong> (website, grupo de Facebook, Instagram e outras comunicações associadas).
                 </p>
@@ -590,12 +691,18 @@
                     Caso o participante não pretenda que a sua imagem seja captada ou divulgada, deverá comunicá-lo expressamente à organização antes ou no início da viagem.
                 </p>
 
-                <h2 id="sec-8"><i class="fas fa-ban" aria-hidden="true"></i> 8. Conduta e Exclusão</h2>
+                <h2 id="sec-8">
+                    <span class="h2-titulo-esq"><i class="fas fa-ban" aria-hidden="true"></i> 8. Conduta e Exclusão</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-8"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     Para salvaguardar a segurança, o bem-estar e o bom ambiente de todo o grupo, a organização reserva-se o direito de recusar o embarque ou fazer cessar a participação de quem adote comportamentos abusivos, desrespeitosos, violentos ou incompatíveis com a segurança coletiva.
                 </p>
 
-                <h2 id="sec-9"><i class="fas fa-info-circle" aria-hidden="true"></i> 9. Dados Pessoais e Aceitação</h2>
+                <h2 id="sec-9">
+                    <span class="h2-titulo-esq"><i class="fas fa-info-circle" aria-hidden="true"></i> 9. Dados Pessoais e Aceitação</span>
+                    <button type="button" class="btn-copiar-ancora" data-anchor="#sec-9"><i class="fas fa-link" aria-hidden="true"></i> Copiar</button>
+                </h2>
                 <p>
                     Os dados recolhidos no âmbito da inscrição são utilizados exclusivamente para a gestão da reserva, comunicação operacional da viagem e cumprimento de obrigações legais aplicáveis.
                 </p>
@@ -614,9 +721,9 @@
             </div>
         </section>
 
+        <!-- Rodapé gerido por base/config-site.js -->
         <div class="footer-wrapper">
             <div id="rodape-placeholder"></div>
-            <div id="footer-placeholder"></div>
         </div>
     </main>
 
@@ -625,9 +732,19 @@
         (function () {
             "use strict";
 
+            window.addEventListener("DOMContentLoaded", () => {
+                const rodape = document.getElementById("rodape-placeholder");
+                if (rodape && !document.getElementById("footer-placeholder")) {
+                    const alias = document.createElement("div");
+                    alias.id = "footer-placeholder";
+                    rodape.appendChild(alias);
+                }
+            });
+
             const prefersReducedMotion =
                 window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+            // 1. Carrossel de 3 imagens no cabeçalho
             const slides = Array.from(document.querySelectorAll(".hero-slide"));
             const dots = Array.from(document.querySelectorAll(".hero-dot"));
             let currentSlide = 0;
@@ -677,6 +794,54 @@
             });
 
             startAutoSlide();
+
+            // 2. Copiar ligação direta para cada cláusula
+            document.querySelectorAll(".btn-copiar-ancora").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const anchor = btn.getAttribute("data-anchor") || "";
+                    const fullUrl = `${window.location.origin}${window.location.pathname}${anchor}`;
+                    const origHtml = btn.innerHTML;
+
+                    const confirmar = () => {
+                        btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copiado';
+                        window.setTimeout(() => {
+                            btn.innerHTML = origHtml;
+                        }, 1800);
+                    };
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(fullUrl).then(confirmar).catch(() => {
+                            window.location.hash = anchor;
+                            confirmar();
+                        });
+                    } else {
+                        window.location.hash = anchor;
+                        confirmar();
+                    }
+                });
+            });
+
+            // 3. Destaque visual da cláusula ativa no índice
+            const navLinks = Array.from(document.querySelectorAll(".indice-link"));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute("href")))
+                .filter(Boolean);
+
+            function atualizarSecaoAtiva() {
+                let atualId = "";
+                sections.forEach((sec) => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 160) {
+                        atualId = `#${sec.id}`;
+                    }
+                });
+                navLinks.forEach((lnk) => {
+                    lnk.classList.toggle("active", lnk.getAttribute("href") === atualId);
+                });
+            }
+
+            window.addEventListener("scroll", atualizarSecaoAtiva, { passive: true });
+            atualizarSecaoAtiva();
         })();
     </script>
 </body>
