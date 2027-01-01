@@ -2745,7 +2745,7 @@
                     } else {
                         const highlights = Array.isArray(prox.destaques) && prox.destaques.length
                             ? prox.destaques
-                            : [`Data prevista: ${prox.dataTexto}`, `Destino: ${prox.subtitulo}`, "Acompanhamento por Tour Leader e seguro incluído"];
+                            : [`Data: ${prox.dataTexto}`, `Destino: ${prox.subtitulo}`, "Acompanhamento por Tour Leader e seguro incluído"];
                         nextTripShowcase.innerHTML = `
                             <div class="next-trip-media"><img src="${prox.img}" alt="${prox.titulo}" loading="lazy"></div>
                             <div class="next-trip-body">
