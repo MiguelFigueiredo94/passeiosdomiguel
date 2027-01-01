@@ -2498,7 +2498,7 @@
                 const pt = projectLatLon(baseCoord.lat, baseCoord.lon);
                 const dataTexto = raw.dataTexto || `${raw.dia || ""} ${raw.mes || ""} ${raw.ano || ""}`.trim();
                 const precoValor = raw.precoTexto || raw.preco || null;
-                const metaCurta = raw.metaCurta || `${dataTexto}${raw.local ? ` · ${raw.local}` : ""}${precoValor ? ` · ${precoValor}` : ""}`;
+                const metaCurta = raw.metaCurta || `${dataTexto}${raw.local ? ` · ${raw.local}` : ""}`;
 
                 return Object.assign({}, raw, {
                     id: raw.id || keyMapa,
